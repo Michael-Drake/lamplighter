@@ -1,0 +1,4 @@
+# Home Assistant reads this when the repository's address is added to its store. The add-on itself is in addon/.
+name: Lamplighter
+url: https://github.com/Michael-Drake/lamplighter
+maintainer: Lamplighter

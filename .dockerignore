@@ -1,0 +1,7 @@
+# Only the program goes into the images: everything is left out but these.
+*
+!lamplighter
+!LICENSE
+**/__pycache__
+**/*.py[cod]
+**/.DS_Store

@@ -1,0 +1,24 @@
+# The Home Assistant add-on. Home Assistant downloads the finished image below, and builds nothing.
+name: Lamplighter
+version: "1.0.0"          # also the image's tag; tools/version.py sets it
+slug: lamplighter
+description: Light shows for Twinkly tree strings, on a schedule made fresh each day
+url: https://github.com/Michael-Drake/lamplighter
+image: ghcr.io/michael-drake/lamplighter-addon
+arch:
+  - amd64
+  - aarch64
+
+# Its page is inside Home Assistant, for whoever is signed in there.
+ingress: true
+ingress_port: 8790
+panel_icon: mdi:string-lights
+
+# What it may do. It asks for nothing else: no folder of yours, no hardware, no rights over Home Assistant's system.
+host_network: true               # to find strings: they answer a call to everyone at home, which no container's own network passes on
+homeassistant_api: true          # to make each tree's controls, and to switch the built-in lights you pick
+
+options:
+  home_network: false
+schema:
+  home_network: bool

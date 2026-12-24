@@ -1,0 +1,6 @@
+configuration:
+  home_network:
+    name: Open the pages at home without signing in
+    description: >-
+      Every device on your home network can then open Lamplighter at port 8790 of this computer, and change your trees.
+      Off, Lamplighter is only in Home Assistant, for whoever is signed in.

@@ -1,0 +1,21 @@
+# Lamplighter with Docker Compose:  docker compose up -d   then open http://localhost:8790/
+services:
+  lamplighter:
+    image: ghcr.io/michael-drake/lamplighter
+    container_name: lamplighter
+    restart: unless-stopped
+    ports:
+      - "8790:8790"
+    # Only for finding strings by themselves, and only on Linux. Without it, type a string's address.
+    # To use it, take out the two "ports" lines above.
+    # network_mode: host
+    volumes:
+      - lamplighter:/data        # your trees and changes: they outlive the container
+    read_only: true
+    tmpfs: /tmp
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  lamplighter:
+    name: lamplighter
