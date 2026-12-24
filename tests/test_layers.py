@@ -161,7 +161,7 @@ class AnUpdate(Layered):
         shutil.copytree(os.path.join(PROJECT, "lamplighter"), os.path.join(site, "lamplighter"),
                         ignore=shutil.ignore_patterns("__pycache__"))
         env = dict((k, v) for k, v in os.environ.items() if not k.startswith("LAMPLIGHTER_"))
-        env.update(PYTHONPATH=site, PYTHONDONTWRITEBYTECODE="1")
+        env.update(PYTHONPATH=site, PYTHONDONTWRITEBYTECODE="1", LAMPLIGHTER_FIND="off")
 
         def run(code):
             r = subprocess.run([sys.executable, "-c", "import sys\nfrom lamplighter.engine import edits, settings\n"

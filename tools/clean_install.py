@@ -10,6 +10,9 @@ import json, os, re, shutil, signal, socket, subprocess, sys, tempfile, time, ur
 
 from files import files, project
 
+sys.path.insert(0, project([]))
+import tests  # noqa: E402,F401 - starts nothing that may search
+
 
 def main():
     here = project([])
@@ -28,6 +31,7 @@ def main():
             s.bind(("127.0.0.1", 0))
             port = s.getsockname()[1]
         clean = {"PATH": os.environ.get("PATH", ""), "HOME": home, "TMPDIR": temp,
+                 "LAMPLIGHTER_FIND": "off",
                  "PYTHONDONTWRITEBYTECODE": "1"}                    # Apple's Python keeps its bytecode in the home folder
         demo = subprocess.Popen([os.path.join(env, "bin", "lamplighter"), "demo", "--port", str(port)], cwd=home, env=clean,
                                 stdout=subprocess.PIPE, stderr=subprocess.STDOUT)

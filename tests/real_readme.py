@@ -3,11 +3,13 @@
     python3 -m tests.real_readme [--but COMMAND]        --but ./check leaves out a command that ran already
 
 Every indented line of the README is a command; one that is not known here fails, so a new one cannot go unproved. Build the
-images first (tools/images.py): until a version is published, the names in the README lead to those on this computer. It
+images first (tools/images.py): until a version is published, the names in the README lead to those on this computer, made
+over so that they look for no strings on the network. It
 uses port 8790 and the names `lamplighter` and `lamplighter-demo` as written, and refuses to begin when they are taken.
 """
 import json, os, re, signal, socket, subprocess, sys, tempfile, time, urllib.request
 
+import tests
 from tests.real_packages import HERE, MINE, images
 
 PAGE = "http://localhost:8790/"
@@ -84,7 +86,9 @@ def main(argv):
             raise SystemExit("readme: there is a %s called lamplighter already; this would take it away" % kind)
     latest = images.NAME + ":latest"
     had = quiet("docker", "image", "inspect", latest).returncode == 0
-    subprocess.run(["docker", "tag", images.tag("docker", MINE), latest], check=True)
+    subprocess.run(["docker", "build", "--quiet", "--tag", latest, "-"], check=True, stdout=subprocess.DEVNULL,
+                   input=("FROM %s\nENV LAMPLIGHTER_FIND=off\n" % images.tag("docker", MINE)).encode())
+    tests.TOLD.append(images.NAME)
     try:
         with tempfile.TemporaryDirectory(prefix="readme-") as top:
             clone = os.path.join(top, "lamplighter")

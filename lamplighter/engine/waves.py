@@ -195,7 +195,7 @@ class Waves(object):
             t.wave = None
             return
         t.wave = Wave(cfg, t.string, Playing(old, old_t0, t.wave), k, base, t.own)
-        log("%s: %s comes in by transition %d (%s)" % (t.name, cue.look, cfg.type, transitions.TYPES[cfg.type]))
+        self.news.append("%s: %s comes in by transition %d (%s)" % (t.name, cue.look, cfg.type, transitions.TYPES[cfg.type]))
 
     def _end_waves(self, k):
         for t in self.trees.values():

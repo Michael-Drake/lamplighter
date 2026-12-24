@@ -61,6 +61,8 @@ class Player(StateStore, Clock, Waves, Control, Follow, Standing, Actions):
         self.cues = []
         self.warm = {}            # (tree, look) -> Feed rendered ahead for the next slot
         self.tick = 0
+        self.playing = []         # what the clock sends: (tree, feed, its t0, wave), as of its last look under the lock
+        self.news = collections.deque()          # the clock's lines for the log, which the control loop writes
         self.tick_at = time.monotonic()
         self.late = 0             # ticks the clock had to skip (the machine stalled)
         self.slot = None

@@ -65,4 +65,14 @@ GitHub runs the same steps by the same names on every change, and `home-assistan
 it, under Actions. `install` and `build` download things; `readme` uses port 8790 and Docker's name `lamplighter`, and stops if
 you have them in use.
 
-Tests never reach a network: `tests/__init__.py` refuses every address but this computer's own.
+Tests never reach a network: `tests/__init__.py` refuses every address but this computer's own, and starts no program that
+may look for strings. One that a test starts has `LAMPLIGHTER_FIND=off` in its environment, or it is not started.
+
+A frame that comes late is a stutter on a tree, so some tests time the frames. A busy computer makes frames late too:
+`tests/steady.py` tells the two apart, by doing the same again. After a change to the clock or the control loop, try both:
+
+    python3 -m tests.steady --busy 20
+    python3 -m tests.steady --busy 20 --pause 100
+
+The first runs the change from one look to the next twenty times beside twenty busy processes, and every run has to pass.
+The second puts a pause of 100 ms into the program, and every run has to find it.

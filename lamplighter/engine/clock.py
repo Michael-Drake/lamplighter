@@ -6,6 +6,10 @@ together share t0, so they are IN STEP: same frame time, each rendered for its o
 switched in only once it is READY; until then the old one keeps playing, and then it comes in by a
 transition (waves.py) or, with those off, at once. The program is read LEAD seconds ahead (player.py) and
 the next slot's looks are rendered early (prefetch), so a slot starts on time.
+
+THE CLOCK WAITS FOR NOBODY. The control loop holds the Player's lock while it starts render processes and writes
+files, which on a busy computer takes longer than a frame lasts. A tick that cannot have the lock within LOCK_S sends
+what plays; a look that is ready comes in on the next tick that can. The clock writes no line to the log either.
 """
 import time
 
@@ -13,6 +17,7 @@ from lamplighter.engine.feeds import Feed, packets
 from lamplighter.engine.log import log
 from lamplighter.engine.programs import day_starts_after
 
+LOCK_S = 0.005         # s: the longest a tick waits for the Player's lock, a tenth of a frame
 FEEDS_MIN = 8          # render processes at once, all trees together: at least this many, however few the trees,
 
 
@@ -95,20 +100,14 @@ class Clock(object):
     def clock_step(self):
         """One tick: switch in every ready cue, then send each tree's frame."""
         k = self.tick
-        with self.lock:
-            self._end_waves(k)
-            for c in self._ready_cues():
-                self.cues.remove(c)
-                for name, f in c.feeds.items():
-                    t = self.trees[name]
-                    old, old_t0 = t.feed, t.t0
-                    t.feed, t.look, t.last_look = f, c.look, c.look
-                    t.t0 = self._join(t, f, c.look, k)
-                    self._wave_in(t, c, old, old_t0, k)
-            send = [(t, t.feed, t.t0, t.wave) for t in self.trees.values() if t.feed is not None]
-        for t, feed, t0, wave in send:
+        if self.lock.acquire(timeout=LOCK_S):
+            try:
+                self._switch(k)
+            finally:
+                self.lock.release()
+        for t, feed, t0, wave in self.playing:
             f = k - t0
-            if f % t.step:
+            if f % t.step or t.feed is not feed:        # stopped since
                 continue
             fr = feed.frame(f)
             if wave is not None:
@@ -127,6 +126,19 @@ class Clock(object):
                 t.link.sent()
             t.sent += 1
         self.tick += 1
+
+    def _switch(self, k):
+        """End the transitions that are over, and bring in every cue that is ready. The lock is held."""
+        self._end_waves(k)
+        for c in self._ready_cues():
+            self.cues.remove(c)
+            for name, f in c.feeds.items():
+                t = self.trees[name]
+                old, old_t0 = t.feed, t.t0
+                t.feed, t.look, t.last_look = f, c.look, c.look
+                t.t0 = self._join(t, f, c.look, k)
+                self._wave_in(t, c, old, old_t0, k)
+        self.playing = [(t, t.feed, t.t0, t.wave) for t in self.trees.values() if t.feed is not None]
 
     def _join(self, tree, feed, look, k):
         """t0 for a tree starting `look` at tick k: a looped look already playing on another tree is

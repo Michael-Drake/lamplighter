@@ -13,11 +13,11 @@ from lamplighter.engine import control, edits, feeds, library, looks, settings, 
 from lamplighter.strings import about, bulbmap, find, link
 from lamplighter.strings.client import Client, StringError, explain
 from lamplighter.strings.pretend import PretendString
-from tests import SLACK
+from tests.steady import no_gap, steady
 
 PACKAGE = os.path.dirname(os.path.abspath(app.__file__))
 EVENING = datetime.datetime(2037, 12, 11, 18, 0)
-MINUTE = 60          # s: how long "a minute" is in GoneAndBack
+MINUTE = 20          # s: how long "a minute" is in GoneAndBack: enough for forty searches, one every half second
 
 
 def wait_for(pred, timeout=30):
@@ -58,6 +58,36 @@ class NothingLeaves(unittest.TestCase):
             socket.gethostbyname("example.com")
         self.assertEqual(len(tests.REFUSED), 4)
         tests.REFUSED.clear()
+
+    def test_a_program_that_may_search_is_not_started(self):
+        """As a check would start it that forgot to turn searching off."""
+        serve = [sys.executable, "-m", "lamplighter", "serve", "--root", "/nowhere"]
+        plain = dict((k, v) for k, v in os.environ.items() if k != "LAMPLIGHTER_FIND")
+        run = ["docker", "run", "--rm", "ghcr.io/example/lamplighter"]
+        careless = [(serve, plain), (serve, dict(plain, LAMPLIGHTER_FIND="")), (serve, dict(plain, LAMPLIGHTER_FIND="192.0.2.255")),
+                    (serve, dict(plain, LAMPLIGHTER_FIND="127.0.0.1:5555,255.255.255.255")), (serve[:3] + ["demo"], plain),
+                    ([sys.executable, "-c", "from lamplighter import cli"], {}), (run, None),
+                    (run[:2] + ["-e", "LAMPLIGHTER_FIND="] + run[2:], None),
+                    (["docker", "compose", "up", "-d"], None), ("python3 -m lamplighter serve", plain)]
+        with mock.patch("_posixsubprocess.fork_exec", side_effect=AssertionError("it was started")), \
+                mock.patch("os.posix_spawn", side_effect=AssertionError("it was started")):
+            for words, env in careless:
+                with self.subTest(words=words), self.assertRaisesRegex(PermissionError, "LAMPLIGHTER_FIND=off"):
+                    subprocess.Popen(words, env=env, shell=isinstance(words, str))
+        with mock.patch.dict(os.environ, LAMPLIGHTER_FIND=""):
+            for start in (lambda: subprocess.Popen(serve), lambda: os.system("true"), lambda: os.execv("/nowhere", ["/nowhere"]),
+                          lambda: os.posix_spawn("/nowhere", ["/nowhere"], {})):
+                with self.assertRaises(PermissionError):
+                    start()
+        self.assertEqual(len(tests.REFUSED), len(careless) + 4)
+        tests.REFUSED.clear()
+
+    def test_one_that_is_told_not_to_is_started(self):
+        for said in ("off", "127.0.0.1:%d" % 5555):
+            subprocess.run([sys.executable, "-c", ""], env=dict(os.environ, LAMPLIGHTER_FIND=said), check=True)
+        for more in (["-e", "LAMPLIGHTER_FIND=off"], ["--network", "none"]):
+            self.assertFalse(tests._searches(["docker", "run"] + more + ["ghcr.io/example/lamplighter"], None))
+        self.assertEqual(tests.REFUSED, [])
 
 
 class Finding(Case):
@@ -297,7 +327,7 @@ class Playing(Case):
             p = mock.patch.object(link, name, v)
             p.start()
             self.addCleanup(p.stop)
-        self.now = EVENING
+        self.now, self.steps = EVENING, []
         self.finder = find.Finder([], wait=0.4)
         self.player = None
         self.steady, self.calm = self.pretend(100), self.pretend(150)
@@ -326,6 +356,7 @@ class Playing(Case):
 
     def plays(self, s, n, look, timeout=40, count=10):
         """Frames of `look` reach the string of tree `n`."""
+        self.steps.append(time.monotonic())
         def frames():
             t = self.tree(n)
             return t.get("look") == look and t.get("string") == "ok" and s.mode == "rt" and len(s.frames)
@@ -338,13 +369,10 @@ class Playing(Case):
         """The two that behave had no gap: none longer than two frames since `since`, and the machine's own hiccups
         (a stalled clock would show on both at the same moment) are let pass once."""
         time.sleep(max(0.0, since + 3 - time.monotonic()))
-        for s in (self.steady, self.calm):
-            gaps = s.gaps(since=since)
-            self.assertGreater(len(gaps), 20)
-            self.assertLess(sorted(gaps)[-2], 0.1 * SLACK, "a gap of %.0f ms" % (1000 * sorted(gaps)[-2]))
-            self.assertLess(max(gaps), 0.25 * SLACK)
+        no_gap(self, {"Steady": (self.steady, 0.1), "Calm": (self.calm, 0.1)}, since, spared=0.25)
 
     def says(self, n, words, timeout=30):
+        self.steps.append(time.monotonic())
         ok = wait_for(lambda: words in (self.tree(n).get("problem") or ""), timeout)
         self.assertTrue(ok, self.tree(n))
         self.assertTrue(any(p.startswith(looks.label(n) + ": ") and words in p for p in self.player.state()["problems"]))
@@ -359,6 +387,7 @@ class Playing(Case):
         return s, self.add("Odd One", s), t
 
 
+@steady
 class ActingOut(Playing):
     def test_another_number_of_bulbs(self):
         s, n, t = self.act_out(leds=333)
@@ -478,6 +507,7 @@ class ActingOut(Playing):
 
 
 class GoneAndBack(Playing):
+    @steady
     def test_a_minute_away_and_back_one_of_them_at_a_new_address(self):
         """Both are unplugged for a minute; the schedule moves on meanwhile. Nobody does anything."""
         s, n, t = self.act_out(leds=100)
@@ -490,7 +520,9 @@ class GoneAndBack(Playing):
         moved.unplug()
         self.says(n, "No answer from the string")
         self.now = EVENING.replace(hour=19, minute=30)
+        self.steps.append(time.monotonic())
         time.sleep(MINUTE)
+        self.steps.append(time.monotonic())
         s.frames, moved.frames = [], []
         s.plug()
         moved.plug(0)
@@ -548,6 +580,7 @@ class GoneAndBack(Playing):
         self.plays(s, n, "Gold Glow")
         self.assertEqual(self.tree(n)["why"], "program")
 
+    @steady
     def test_the_twinkly_app_has_it_until_the_schedules_next_change(self):
         s, n, t = self.act_out(leds=100)
         self.plays(s, n, "Gold Glow")

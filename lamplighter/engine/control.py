@@ -153,6 +153,8 @@ class Control(object):
 
     def _control(self):
         now = self.now()
+        while self.news:
+            log(self.news.popleft())
         self._learn()
         self._sync_trees()
         self.transitions.refresh()

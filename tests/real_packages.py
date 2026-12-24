@@ -27,6 +27,7 @@ HOUSE, NET, DATA, NEWER = NAME + "-house", NAME + "-net", NAME + "-data", NAME +
 PORT, HA, LOOK = 18790, 18791, 18792                    # on this computer only
 TOKEN = "a-pretend-token.of-no-worth-1234567890"         # lamplighter/homeassistant/pretend.py
 STOP_S = 5
+NOT_FOUND = ["-e", "LAMPLIGHTER_FIND=off"]              # no container of these looks for strings: tests/__init__.py refuses one that may
 MINE = "arm64" if platform.machine() in ("arm64", "aarch64") else "amd64"
 
 
@@ -77,7 +78,7 @@ def clean():
 
 def house(*args):
     """The pretend house, in a container of this machine's kind: its strings' addresses."""
-    docker("create", "--name", HOUSE, "--network", NET, "--network-alias", "supervisor", "--user", "0",
+    docker("create", "--name", HOUSE, "--network", NET, "--network-alias", "supervisor", "--user", "0", *NOT_FOUND,
            "-p", "127.0.0.1:%d:8123" % HA, "-p", "127.0.0.1:%d:8099" % LOOK, "--entrypoint", "python3",
            images.tag("docker", MINE), "/house/pretend_house.py", *args)
     with tempfile.TemporaryDirectory() as d:
@@ -102,10 +103,10 @@ def run_addon(image, options=None):
     """The add-on as the Supervisor starts it, but for the host's network: here it is a network of its own."""
     docker("volume", "create", DATA)
     # as the Supervisor makes them: the storage and the options are root's, and nobody else may read the options
-    docker("run", "--rm", "--user", "0", "-v", DATA + ":/data", "--entrypoint", "sh", images.tag("docker", MINE), "-c",
+    docker("run", "--rm", *NOT_FOUND, "--user", "0", "-v", DATA + ":/data", "--entrypoint", "sh", images.tag("docker", MINE), "-c",
            "umask 077; echo '%s' > /data/options.json; chown root:root /data" % json.dumps(options or {"home_network": False}))
     docker("create", "--init", "--name", NAME, "--network", NET, "-p", "127.0.0.1:%d:8790" % PORT, "-v", DATA + ":/data",
-           "-e", "TZ=Europe/Paris", "-e", "SUPERVISOR_TOKEN=" + TOKEN, image)
+           "-e", "TZ=Europe/Paris", "-e", "SUPERVISOR_TOKEN=" + TOKEN, *NOT_FOUND, image)
     docker("start", NAME)
 
 
@@ -130,8 +131,8 @@ print(json.dumps({"found": [str(p) for p in found], "said": said, "version": str
 
 
 def step_schema():
-    got = json.loads(docker("run", "--rm", "-v", HERE + ":/repo:ro", "--entrypoint", "python3", SUPERVISOR % images.MACHINES[MINE],
-                            "-c", READ).splitlines()[-1])
+    got = json.loads(docker("run", "--rm", *NOT_FOUND, "-v", HERE + ":/repo:ro", "--entrypoint", "python3",
+                            SUPERVISOR % images.MACHINES[MINE], "-c", READ).splitlines()[-1])
     assert got == {"found": ["/repo/addon/config.yaml"], "said": [], "version": images.version.version(),
                    "image": images.tag("addon").rpartition(":")[0], "changes": "# Changes"}, got
     return "the Supervisor 2026.12.4 takes the repository and its one add-on, without a warning"
@@ -142,7 +143,7 @@ def step_start():
     network()
     for machine in sorted(images.MACHINES):
         docker("run", "-d", "--platform", "linux/" + machine, "--name", NAME, "-p", "127.0.0.1:%d:8790" % PORT,
-               images.tag("docker", machine))
+               *NOT_FOUND, images.tag("docker", machine))
         out.append(first_page("docker " + machine, "http://127.0.0.1:%d/" % PORT))
         house("--addon", NAME)
         run_addon(images.tag("addon", machine))
@@ -181,7 +182,7 @@ def documented():
             images.NAME: images.tag("docker", MINE)}
     assert set(swap) <= set(words), words
     words = [swap.get(w, w) for w in words]
-    return words[1:2] + ["--network", NET] + words[2:]
+    return words[1:2] + ["--network", NET] + NOT_FOUND + words[2:]
 
 
 def newer():
@@ -307,7 +308,7 @@ def step_demo():
     out = []
     for more, ask_now in ((["-d"], lambda: ask("http://127.0.0.1:%d/now" % PORT)[1]),
                           (["-d", "--network", "none"], lambda: docker("exec", NAME, "wget", "-qO-", "http://127.0.0.1:8790/now"))):
-        docker(*words[:1] + more + [w for w in words[1:] if "none" not in more or w not in ("-p", swap["8790:8790"])])
+        docker(*words[:1] + more + NOT_FOUND + [w for w in words[1:] if "none" not in more or w not in ("-p", swap["8790:8790"])])
 
         def play():
             try:

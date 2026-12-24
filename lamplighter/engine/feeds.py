@@ -118,7 +118,7 @@ class Feed(object):
 
     def _read(self):
         """The thread that reads the renderer. It alone touches the pipe, and closes it: closed by another thread while this
-        one reads, it can end the whole program (Python 3.9)."""
+        one reads, it can end the whole program (Python 3.9). It waits for the renderer's end too: close() may be the clock's."""
         src = self.proc.stdout
         try:
             head = json.loads(src.readline().decode() or "null")
@@ -158,6 +158,7 @@ class Feed(object):
                 self.ended = True
             if self.failed and not self.closed:         # one that was let go has not failed
                 log("render %s on %s failed: %s" % (self.look, self.string, self.failed))
+            self.proc.wait()
 
     def ready(self):
         if self.failed:
@@ -184,7 +185,6 @@ class Feed(object):
             self.proc.kill()
         except OSError:
             pass
-        threading.Thread(target=self.proc.wait, daemon=True).start()
 
 
 class Cue(object):

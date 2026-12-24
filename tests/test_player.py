@@ -6,6 +6,7 @@ test_a_slot_change_leaves_no_gap is its short form.
 """
 import contextlib, datetime, io, json, os, queue, shutil, tempfile, threading, time, types, unittest
 import urllib.error, urllib.request
+from unittest import mock
 
 from lamplighter import app
 from lamplighter.engine import clear_lights
@@ -16,6 +17,8 @@ from lamplighter.engine import settings
 from lamplighter.engine.programs import own_lights_for
 from lamplighter.strings import link
 from lamplighter.strings.pretend import PretendString
+from tests import steady as steady_module
+from tests.steady import no_gap, steady
 
 DAY = datetime.date(2037, 11, 10)
 SHIPPED = os.path.join(settings.STARTER, "programs")
@@ -642,6 +645,10 @@ class Live(unittest.TestCase):
                       and self.tree("fir")["streaming"] == (fir is not None), timeout)
         self.assertTrue(ok, self.player.state()["summary"])
 
+    def no_gap(self, since):
+        """No frame went missing: none came later than one and a half times the string's own pace."""
+        no_gap(self, dict((n, (f, 1.5 / looks.STRINGS[n].fps)) for n, f in self.fakes.items()), since)
+
     def test_same_look_on_both_trees_is_in_step(self):
         self.playing("Gold Glow", "Gold Glow")
         self.assertTrue(wait_for(lambda: len(self.fakes["spruce"].frames) > 10))
@@ -656,6 +663,7 @@ class Live(unittest.TestCase):
         self.assertTrue(all(fr in fir for _, fr in self.fakes["fir"].frames[-10:]))
         self.assertEqual((self.fakes["fir"].mode, self.fakes["spruce"].mode), ("rt", "rt"))
 
+    @steady
     def test_a_slot_change_leaves_no_gap(self):
         self.playing("Gold Glow", "Gold Glow")
         t = time.monotonic()
@@ -664,11 +672,35 @@ class Live(unittest.TestCase):
         self.clock[0] = at("09:00")
         self.playing("Classic 6 Blink", "Leaf Drift Plum")
         time.sleep(2)
-        for n, f in self.fakes.items():
-            period = 1.0 / looks.STRINGS[n].fps
-            gaps = f.gaps(since=t)
-            self.assertGreater(len(gaps), 20)
-            self.assertLess(max(gaps), 1.5 * period, "%s: a %.0f ms gap" % (n, max(gaps) * 1000))
+        self.no_gap(t)
+
+    @steady
+    def test_the_frames_go_on_while_the_control_loop_is_busy(self):
+        """It holds the Player's lock while it starts processes and writes files, however long that takes."""
+        self.playing("Gold Glow", "Gold Glow")
+        t = time.monotonic()
+        for _ in range(4):
+            with self.player.lock:
+                time.sleep(0.6)
+            time.sleep(0.1)
+        self.no_gap(t)
+
+    def test_a_pause_in_the_program_is_found_on_a_busy_computer_too(self):
+        """steady.py lets a late frame pass only when the same thing done again has none."""
+        inner, result = Live("test_a_slot_change_leaves_no_gap"), unittest.TestResult()
+        self.addCleanup(steady_module.pause(0.1))
+        with mock.patch.multiple(steady_module, TRIES=2, BUSY_S=0), mock.patch("sys.stderr", io.StringIO()) as said:
+            inner.run(result)
+        self.assertEqual((len(result.failures), len(result.errors), said.getvalue().count("held others up")), (1, 0, 2))
+        self.assertIn("Late: ", result.failures[0][1])
+
+    def test_only_the_time_this_process_had_no_turn_is_taken_off(self):
+        """The clock asked to wake at 10 and at 20 s. The first time it was 0.2 s late while the program computed for 0.15 s."""
+        with mock.patch.object(steady_module, "TURNS", [(10.0, 10.2, 0.15), (20.0, 20.2, 0.0)]):
+            self.assertAlmostEqual(steady_module.without_a_turn(9.95, 10.21), 0.05)
+            self.assertAlmostEqual(steady_module.without_a_turn(19.95, 20.21), 0.2)
+            self.assertAlmostEqual(steady_module.without_a_turn(20.1, 20.21), 0.1)
+            self.assertEqual(steady_module.without_a_turn(11.0, 19.9), 0)
 
     def test_a_pick_from_home_assistant_wins_until_the_next_slot(self):
         self.playing("Gold Glow", "Gold Glow")
@@ -1222,6 +1254,7 @@ class Live(unittest.TestCase):
                                      headers={"Content-Type": "application/json"}, method="POST")
         return json.load(urllib.request.urlopen(req))
 
+    @steady
     def test_brightness_on_a_streaming_tree_needs_no_login_and_leaves_no_gap(self):
         srv = app.serve_http(self.player, 0)
         base = "http://127.0.0.1:%d" % srv.server_address[1]
@@ -1243,10 +1276,7 @@ class Live(unittest.TestCase):
                 self.assertEqual(self.tree(n)["relogins"], relogins[n])
                 self.assertEqual(self.tree(n)["underruns"], 0)
                 self.assertEqual((self.tree(n)["brightness"], self.tree(n)["brightness_set"]), (25, 25))
-                period = 1.0 / looks.STRINGS[n].fps
-                gaps = f.gaps(since=t)
-                self.assertGreater(len(gaps), 20)
-                self.assertLess(max(gaps), 1.5 * period, "%s: a %.0f ms gap" % (n, max(gaps) * 1000))
+            self.no_gap(t)
             st = json.load(urllib.request.urlopen(base + "/state"))
             self.assertEqual(st["spruce"]["brightness"], 25)
             for path in ("/tree/fir/brightness?level=101", "/tree/fir/brightness?level=x",

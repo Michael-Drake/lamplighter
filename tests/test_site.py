@@ -6,7 +6,7 @@ from lamplighter.engine import library, settings
 from lamplighter.engine import log as log_module
 from lamplighter.demo import PretendHome
 from lamplighter.pages import drawing, guard, icons, site
-from tests import SLACK
+from tests.steady import in_time, steady
 from tests import home as home_module
 
 PAGES = os.path.dirname(site.__file__)
@@ -42,7 +42,7 @@ class Home(unittest.TestCase):
         log_module.SINK = cls.sink
         library.load(settings.seed_dir())
 
-    def ask(self, path, doc=None, method=None, headers=None, body=None):
+    def ask(self, path, doc=None, method=None, headers=None, body=None, wait=60):
         """(status, headers, body) of one request; `headers` over the plain ones, None takes one away."""
         body = json.dumps(doc).encode() if doc is not None else body
         h = {"Host": "127.0.0.1:%d" % self.port}
@@ -51,7 +51,7 @@ class Home(unittest.TestCase):
         if doc is not None:
             h.update(JSON)
         h.update(headers or {})
-        con = http.client.HTTPConnection("127.0.0.1", self.port, timeout=60)
+        con = http.client.HTTPConnection("127.0.0.1", self.port, timeout=wait)
         try:
             con.putrequest(method or ("POST" if body is not None else "GET"), "/" + path, skip_host=True, skip_accept_encoding=True)
             for k, v in h.items():
@@ -395,6 +395,7 @@ class TheExamples(Home):
 class Twenty(Home):
     TREES = [dict(t, leds=60) for t in home_module.some_trees(20)]
 
+    @steady
     def test_twenty_trees_and_now_stays_quick(self):
         times = []
         for _ in range(20):
@@ -402,7 +403,7 @@ class Twenty(Home):
             d = self.now()
             times.append(time.monotonic() - at)
         self.assertEqual((len(d["trees"]), max(len(t["label"]) for t in d["trees"])), (20, 40))
-        self.assertLess(sorted(times)[10], 0.1 * SLACK)
+        in_time(sorted(times)[10], 0.1, "now")
         self.assertEqual(len(self.json("book.json")[1]["trees"]), 20)
 
 
@@ -425,10 +426,11 @@ class TheDrawingProcess(Home):
         busy.join(60)
         self.assertEqual(answers, [200])
 
+    @steady
     def test_now_is_quick_while_a_heavy_look_is_drawn(self):
         heavy = dict(LOOK, style="drift", settings={"seconds": 60, "every": 0.2})
         done = []
-        t = threading.Thread(target=lambda: done.append(self.ask("preview", {"tree": "spruce", "entry": heavy})[0]))
+        t = threading.Thread(target=lambda: done.append(self.ask("preview", {"tree": "spruce", "entry": heavy}, wait=300)[0]))
         t.start()
         times, skipped = [], self.home.player.late
         while t.is_alive():
@@ -438,8 +440,8 @@ class TheDrawingProcess(Home):
             time.sleep(0.02)
         self.assertEqual(done, [200])
         self.assertGreater(len(times), 3)
-        self.assertLess(sorted(times)[len(times) * 9 // 10], 0.1 * SLACK)
-        self.assertEqual(self.home.player.late, skipped)
+        in_time(sorted(times)[len(times) * 9 // 10], 0.1, "now")
+        in_time((self.home.player.late - skipped) * self.home.player.period, self.home.player.period, "the clock stood still")
 
     def test_it_ends_with_the_program(self):
         with tempfile.TemporaryDirectory() as root:
