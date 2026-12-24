@@ -87,6 +87,9 @@ class NothingLeaves(unittest.TestCase):
             subprocess.run([sys.executable, "-c", ""], env=dict(os.environ, LAMPLIGHTER_FIND=said), check=True)
         for more in (["-e", "LAMPLIGHTER_FIND=off"], ["--network", "none"]):
             self.assertFalse(tests._searches(["docker", "run"] + more + ["ghcr.io/example/lamplighter"], None))
+        for words in (["network", "create", "lamplighter-try"], ["volume", "create", "lamplighter"], ["start", "lamplighter"]):
+            self.assertFalse(tests._searches(["docker"] + words, None))                      # these start no new container
+        self.assertTrue(tests._searches(["docker", "--context", "x", "container", "create", "example/lamplighter"], None))
         self.assertEqual(tests.REFUSED, [])
 
 

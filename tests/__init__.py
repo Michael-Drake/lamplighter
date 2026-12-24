@@ -38,7 +38,8 @@ def _searches(words, env):
     if not finds_nobody(env.get("LAMPLIGHTER_FIND")):
         return True
     line = " ".join(words)
-    if not re.search(r"\bdocker\b.*(\b(run|create)\b.*lamplighter|\bcompose\b.*\b(up|run|create|start)\b)", line, re.S):
+    if not re.search(r"\bdocker\s+(-\S+\s+(\S+\s+)?)*?((container\s+)?(run|create)\b.*lamplighter|"
+                     r"compose\b.*\b(up|run|create|start)\b)", line, re.S):
         return False
     if any(name in line.split() or "compose" in line for name in TOLD):
         return False

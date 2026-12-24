@@ -276,8 +276,8 @@ class WhoIsAnswered(Home):
         return out, trees, [len(s.brightness_sets) for s in self.home.strings.values()]
 
     def settled(self):
-        self.assertTrue(wait_for(lambda: all(t.link.about and t.link._read and t.link.brightness_set is not None
-                                             for t in self.home.player.trees.values())))
+        self.assertTrue(wait_for(lambda: all(t.link.about and t.learned is t.link.about and t.link._read
+                                             and t.link.brightness_set is not None for t in self.home.player.trees.values())))
         time.sleep(0.6)
         return self.as_it_is()
 
