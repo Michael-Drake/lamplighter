@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Make a look · Lamplighter</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="static/common.css">
+<link rel="stylesheet" href="static/look-colors.css">
+<link rel="stylesheet" href="static/look.css">
+<script type="module" src="static/look.js"></script>
+</head>
+<body>
+<main class="editor">
+  <header>
+    <h1 id="title">Make a look</h1>
+    <p class="sub" id="sub"></p>
+    <p class="sub" id="loading" role="status">One moment…</p>
+    <noscript><p>This page needs JavaScript. Turn it on in your browser’s settings and load the page again.</p></noscript>
+  </header>
+  <div class="work" id="work" hidden>
+    <section class="picture" aria-label="Preview">
+      <div class="dark-ground"><canvas class="big" id="tree"></canvas><canvas class="line" id="strip"></canvas></div>
+      <p class="note" id="picture-words" role="status"></p>
+      <div id="which"></div>
+    </section>
+    <form class="form" id="form" autocomplete="off"></form>
+  </div>
+</main>
+</body>
+</html>

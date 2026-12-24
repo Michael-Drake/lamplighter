@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lamplighter</title>
+<meta name="application-name" content="Lamplighter">
+<meta name="theme-color" content="#0b0a1a">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="static/common.css">
+<link rel="stylesheet" href="static/trees.css">
+<script type="module" src="static/trees.js"></script>
+</head>
+<body>
+<main>
+  <h1 class="unseen">Your trees now</h1>
+  <ul class="problems" id="problems" role="status" hidden></ul>
+  <p class="note" id="making" role="status" hidden>Today’s schedule is still being made. The trees follow it in a moment.</p>
+  <div class="scene" id="scene"></div>
+  <section class="all" id="all" aria-label="All trees" hidden>
+    <div class="buttons">
+      <button type="button" id="all-back">All trees: back to schedule</button>
+      <button type="button" id="all-staples" aria-describedby="staples-note" hidden>Staples only</button>
+    </div>
+    <p class="note" id="staples-note" hidden>Only the favorites, for the rest of the day.</p>
+  </section>
+</main>
+</body>
+</html>

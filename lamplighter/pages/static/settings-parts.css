@@ -1,0 +1,64 @@
+/* The settings page's sections The day, Seasons, How looks change over, Built-in lights and Example tastes. */
+.parts-heading { font-size: 18px; margin-top: 14px !important; }
+.parts-heading + .note { margin-top: -10px; max-width: 65ch; }
+.parts-lead { font-weight: 500; }
+.part h4 { font-size: 16px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+.part > .setting > select { max-width: 24em; }
+.parts-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 13em), 1fr)); gap: 16px; align-items: start; max-width: 40em; }
+.parts-pair > * { min-width: 0; }
+.parts-stack { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.parts-stack > button { justify-self: start; }
+.parts-stack .setting > select { max-width: 18em; }
+.parts-off > h3, .parts-off > p { color: var(--muted); }
+.parts-row { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; justify-content: space-between; }
+.parts-row > :first-child { flex: 1 1 12em; min-width: 0; overflow-wrap: anywhere; }
+.parts-row .note { display: block; }
+.parts-add { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: end; }
+.parts-add > .field { flex: 0 1 16em; }
+.parts-now { display: inline-block; font: 600 12px/1.4 var(--body); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--accent-text); color: var(--accent-text); vertical-align: middle; }
+
+/* today's schedule: a time and the looks that begin then */
+.parts-today { list-style: none; margin: 0; padding: 0; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); overflow: hidden; transition: opacity 0.2s; }
+.parts-today:empty { display: none; }
+.parts-today.parts-old { opacity: 0.5; }
+.parts-today > li { display: flex; gap: 4px 12px; align-items: baseline; padding: 8px 18px; border-top: 1px solid var(--line); }
+.parts-today > li:first-child { border-top: 0; }
+.parts-today > li > div { flex: 1 1 0; min-width: 0; overflow-wrap: anywhere; }
+.parts-today > li[aria-current] { font-weight: 600; }
+.parts-time { flex: 0 0 5.2em; font-variant-numeric: tabular-nums; color: var(--muted); }
+
+/* a form in a sheet, and its ticks */
+.parts-form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+.parts-form p { margin: 0; }
+.parts-sheet > .bad { margin: 12px 0 0; }
+.parts-sheet > .buttons { position: sticky; bottom: -20px; margin: 16px -20px -20px; padding: 12px 20px max(20px, env(safe-area-inset-bottom, 0px)); background: var(--panel); border-top: 1px solid var(--line); }
+.parts-ticks, .parts-end { border: 1px solid var(--line); border-radius: 12px; margin: 0; padding: 8px 14px; min-width: 0; }
+.parts-end { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 12px 14px 14px; }
+.parts-ticks > legend, .parts-end > legend { font-weight: 600; padding: 0 4px; }
+.parts-ticks .check > span { min-width: 0; padding: 6px 0; overflow-wrap: anywhere; }
+.parts-ticks .check .note { display: block; }
+.parts-ticks .check:has(:disabled) { cursor: default; }
+.parts-ticks .check:has(:disabled) .parts-name { color: var(--muted); }
+.parts-scroll { max-height: 45dvh; overflow: auto; overscroll-behavior: contain; }
+
+/* the change between two looks: its picture beside its settings, or above them on a phone */
+.parts-change { display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px; }
+.parts-film { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; align-content: start; }
+.parts-tree { display: block; width: 100%; height: 300px; }
+.parts-film > .note { min-height: 3em; }
+.parts-value { flex: none; min-width: 6em; text-align: right; font-variant-numeric: tabular-nums; }
+.parts-color { display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; min-height: 44px; }
+.parts-color > select { flex: 1 1 10em; width: auto; min-width: 0; }
+.parts-color > input { flex: none; }
+.parts-dots { display: flex; gap: 4px; padding: 8px; border-radius: 10px; background: #0b0a1a; }
+.parts-dot { width: 16px; height: 16px; border-radius: 50%; }
+.parts-wait { display: none; }
+@media (min-width: 760px) {
+  .parts-change { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); }
+  .parts-film { position: sticky; top: 16px; }
+}
+@media (max-width: 759px) {                /* the picture stays in sight while its settings are tried */
+  .parts-film { display: contents; }
+  .parts-film > .dark-ground { position: sticky; top: 0; z-index: 2; }
+  .parts-tree { height: 210px; }
+}

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Set up · Lamplighter</title>
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="static/common.css">
+<link rel="stylesheet" href="static/setup.css">
+<script type="module" src="static/setup.js"></script>
+</head>
+<body>
+<main class="setup">
+  <header>
+    <h1 id="title">Welcome to Lamplighter</h1>
+    <p class="sub" id="intro">Light shows for your Christmas trees, fresh every day. First, your light strings.</p>
+  </header>
+
+  <section id="playing" aria-labelledby="playing-title" hidden>
+    <h2 id="playing-title" tabindex="-1">Starting your lights</h2>
+    <p class="sub" id="making" role="status"></p>
+    <div class="stage" id="stage"></div>
+    <div class="buttons" id="onward" hidden>
+      <a class="button main" href="book">Open the Light Book</a>
+      <a class="button" href="./">See your trees</a>
+      <button type="button" class="plain" id="another">Add another tree</button>
+    </div>
+  </section>
+
+  <section id="choose" aria-labelledby="choose-title">
+    <h2 id="choose-title">Your light strings</h2>
+    <div class="searching">
+      <p class="sub" id="search" role="status">Looking for your light strings…</p>
+      <button type="button" id="again" hidden>Look again</button>
+    </div>
+    <p class="note" id="height-note" hidden>The height is optional. It lets Lamplighter draw your trees beside each other at the right size.</p>
+    <div class="strings" id="strings"></div>
+    <form id="typed" novalidate hidden>
+      <div class="field">
+        <label for="address" id="address-label">Not listed? Type its address</label>
+        <div class="typed-row">
+          <input type="text" id="address" inputmode="url" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="192.0.2.10" aria-describedby="address-why address-note">
+          <button type="submit" id="look">Look there</button>
+        </div>
+        <p class="bad" id="address-why" role="alert" hidden></p>
+        <p class="note" id="address-note">The Twinkly app shows it: open the string there, then its device details, and find “IP address”.</p>
+      </div>
+    </form>
+    <aside class="panel" id="before" aria-labelledby="before-title" hidden>
+      <h3 id="before-title">One app at a time</h3>
+      <p>A string follows whoever spoke to it last. If Home Assistant’s own Twinkly integration uses these strings, turn it off there. If they have a schedule (timer) in the Twinkly app, turn that off too. Otherwise the lights may freeze or jump.</p>
+      <p class="note">If you use neither, there is nothing to do.</p>
+    </aside>
+    <p class="note" id="home" hidden><span id="home-said"></span> <a href="settings#homeassistant" id="home-link">Connect it in Settings</a></p>
+    <div class="buttons" id="go">
+      <button type="button" class="main" id="start" hidden>Start the lights</button>
+      <p class="note" id="starting" role="status"></p>
+    </div>
+  </section>
+  <noscript><p>This page needs JavaScript. Turn it on in your browser’s settings and load the page again.</p></noscript>
+</main>
+</body>
+</html>

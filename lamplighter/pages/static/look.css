@@ -1,0 +1,60 @@
+/* The look editor: the picture stays in view beside the form, or above it on a phone. */
+.editor { gap: 20px; }
+.editor .sub { margin: 4px 0 0; }
+.work { display: grid; grid-template-columns: minmax(0, 1fr); gap: 20px; align-items: start; }
+.picture { min-width: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; }
+.picture .dark-ground { padding: 8px 10px 12px; }
+.picture canvas { display: block; width: 100%; }
+.picture .big { height: min(32dvh, 300px); }
+.picture .line { height: 26px; margin-top: 6px; }
+.picture p { margin: 0; font-size: 14px; } .picture p:empty { display: none; }
+#which:empty { display: none; }
+#which .field { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; }
+.form { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px; min-width: 0; }
+.piece, .settings, .maybe, .maybe > div, .group, .special { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; min-width: 0; align-content: start; }
+.maybe, .maybe > div { gap: 10px; } .maybe > div:empty { display: none; }
+.settings { gap: 24px; }
+.settings:empty { display: none; }
+.piece > h2 { margin: 0; } .piece p, .settings p, .special p, .ending p { margin: 0; }
+.special { justify-items: start; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.group { border: 0; margin: 0; padding: 0; gap: 10px; }
+.group > legend { font-weight: 500; padding: 0; margin-bottom: 6px; }
+.check > span { min-width: 0; overflow-wrap: anywhere; }
+.more > summary { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 500; color: var(--accent-text); list-style: none; }
+.more > summary::-webkit-details-marker { display: none; }
+.more > summary::before { content: ""; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.more[open] > summary::before { transform: rotate(45deg); }
+.more > .settings { padding-top: 12px; }
+textarea { resize: vertical; }
+
+.numbered { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.numbered > input[type="range"] { flex: 1 1 0; min-width: 0; }
+.numbered > input[type="number"] { flex: 0 0 5.2em; width: 5.2em; font-variant-numeric: tabular-nums; }
+.numbered > .unit { flex: 0 0 auto; color: var(--muted); font-size: 14px; min-width: 3.6em; }
+.again { justify-self: start; }
+.ticks { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.dot-one { flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: 0 0 0 1px var(--field); }
+
+/* saving stays in reach */
+.ending { position: sticky; bottom: 0; z-index: 4; background: var(--bg); border-top: 1px solid var(--line); padding: 12px 0 max(12px, env(safe-area-inset-bottom, 0px)); display: grid; gap: 10px; }
+body > #said { bottom: calc(92px + env(safe-area-inset-bottom, 0px)); pointer-events: none; }     /* above the buttons */
+.rest { margin-top: -16px; }
+.stack { display: grid; }
+.news { border-color: var(--accent); } .news p { margin: 0 0 10px; }
+
+@media (min-width: 820px) {
+  .work { grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: 36px; }
+  .picture { position: sticky; top: 12px; } .picture .big { height: min(62dvh, 520px); }
+}
+@media (max-width: 819px) {              /* only the lights themselves stay in view */
+  html { scroll-padding: calc(min(32dvh, 300px) + 80px) 0 90px; }          /* what has the focus is never under them */
+  .work, .picture { display: block; } .picture { display: contents; }
+  .picture > .dark-ground { position: sticky; top: 8px; z-index: 5; box-shadow: 0 0 0 8px var(--bg); }
+  .picture > p, .picture > #which { margin-top: 14px; } .form { margin-top: 24px; }
+}
+@media (max-width: 819px) and (max-height: 500px) { .picture > .dark-ground, .ending { position: static; } .picture .big { height: 220px; } }
+/* while a phone's keyboard is up there is no room for what stays in view, and it would lie over the field typed in */
+@media (max-width: 819px) and (pointer: coarse) {
+  .work:has(input[type="text"]:focus, input[type="number"]:focus, textarea:focus) :is(.picture > .dark-ground, .ending) { position: static; }
+}

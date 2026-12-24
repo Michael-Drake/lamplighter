@@ -1,0 +1,31 @@
+/* The trees on screen: night in light mode too, and every tree standing on one floor. */
+:root { --bg: #0b0a1a; --panel: #15132b; --fg: #ece8f6; --muted: #a29dbb; --line: #26233f; --field: #6f6a8c; --accent: #e3b85a; --accent-text: #e3b85a;
+  --bad: #ff8a80; --now: #ff4d4d; --strip: #07061a; color-scheme: dark; }
+body { background: linear-gradient(#0a0918, #0d0c20 70%, #100d1c) no-repeat #100d1c; display: flex; flex-direction: column; }
+nav.bar, .offline { width: 100%; }
+main { width: 100%; max-width: 1320px; gap: 20px; flex: 1; align-content: center; }
+.unseen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.problems { margin: 0; padding: 0; list-style: none; color: var(--bad); text-align: center; overflow-wrap: anywhere; }
+#making, #staples-note { text-align: center; margin: 0; }
+.scene { display: flex; flex-wrap: wrap; justify-content: center; align-items: flex-start; }
+.standing { flex: 0 1 var(--wide); min-width: 0; display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; padding: 0 6px 18px; border: 0; background: none; border-radius: 18px;
+  font-weight: 400; text-align: center; color: inherit; }
+.standing canvas { display: block; width: 100%; height: var(--tall); }
+.standing .who { display: block; font-family: var(--display); font-weight: 400; font-size: var(--name); line-height: 1.25; margin-top: 8px; }
+.standing .what { display: block; margin-top: 4px; font-size: 15px; } .standing .state { display: block; color: var(--muted); font-size: 14px; min-height: 1.4em; margin-top: 2px; }
+.standing .trouble { display: block; color: var(--bad); font-size: 14px; margin-top: 4px; }
+.standing.off .what { color: var(--muted); }
+/* one large tree in the middle; a few side by side; many in a grid */
+.scene.one { --wide: min(100%, 640px); --tall: clamp(320px, 66dvh, 800px); --name: 28px; }
+.scene.few { --wide: 25%; --tall: clamp(260px, 60dvh, 660px); --name: 22px; }
+.scene.few.three { --wide: 33.3%; } .scene.few.two { --wide: min(50%, 520px); }
+.scene.many { --wide: max(190px, 16.6%); --tall: 250px; --name: 18px; }
+@media (hover: hover) { .standing:hover .who { color: var(--accent-text); } }
+@media (max-width: 760px) {
+  .scene.few, .scene.few.three, .scene.few.two { --wide: 50%; --tall: clamp(210px, 38dvh, 320px); --name: 19px; }
+  .scene.many { --wide: max(150px, 25%); --tall: 210px; --name: 17px; }
+}
+@media (max-width: 480px) { .scene.many { --wide: 50%; } }
+.all { display: grid; gap: 8px; } .all .buttons { justify-content: center; }
+.all button { background: none; }
+.all button[aria-pressed="true"] { background: var(--accent); }

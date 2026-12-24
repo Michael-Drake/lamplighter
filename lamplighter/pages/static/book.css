@@ -1,0 +1,89 @@
+/* The Light Book: a day, the styles, the ways to combine, the saved looks and the drafts, each a list of rows with a
+   live tree and a strip of its bulbs. */
+html { overflow-anchor: none; }     /* book.js holds the page still itself */
+.intro { color: var(--muted); margin: 6px 0 0; max-width: 62ch; }
+#status { margin: 10px 0 0; } #status:empty { display: none; }
+section { scroll-margin-top: 12px; }
+.jumps { display: flex; flex-wrap: wrap; gap: 4px 6px; margin: 16px 0 0 -12px; }
+.jumps a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; border-radius: 12px; text-decoration: none; font-weight: 500; }
+
+/* what each tree plays now */
+.trees { display: grid; grid-template-columns: minmax(0, 1fr); background: var(--panel); border: 1px solid var(--line); border-radius: 14px; margin-top: 10px; overflow: hidden; }
+.tree1 { display: grid; grid-template-columns: minmax(0, 170px) minmax(0, 1fr) auto; gap: 4px 16px; align-items: center; padding: 12px 18px; min-width: 0; }
+.tree1 + .tree1 { border-top: 1px solid var(--line); }
+.tree1 .who { font-weight: 600; overflow-wrap: anywhere; } .tree1 .who small { font-weight: 400; color: var(--muted); font-size: 14px; }
+.tree1 .what { overflow-wrap: anywhere; min-width: 0; } .tree1 .what small { display: block; color: var(--muted); font-size: 14px; min-height: 1.5em; }
+.tree1 .treewords { grid-column: 1 / -1; font-size: 14px; }
+.tree1 .buttons { justify-content: flex-end; }
+.tree1 .buttons > :nth-child(3) { min-width: 96px; }
+.trees.many { grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); }
+.trees.many .tree1 { box-shadow: 1px 1px 0 var(--line); grid-template-columns: minmax(0, 1fr) auto; align-content: start; border: 0; }
+.trees.many .treewords .note { display: none; }      /* its sheet has them */
+.trees.many .who, .trees.many .what { grid-column: 1; } .trees.many .buttons { grid-column: 2; grid-row: 1 / span 2; }
+
+/* the day: a card for each time, with a picture for each tree */
+.oneday + .oneday { margin-top: 26px; }
+.oneday > h3 { margin: 18px 0 2px; } .oneday > .note { margin: 0; }
+.day { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 12px; margin-top: 10px; }
+.day.many { grid-template-columns: minmax(0, 1fr); }
+.slot { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 12px 12px 14px; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; align-content: start; min-width: 0; }
+.slot .time { margin: 0; font-family: var(--display); font-weight: 400; font-size: 21px; line-height: 1.1; }
+.slot .pair { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 8px; margin: 0 -4px; }
+.day.many .pair { grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(104px, 1fr)); }
+.slot figure { margin: 0; min-width: 0; text-align: center; padding: 4px 4px 6px; border-radius: 12px; }
+.slot .box { position: relative; height: 150px; }
+.slot .box canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.slot figcaption { font-size: 14px; font-weight: 600; line-height: 1.3; overflow-wrap: anywhere; margin-top: 6px; }
+.slot figcaption small { display: block; font-weight: 400; color: var(--muted); font-size: 12px; }
+.slot figcaption .who { display: block; color: var(--muted); font-size: 12px; margin-bottom: 2px; }
+.slot.dark { color: var(--muted); }
+
+/* a look: its name and number, what it does, its buttons, its tree and its strip */
+.list > .row { display: grid; grid-template-columns: 170px minmax(0, 1fr) 150px; grid-template-areas: "name desc tree" "strip strip strip"; gap: 10px 16px; align-items: start; padding: 14px 18px; }
+.list > .row.plays { grid-template-areas: "name desc tree" "play play tree" "strip strip strip"; }
+.row > .name { grid-area: name; } .row > .desc { grid-area: desc; } .row > .play { grid-area: play; align-self: end; }
+.row > canvas.tree { grid-area: tree; width: 150px; height: 170px; display: block; justify-self: end; }
+.row > canvas.strip { grid-area: strip; width: 100%; height: 30px; background: var(--strip); border-radius: 15px; display: block; }
+@media (prefers-color-scheme: light) { .row > canvas.strip { background: #0b0a1a; } }
+.name h4 { font-size: 16px; font-weight: 600; line-height: 1.4; margin: 0; overflow-wrap: anywhere; }
+.name small { display: block; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.num { display: block; font-family: var(--display); font-weight: 600; font-size: 30px; line-height: 1; color: var(--accent); margin-bottom: 4px; font-variant-numeric: tabular-nums; }
+.slot .num { font-size: 24px; margin-bottom: 2px; }
+.desc { overflow-wrap: anywhere; }
+.desc .say { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; } .desc .say b { color: var(--accent-text); font-weight: 500; }
+.meta { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pill { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: 999px; border: 1px solid var(--line); color: var(--muted); }
+.pill.on { color: var(--accent-text); border-color: var(--accent); }
+.change { display: inline-flex; align-items: center; justify-content: center; padding: 0 8px; min-height: 44px; min-width: 44px; font-size: 14px; }
+.list > .group { font: 500 12px/1.5 var(--body); letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); background: var(--bg); padding: 16px 18px 6px; }
+.swatches { display: flex; gap: 5px; flex-wrap: wrap; margin-top: 4px; min-height: 14px; }
+.sw { width: 14px; height: 14px; border-radius: 50%; box-shadow: 0 0 0 1px rgba(127, 127, 127, 0.25); }
+
+/* what is playing now, in red: the tree's picture in today's schedule, and the look's own row */
+.nowline { color: var(--accent-text); font-weight: 600; font-size: 14px; margin: 0; overflow-wrap: anywhere; }
+.slot figure.onnow { box-shadow: 0 0 0 3px var(--now); } .slot .nowline { color: var(--now); }
+.row.onnow { box-shadow: inset 0 0 0 3px var(--now); } .row.onnow .nowline { color: var(--now); }
+.playing { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; } .play .playing:not([hidden]) { margin-top: 8px; }
+.daynow:not([hidden]) { margin-top: 6px; }
+
+/* every tree, to play a look on */
+.pick { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; margin: 0 0 14px; }
+.pick button { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 12px; text-align: left; justify-items: start; }
+.pick button small { font-weight: 400; font-size: 14px; opacity: 0.8; }
+.playsheet .playing { min-height: 44px; margin-bottom: 14px; }
+
+.ways { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr)); gap: 12px; margin-top: 10px; }
+.ways div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 14px 16px; min-width: 0; overflow-wrap: anywhere; }
+.ways b { display: block; margin-bottom: 2px; }
+.tools { display: flex; flex-wrap: wrap; gap: 12px; align-items: flex-end; margin-bottom: 14px; } .tools .field { flex: 1 1 240px; }
+#found:empty, #tried:empty { display: none; }
+#no-trees p { margin: 0 0 14px; max-width: 62ch; }
+.problems { margin: 8px 0 0; padding: 0; list-style: none; overflow-wrap: anywhere; }
+
+@media (max-width: 720px) {
+  .list > .row { grid-template-columns: minmax(0, 1fr) 120px; grid-template-areas: "name tree" "desc tree" "strip strip"; gap: 8px 12px; padding: 14px 16px; }
+  .list > .row.plays { grid-template-areas: "name tree" "desc tree" "play play" "strip strip"; }
+  .row > canvas.tree { width: 120px; height: 140px; }
+  .trees:not(.many) .tree1 { grid-template-columns: minmax(0, 1fr); } .trees:not(.many) .buttons { justify-content: flex-start; margin-top: 4px; }
+  .tree1 { padding: 12px 16px; } .tree1 .buttons > button { padding: 10px 12px; min-width: 0; }
+}

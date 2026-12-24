@@ -1,0 +1,90 @@
+/* What every page of Lamplighter shares: the colors, the type, the bar, buttons, fields, lists and sheets. */
+@font-face { font-family: 'Fraunces'; font-weight: 300 600; font-display: swap; src: url(../fonts/fraunces.woff2) format('woff2'); }
+@font-face { font-family: 'Inter'; font-weight: 400 600; font-display: swap; src: url(../fonts/inter.woff2) format('woff2'); }
+:root {
+  --bg: #f4f1f7; --panel: #ffffff; --fg: #1c1a2b; --muted: #625e78; --line: #e3dfec; --field: #8d88a3;
+  --accent: #b8861f; --accent-text: #80590a; --on-accent: #1c1a2b; --bad: #b3261e; --now: #c8102e; --strip: #14122a;
+  --display: Fraunces, Georgia, serif; --body: Inter, system-ui, -apple-system, sans-serif; color-scheme: light;
+}
+@media (prefers-color-scheme: dark) { :root {
+  --bg: #0c0b1d; --panel: #15132b; --fg: #ece8f6; --muted: #a29dbb; --line: #26233f; --field: #6f6a8c;
+  --accent: #e3b85a; --accent-text: #e3b85a; --bad: #ff8a80; --now: #ff4d4d; --strip: #07061a; color-scheme: dark } }
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body { background: var(--bg); color: var(--fg); font: 400 16px/1.5 var(--body); margin: 0; min-height: 100dvh;
+  padding: 0 max(16px, env(safe-area-inset-right, 0px)) max(56px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px)); }
+[hidden] { display: none !important; }
+main { max-width: 980px; margin: 0 auto; display: grid; grid-template-columns: minmax(0, 1fr); gap: 40px; }
+main > *, .row > *, .field > * { min-width: 0; }
+h1 { font-family: var(--display); font-weight: 300; font-size: clamp(32px, 6vw, 48px); line-height: 1.15; margin: 0; letter-spacing: -0.01em; text-wrap: balance; overflow-wrap: anywhere; }
+h2 { font-family: var(--display); font-weight: 500; font-size: 24px; line-height: 1.25; margin: 0 0 4px; overflow-wrap: anywhere; }
+h3 { font-size: 16px; font-weight: 600; margin: 0; overflow-wrap: anywhere; }
+p { overflow-wrap: anywhere; }
+a { color: var(--accent-text); }
+.sub { color: var(--muted); margin: 0 0 14px; max-width: 65ch; }
+.note { color: var(--muted); font-size: 14px; }
+.bad { color: var(--bad); font-weight: 500; }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; }
+.list { display: grid; grid-template-columns: minmax(0, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.list > * { background: var(--panel); padding: 12px 18px; }
+
+/* the bar: the pages, one tap apart */
+nav.bar { max-width: 980px; margin: 0 auto; padding: max(10px, env(safe-area-inset-top, 0px)) 0 20px; display: flex; flex-wrap: wrap; gap: 4px; }
+nav.bar a { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; min-width: 44px; padding: 0 14px; border-radius: 12px; color: var(--muted); text-decoration: none; font-weight: 500; }
+nav.bar a[aria-current] { color: var(--fg); background: var(--panel); box-shadow: inset 0 0 0 1px var(--line); }
+
+/* buttons */
+button, .button { font: 500 16px/1.2 var(--body); min-height: 44px; min-width: 44px; padding: 10px 16px; border-radius: 12px; border: 1px solid var(--line);
+  background: var(--bg); color: var(--fg); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; text-align: center; text-decoration: none; overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+button:active, .button:active { opacity: 0.6; }
+button.main, .button.main { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button.bad { color: var(--bad); }
+button.plain { background: none; border-color: transparent; color: var(--accent-text); }
+button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
+button[aria-disabled="true"], button[aria-busy="true"], button:disabled { opacity: 0.45; cursor: default; }
+.buttons { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* fields: a label over its control, its words under it */
+.field { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; }
+.field > label, .field > .label { font-weight: 500; }
+.field > .note { margin: 0; }
+input[type="text"], input[type="number"], input[type="time"], input[type="date"], input[type="search"], input[type="password"], select, textarea {
+  font: 400 16px/1.3 var(--body); min-height: 44px; width: 100%; padding: 8px 12px; border-radius: 10px; border: 1px solid var(--field); background: var(--panel); color: var(--fg); margin: 0; }
+/* Safari draws its own small select unless told not to; the arrow is two gradients, as no picture may come in the CSS */
+select { appearance: none; -webkit-appearance: none; padding-right: 36px; text-overflow: ellipsis;
+  background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(-45deg, transparent 50%, var(--muted) 50%);
+  background-size: 6px 6px; background-position: right 18px center, right 12px center; background-repeat: no-repeat; }
+input[type="range"] { width: 100%; min-height: 44px; margin: 0; accent-color: var(--accent); }
+input[type="color"] { width: 56px; height: 44px; padding: 3px; border-radius: 10px; border: 1px solid var(--field); background: var(--panel); }
+.check { display: flex; gap: 12px; align-items: center; min-height: 44px; cursor: pointer; }
+.check > input { width: 24px; height: 24px; margin: 0; flex: none; accent-color: var(--accent); }
+
+/* a sheet: a dialog in the middle, or from the bottom of a phone */
+dialog.sheet { border: 1px solid var(--line); border-radius: 18px; background: var(--panel); color: var(--fg); padding: 20px; width: min(520px, calc(100vw - 32px)); max-height: min(85dvh, 720px); overflow: auto; overscroll-behavior: contain; }
+dialog.sheet::backdrop { background: rgba(8, 7, 20, 0.5); }
+dialog.sheet h2 { margin-bottom: 10px; }
+@media (max-width: 560px) { dialog.sheet { width: 100vw; max-width: 100vw; margin: auto 0 0; border-radius: 18px 18px 0 0; padding-bottom: max(20px, env(safe-area-inset-bottom, 0px)); } }
+
+/* lights are drawn on the dark in light mode too, so their colors read true */
+.dark-ground { background: #0b0a1a; border-radius: 12px; }
+#said { position: fixed; left: 50%; bottom: max(20px, env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: min(560px, calc(100vw - 32px)); width: max-content;
+  background: var(--fg); color: var(--bg); padding: 12px 18px; border-radius: 14px; z-index: 20; }
+#said:empty { display: none; }
+#said.failed { background: var(--bad); color: var(--panel); }
+.demo { display: flex; flex-wrap: wrap; align-items: center; gap: 0 14px; width: 100%; max-width: 980px; margin: -12px auto 14px; padding-left: 14px; color: var(--muted); font-size: 14px; }
+.demo button { font-size: 14px; padding: 10px 0; }
+.command { display: block; font-size: 14px; line-height: 1.5; background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; margin: 0 0 14px; overflow-wrap: anywhere; -webkit-user-select: all; user-select: all; }
+.offline { color: var(--accent-text); max-width: 980px; margin: 0 auto 12px; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; } }
+
+/* one tree's sheet (tree.js) */
+.treesheet > * + * { margin-top: 14px; }
+.treesheet > p, .treewords p { margin-bottom: 0; }
+.treesheet .treenow { font-family: var(--display); font-size: 22px; line-height: 1.25; margin-top: 0; }
+.treesheet .treestate { color: var(--muted); margin-top: 2px; }
+.treewords:not(:has(p:not([hidden]))) { display: none; }
+.treewords p { margin-top: 0; } .treewords p + p { margin-top: 6px; }
+.warn { color: var(--accent-text); font-weight: 500; }
+.level { display: flex; justify-content: space-between; gap: 12px; font-weight: 500; } .level output { font-variant-numeric: tabular-nums; }

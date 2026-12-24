@@ -1,0 +1,27 @@
+/* Choosing colors (look-colors.js), in the look editor and in the settings; then the settings' section Looks. */
+.color-line { display: flex; gap: 10px; align-items: center; min-width: 0; }
+.color-line > input { flex: none; } .color-line > select { flex: 1 1 0; min-width: 0; max-width: 22em; }
+.palette { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; min-width: 0; }
+.palette p { margin: 0; }
+.palette-row { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; }
+.swatch { width: 44px; height: 44px; padding: 5px; border-radius: 12px; border: 2px solid transparent; background: none; }
+.swatch > span { display: block; width: 100%; height: 100%; border-radius: 8px; box-shadow: inset 0 0 0 1px var(--field); }
+.swatch[aria-pressed="true"] { background: none; border-color: var(--accent); }
+.palette-row > button:not(.swatch) { margin-left: 4px; }
+.palette-one { display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.color-dots { display: inline-flex; flex-wrap: wrap; gap: 4px; } .color-dots > span { width: 16px; height: 16px; border-radius: 50%; box-shadow: 0 0 0 1px var(--field); }
+
+.looks-find { max-width: 26em; }
+.looks-row { display: flex; flex-wrap: wrap; gap: 2px 12px; align-items: center; padding: 8px 12px 8px 18px !important; }
+.looks-row > .looks-what { flex: 1 1 12em; min-width: 0; padding: 4px 0; overflow-wrap: anywhere; }
+.looks-what > strong { font-weight: 600; } .looks-what > .note { display: block; }
+.looks-row > .buttons { flex: 0 1 auto; gap: 0; margin-left: -12px; }
+.looks-row .buttons > * { font-size: 14px; padding: 8px 12px; background: none; border-color: transparent; }
+.looks-row .buttons > a { color: var(--accent-text); }
+.looks-number { color: var(--muted); font-variant-numeric: tabular-nums; }
+.looks-fold > summary { min-height: 44px; display: flex; align-items: center; gap: 10px; cursor: pointer; font-weight: 600; font-size: 18px; list-style: none; }
+.looks-fold > summary::-webkit-details-marker { display: none; }
+.looks-fold > summary::before { content: ""; width: 8px; height: 8px; border: solid var(--muted); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+.looks-fold[open] > summary::before { transform: rotate(45deg); }
+.looks-fold > .looks-inner { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; padding-top: 8px; justify-items: start; }
+.looks-inner > .list, .looks-inner > .field { width: 100%; } .looks-inner > p { margin: 0; }

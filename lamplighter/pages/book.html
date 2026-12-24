@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Light Book</title>
+<meta name="application-name" content="Lamplighter">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="stylesheet" href="static/common.css">
+<link rel="stylesheet" href="static/book.css">
+<script type="module" src="static/book.js"></script>
+</head>
+<body>
+<main>
+<header>
+  <h1 id="title">Light Book</h1>
+  <p class="intro" id="intro"></p>
+  <p class="note" id="status" role="status">Reading the looks…</p>
+  <ul class="problems bad" id="now-problems" hidden></ul>
+  <nav class="jumps" id="jumps" aria-label="On this page" hidden>
+    <a href="#now">Now</a><a href="#days">The day</a><a href="#styles">Styles</a><a href="#combine">Combine</a><a href="#looks">Saved looks</a><a href="#drafts">Drafts</a>
+  </nav>
+</header>
+
+<section id="now" aria-labelledby="now-h" hidden>
+  <h2 id="now-h">On the trees now</h2>
+  <div class="trees" id="now-trees"></div>
+</section>
+
+<section id="days" aria-labelledby="day-h">
+  <h2 id="day-h">A day on the trees</h2>
+  <p class="sub" id="day-sub"></p>
+  <p class="note" id="making" role="status" hidden>Today’s schedule is still being made. It shows here in a moment.</p>
+  <div class="panel" id="no-trees" hidden>
+    <p>Your schedule shows here once Lamplighter knows a tree. Until then every look below plays on this screen.</p>
+    <a class="button main" href="setup">Add a tree</a>
+  </div>
+  <div id="day-list"></div>
+</section>
+
+<section id="styles" aria-labelledby="styles-h">
+  <h2 id="styles-h">Styles</h2>
+  <p class="sub" id="styles-sub"></p>
+  <div class="list" id="style-list"></div>
+</section>
+
+<section id="combine" aria-labelledby="combine-h">
+  <h2 id="combine-h">Ways to combine</h2>
+  <div class="ways" id="ways"></div>
+</section>
+
+<section id="looks" aria-labelledby="saved-h">
+  <h2 id="saved-h">Saved looks</h2>
+  <p class="sub" id="saved-sub"></p>
+  <div class="tools">
+    <div class="field">
+      <label for="find">Search the saved looks</label>
+      <input type="search" id="find" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Name, number or style">
+    </div>
+    <a class="button" href="look">Make a look</a>
+  </div>
+  <p class="note" id="found" role="status"></p>
+  <div class="list" id="look-list"></div>
+  <p class="note" id="tried"></p>
+</section>
+
+<section id="drafts" aria-labelledby="drafts-h">
+  <h2 id="drafts-h">Drafts</h2>
+  <p class="sub" id="drafts-sub"></p>
+  <div class="list" id="draft-list" hidden></div>
+  <ul class="problems note" id="draft-errors"></ul>
+</section>
+</main>
+</body>
+</html>
