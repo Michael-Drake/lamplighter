@@ -1,0 +1,16 @@
+/* The live page: three large trees on the dark, then the Light Book (book.css). */
+html { scroll-behavior: smooth; overflow-anchor: auto; }
+.hero { background: #0b0a1a; color: #ece8f6; color-scheme: dark; margin: 0 calc(-1 * max(16px, env(safe-area-inset-right, 0px))) 44px calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: max(36px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) 22px max(16px, env(safe-area-inset-left, 0px)); text-align: center; }
+.hero h1 { font-size: clamp(44px, 9vw, 84px); line-height: 1.05; }
+.lead { font-size: clamp(18px, 2.4vw, 22px); line-height: 1.4; margin: 12px auto 0; max-width: 36ch; color: #c9c4dc; text-wrap: balance; }
+.hero .buttons { justify-content: center; margin: 20px 0 0; }
+.hero .button:not(.main) { background: transparent; color: #ece8f6; border-color: #4a4668; }
+.hero .button.main { background: #e3b85a; border-color: #e3b85a; }
+.stage { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0; max-width: 1060px; height: clamp(260px, min(56vh, 72vw), 540px); margin: 10px auto 0; }
+.stage canvas { width: 100%; height: 100%; display: block; min-width: 0; }
+.caption { margin: 6px 0 0; min-height: 1.5em; font-size: 14px; color: #a29dbb; }
+#day-title { margin-top: 18px; } #day-about { margin: 0; }
+footer { max-width: 980px; margin: 56px auto 0; border-top: 1px solid var(--line); padding-top: 18px; color: var(--muted); font-size: 14px; }
+footer p { max-width: 65ch; margin: 0 0 10px; }
+footer a { display: inline-flex; align-items: center; min-height: 44px; }

@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Lamplighter: light shows for Twinkly tree strings</title>
+<meta name="description" content="Light shows for Twinkly Christmas tree strings, on a schedule made fresh each day. See every look play.">
+<meta name="theme-color" content="#0b0a1a">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Lamplighter">
+<meta property="og:title" content="Lamplighter">
+<meta property="og:description" content="Light shows for Twinkly Christmas tree strings, on a schedule made fresh each day. See every look play.">
+<meta property="og:url" content="https://michael-drake.github.io/lamplighter/">
+<meta property="og:image" content="https://michael-drake.github.io/lamplighter/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Three Christmas trees of different heights, lit in different colors, on a dark ground">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://michael-drake.github.io/lamplighter/">
+<link rel="icon" type="image/png" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="preload" href="fonts/fraunces.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="static/common.css">
+<link rel="stylesheet" href="static/book.css">
+<link rel="stylesheet" href="static/live.css">
+<link rel="modulepreload" href="static/common.js">
+<link rel="modulepreload" href="static/lights.js">
+<link rel="modulepreload" href="static/book-parts.js">
+<script type="module" src="static/live.js"></script>
+</head>
+<body>
+<header class="hero">
+  <div class="words">
+    <h1>Lamplighter</h1>
+    <p class="lead">Light shows for Twinkly Christmas tree strings, on a schedule made fresh each day.</p>
+    <p class="buttons"><a class="button main" href="https://github.com/Michael-Drake/lamplighter">See it on GitHub</a><a class="button" href="#looks">See every look</a></p>
+  </div>
+  <div class="stage" id="stage" aria-hidden="true"></div>
+  <p class="caption" id="caption"></p>
+</header>
+<main>
+<noscript><p class="panel">The lights on this page are drawn by a script, which is turned off in this browser.</p></noscript>
+<p class="bad" id="status" role="status" hidden></p>
+
+<section id="book" aria-labelledby="book-h">
+  <h2 id="book-h">The Light Book</h2>
+  <p class="intro" id="intro"></p>
+  <nav class="jumps" id="jumps" aria-label="On this page">
+    <a href="#days">A sample day</a><a href="#styles">Styles</a><a href="#combine">Combine</a><a href="#looks">Saved looks</a>
+  </nav>
+</section>
+
+<section id="days" aria-labelledby="day-h">
+  <h2 id="day-h">A day on the trees</h2>
+  <p class="sub" id="day-sub"></p>
+  <h3 id="day-title"></h3>
+  <p class="note" id="day-about"></p>
+  <div class="day" id="day-list"></div>
+</section>
+
+<section id="styles" aria-labelledby="styles-h">
+  <h2 id="styles-h">Styles</h2>
+  <p class="sub" id="styles-sub"></p>
+  <div class="list" id="style-list"></div>
+</section>
+
+<section id="combine" aria-labelledby="combine-h">
+  <h2 id="combine-h">Ways to combine</h2>
+  <div class="ways" id="ways"></div>
+</section>
+
+<section id="looks" aria-labelledby="saved-h">
+  <h2 id="saved-h">Saved looks</h2>
+  <p class="sub" id="saved-sub"></p>
+  <div class="tools">
+    <div class="field">
+      <label for="find">Search the saved looks</label>
+      <input type="search" id="find" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" placeholder="Name, number or style">
+    </div>
+  </div>
+  <p class="note" id="found" role="status"></p>
+  <div class="list" id="look-list"></div>
+  <p class="note" id="tried"></p>
+</section>
+</main>
+<footer>
+  <p>This page is made from the looks Lamplighter comes with, and plays the same frames the lights get. In Lamplighter itself you also play a look on a tree, hold it, and make your own.</p>
+  <p><a href="https://github.com/Michael-Drake/lamplighter">Lamplighter on GitHub</a></p>
+  <p>Lamplighter works with Twinkly strings. It is not connected with the company that makes them.</p>
+</footer>
+</body>
+</html>
