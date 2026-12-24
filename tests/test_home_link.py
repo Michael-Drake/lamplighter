@@ -301,8 +301,9 @@ class BuiltInLights(Linked):
         self.connect()
         got = set(c["entity"] for c in self.ask("homeassistant/lights")["lights"])
         self.assertEqual(got, {"switch.window_plug", "light.garland", "light.lamp"})
-        self.until("a look plays", lambda: self.player.trees["fir"].feed)
-        feed = self.player.trees["fir"].feed
+        fir = self.player.trees["fir"]                          # its map, once met, starts the look again
+        self.until("a look plays on the string's own map", lambda: fir.string.layout and fir.feed)
+        feed = fir.feed
         self.assertIs(self.pick("fir", "switch.window_plug").get("clear_modes"), False)
         self.until("taken in", lambda: self.player.trees["fir"].string.clear_entity)
         self.assertFalse(feed.closed)                          # picking lights does not start the show again
@@ -355,6 +356,16 @@ class BuiltInLights(Linked):
         self.ha.add("light.garland", effect_list=GARLAND)
         self.until("its modes are written down", lambda: self.player.trees["fir"].string.clear_modes)
         self.until("told", lambda: self.ha.did("light.turn_on") + self.ha.did("light.turn_off"))
+
+    def test_a_pick_before_the_first_look_is_kept(self):
+        """Somebody picks while the first day is still being made: it is played when the control loop gets there."""
+        with mock.patch.object(self.player, "control", lambda: None):
+            self.until("no pass is under way", lambda: self.player.began is None)
+            with self.player.lock:
+                self.player.slot = None
+            self.player.act("fir", "pick", "Gold Solid")
+        self.until("it plays", lambda: self.tree()["look"] == "Gold Solid")
+        self.assertEqual(self.player.trees["fir"].why, "picked")
 
     def test_a_failing_and_a_missing_light_are_said_in_words(self):
         self.ha.add("switch.window_plug")

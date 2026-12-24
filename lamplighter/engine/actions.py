@@ -71,7 +71,9 @@ class Actions(object):
         with self.lock:
             if t is None:
                 raise KeyError("no tree called %r (have: %s)" % (tree, ", ".join(map(looks.called, self.trees))))
-            slot = self.slot
+            slot = self.slot             # none before the control loop's first pass, which would let go of the pick
+            if slot is None:
+                slot = program_state(self.programs, self.now())[1]
             held, stapled = (t.hold, t.hold_since), t.staples_since
             now = self.now().replace(microsecond=0)
             rb, drafts = self.programs.rulebook, self.drafts()
