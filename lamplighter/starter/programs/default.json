@@ -1,0 +1,45 @@
+{
+ "note": "The program that plays on a day that has no other: no program file of its own and no day made from days.json. Each slot starts at \"at\" and names a look for one tree or for \"all\", with \"clear\" for the trees' own lights. fallback: the look each string shows by itself when Lamplighter is not running.",
+ "fallback": {},
+ "slots": [
+  {
+   "at": "08:00",
+   "all": {
+    "look": "Gold Solid",
+    "clear": "steady-warm-white"
+   }
+  },
+  {
+   "at": "12:00",
+   "all": {
+    "look": "Classic 4",
+    "clear": "steady-multi"
+   }
+  },
+  {
+   "at": "16:00",
+   "all": {
+    "look": "Red Gold",
+    "clear": "twinkle-warm-white"
+   }
+  },
+  {
+   "at": "20:00",
+   "all": {
+    "look": "Classic 6 Blink",
+    "clear": "steady-multi"
+   }
+  },
+  {
+   "at": "22:00",
+   "all": {
+    "look": "Classic Strings",
+    "clear": "off"
+   }
+  },
+  {
+   "at": "23:00",
+   "all": "off"
+  }
+ ]
+}

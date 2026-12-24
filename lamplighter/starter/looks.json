@@ -1,0 +1,1748 @@
+{
+ "note": "Every look. status: kept (in the library, and may play in the schedule), tried (in the library, never in the schedule), test card, or draft (a new look: it plays when you pick or hold it, never in the schedule). A look names a style and its settings; a color is [r, g, b] or a name from colors.json, and a list of colors may be a palette's name. clear_lights: what the tree's own built-in lights do under the look: on, off, either, or one of their modes. tags: used by the pairing rules in rules.json. season (optional): the season of seasons.json the look belongs to; without one it plays all year. skips (optional): seasons the look sits out. number: the look's own number, which never changes, so you can ask for a look by it. next_number is the number the next new look gets; retired_numbers are the numbers of removed looks, which are never used again. `python3 -m lamplighter keep \"<name>\"` turns a draft into a kept look.",
+ "next_number": 92,
+ "retired_numbers": [],
+ "looks": [
+  {
+   "name": "Classic 4",
+   "number": 1,
+   "status": "kept",
+   "style": "classic 4",
+   "settings": {},
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "red, green, orange and blue, bulb by bulb, standing still"
+  },
+  {
+   "name": "Classic 6 Blink",
+   "number": 2,
+   "status": "kept",
+   "style": "blink",
+   "settings": {},
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "six colors in a repeat, with 1 bulb in 10 blinking on its own beat"
+  },
+  {
+   "name": "Classic 6 Alt",
+   "number": 3,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "pat": "classic 6 alt"
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "red, blue, orange, green, then purple one time and pink the next; 1 bulb in 10 blinks"
+  },
+  {
+   "name": "Warm Shuffle",
+   "number": 4,
+   "status": "kept",
+   "style": "shuffle",
+   "settings": {
+    "colors": "warm shuffle",
+    "every": 8
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "bulbs trade places in a mix that is two thirds red and orange; pink and purple are dimmed so the warm colors lead"
+  },
+  {
+   "name": "Orange White",
+   "number": 5,
+   "status": "kept",
+   "style": "speckle",
+   "settings": {
+    "base": "orange",
+    "dot": "white",
+    "share": 0.1
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "solid orange with 1 bulb in 10 warm white"
+  },
+  {
+   "name": "Red Blue",
+   "number": 6,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "red",
+     "blue"
+    ]
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "red and blue, every other bulb, standing still"
+  },
+  {
+   "name": "Candle Strings",
+   "number": 7,
+   "status": "kept",
+   "style": "candle strings",
+   "settings": {
+    "warm": "candle"
+   },
+   "clear_lights": "off",
+   "tags": [
+    "solid"
+   ],
+   "note": "candle-white strings wound around the tree end to end, 4 in 10 blinking as a whole; a new winding every night"
+  },
+  {
+   "name": "Candle Strings Blink",
+   "number": 8,
+   "status": "kept",
+   "style": "candle strings",
+   "settings": {
+    "warm": "candle",
+    "every_string": true
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "solid"
+   ],
+   "note": "every candle-white string blinks on its own beat; the tree's own steady lights keep it from going dark"
+  },
+  {
+   "name": "Candle Blink",
+   "number": 9,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "candle"
+    ],
+    "share": 1.0
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid"
+   ],
+   "note": "every bulb candle white, each blinking on its own"
+  },
+  {
+   "name": "Classic Candle",
+   "number": 10,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": "classic candle",
+    "blink_colors": [
+     "classic yellow"
+    ],
+    "share": 1.0,
+    "on": [
+     1,
+     4
+    ],
+    "off": [
+     0.2,
+     3.0
+    ]
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "candle white mixed with gold and a little yellow; only the yellow bulbs blink, with long and short gaps"
+  },
+  {
+   "name": "Red Strings",
+   "number": 11,
+   "status": "kept",
+   "style": "strings",
+   "settings": {
+    "blink_share": 0.4,
+    "level": 1.0,
+    "even": true,
+    "blink_seed": 7,
+    "layout": "wrap",
+    "warm": "red"
+   },
+   "clear_lights": "off",
+   "tags": [
+    "solid"
+   ],
+   "note": "red strings wound around the tree, with blinking red strings in the gaps between the steady ones"
+  },
+  {
+   "name": "Classic Strings",
+   "number": 12,
+   "status": "kept",
+   "style": "strings",
+   "settings": {
+    "blink_share": 0.4,
+    "level": 1.0,
+    "even": true,
+    "blink_seed": 7,
+    "layout": "wrap",
+    "pattern": "classic 6"
+   },
+   "clear_lights": "off",
+   "tags": [
+    "multi"
+   ],
+   "note": "the six Classic colors along every string; blinking strings wound between the steady ones"
+  },
+  {
+   "name": "Alt Strings",
+   "number": 13,
+   "status": "kept",
+   "style": "strings",
+   "settings": {
+    "blink_share": 0.4,
+    "level": 1.0,
+    "even": true,
+    "blink_seed": 7,
+    "layout": "wrap",
+    "pattern": "classic 6 alt"
+   },
+   "clear_lights": "off",
+   "tags": [
+    "multi"
+   ],
+   "note": "strings in the Classic 6 Alt color order; blinking strings wound between the steady ones"
+  },
+  {
+   "name": "Xmas Strings",
+   "number": 14,
+   "status": "kept",
+   "style": "strings",
+   "settings": {
+    "blink_share": 0.4,
+    "level": 1.0,
+    "even": true,
+    "blink_seed": 7,
+    "layout": "wrap",
+    "string_colors": [
+     "red",
+     "green"
+    ]
+   },
+   "clear_lights": "off",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "whole strings of red and whole strings of green by turns, some of them blinking"
+  },
+  {
+   "name": "Orange Purple",
+   "number": 15,
+   "status": "kept",
+   "style": "strings",
+   "settings": {
+    "blink_share": 0.4,
+    "level": 1.0,
+    "even": true,
+    "blink_seed": 7,
+    "layout": "wrap",
+    "pass_colors": [
+     "orange",
+     "purple"
+    ]
+   },
+   "clear_lights": "off",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "steady orange strings with blinking purple strings between them"
+  },
+  {
+   "name": "Green Red",
+   "number": 16,
+   "status": "kept",
+   "style": "strings",
+   "settings": {
+    "blink_share": 0.4,
+    "level": 1.0,
+    "even": true,
+    "blink_seed": 7,
+    "layout": "wrap",
+    "pass_colors": [
+     "green",
+     "red"
+    ]
+   },
+   "clear_lights": "off",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "steady green strings with blinking red strings between them"
+  },
+  {
+   "name": "Red Blue Swap",
+   "number": 17,
+   "status": "kept",
+   "style": "swap",
+   "settings": {
+    "colors": [
+     "red",
+     "blue"
+    ]
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "red and blue bulbs that all trade colors at once every 10 seconds"
+  },
+  {
+   "name": "Red Green Swap",
+   "number": 18,
+   "status": "kept",
+   "style": "swap",
+   "settings": {
+    "colors": [
+     "red",
+     "green"
+    ],
+    "every": 6
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "red and green bulbs that all trade colors at once every 6 seconds"
+  },
+  {
+   "name": "Red White Swap",
+   "number": 19,
+   "status": "kept",
+   "style": "swap",
+   "settings": {
+    "colors": [
+     "red",
+     "white"
+    ]
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair",
+    "red-white"
+   ],
+   "note": "red and warm-white bulbs that all trade colors at once every 10 seconds"
+  },
+  {
+   "name": "Red Sparkles",
+   "number": 20,
+   "status": "kept",
+   "style": "red sparkles",
+   "settings": {},
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "a green tree with bright red flashes that fade back to green"
+  },
+  {
+   "name": "Red Sparks Dark",
+   "number": 21,
+   "status": "kept",
+   "style": "red sparkles",
+   "settings": {
+    "green": 0,
+    "per_bulb": [
+     6,
+     10
+    ]
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid"
+   ],
+   "note": "crowded red flashes on dark bulbs, so the tree's own lights show between them"
+  },
+  {
+   "name": "Red Sparks Long",
+   "number": 22,
+   "status": "kept",
+   "style": "red sparkles",
+   "settings": {
+    "green": 0,
+    "per_bulb": [
+     6,
+     10
+    ],
+    "length": [
+     14,
+     28
+    ]
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid"
+   ],
+   "note": "crowded red flashes on dark bulbs, each about twice as long as in Red Sparks Dark"
+  },
+  {
+   "name": "Red Toggle",
+   "number": 23,
+   "status": "kept",
+   "style": "toggle",
+   "settings": {
+    "state_a": [
+     0,
+     0,
+     0
+    ],
+    "state_b": [
+     190,
+     0,
+     0
+    ],
+    "flash_a": [
+     255,
+     0,
+     0
+    ],
+    "flash_b": [
+     255,
+     0,
+     0
+    ]
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid"
+   ],
+   "note": "bulbs turn red or go dark at random, each change marked by a bright red pop"
+  },
+  {
+   "name": "Red Steady Mix",
+   "number": 24,
+   "status": "kept",
+   "style": "red sparkles",
+   "settings": {
+    "green": 0,
+    "per_bulb": [
+     3,
+     5
+    ],
+    "length": [
+     10,
+     22
+    ],
+    "sparkle_frac": 0.2,
+    "steady": [
+     190,
+     0,
+     0
+    ]
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid"
+   ],
+   "note": "mostly steady red, with 1 bulb in 5 sparkling from dark"
+  },
+  {
+   "name": "Green Red Flip",
+   "number": 25,
+   "status": "kept",
+   "style": "toggle",
+   "settings": {
+    "state_a": [
+     0,
+     150,
+     0
+    ],
+    "state_b": [
+     190,
+     0,
+     0
+    ],
+    "flash_a": [
+     0,
+     255,
+     0
+    ],
+    "flash_b": [
+     255,
+     0,
+     0
+    ],
+    "start_b_frac": 0.5
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "each bulb flips between green and red at its own times; about half are red at any moment"
+  },
+  {
+   "name": "Red Blinkers",
+   "number": 26,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "red"
+    ],
+    "share": 0.1
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid"
+   ],
+   "note": "solid red with 1 bulb in 10 blinking"
+  },
+  {
+   "name": "Gold Glow",
+   "number": 27,
+   "status": "kept",
+   "style": "glow",
+   "settings": {},
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "soft golds and bronzes that slowly breathe; dim on purpose, so steady warm white behind it fills the tree"
+  },
+  {
+   "name": "Gold Glow 2",
+   "number": 28,
+   "status": "kept",
+   "style": "glow",
+   "settings": {
+    "palette": "golds 2",
+    "accent": [
+     [
+      255,
+      70,
+      0
+     ],
+     0.2,
+     0.55,
+     0.75
+    ]
+   },
+   "clear_lights": "steady-warm-white",
+   "label": "Glow + Accent",
+   "tags": [
+    "gold"
+   ],
+   "note": "a yellower Gold Glow with a brighter gold on 1 bulb in 5"
+  },
+  {
+   "name": "Gold Toggle",
+   "number": 29,
+   "status": "kept",
+   "style": "gold toggle",
+   "settings": {},
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "glowing golds where bulbs go out and come back with a bright pop"
+  },
+  {
+   "name": "Gold On Green",
+   "number": 30,
+   "status": "kept",
+   "style": "gold on green",
+   "settings": {},
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "deep evergreen with gold twinkles that slowly rise and fall",
+   "skips": [
+    "before-christmas"
+   ]
+  },
+  {
+   "name": "Gold Green Snap",
+   "number": 31,
+   "status": "kept",
+   "style": "sparkle",
+   "settings": {
+    "flash": [
+     255,
+     150,
+     0
+    ],
+    "base": [
+     0,
+     110,
+     0
+    ],
+    "per_bulb": [
+     3,
+     5
+    ],
+    "length": [
+     1,
+     1
+    ],
+    "hold": 14
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "deep green bulbs that switch hard to yellow gold for under a second, then back, with no fade",
+   "skips": [
+    "before-christmas"
+   ]
+  },
+  {
+   "name": "Red Green Snap",
+   "number": 32,
+   "status": "kept",
+   "style": "sparkle",
+   "settings": {
+    "flash": [
+     255,
+     0,
+     0
+    ],
+    "base": [
+     0,
+     110,
+     0
+    ],
+    "per_bulb": [
+     3,
+     5
+    ],
+    "length": [
+     1,
+     1
+    ],
+    "hold": 14
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "deep green bulbs that switch hard to red for under a second, then back, with no fade"
+  },
+  {
+   "name": "Red Green Fill",
+   "number": 33,
+   "status": "kept",
+   "style": "fill",
+   "settings": {
+    "colors": [
+     [
+      0,
+      110,
+      0
+     ],
+     [
+      255,
+      0,
+      0
+     ]
+    ],
+    "seconds": 45,
+    "rest": 3
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "a green tree turns red one bulb at a time over 45 seconds, rests, then turns back"
+  },
+  {
+   "name": "Red Blue Fill",
+   "number": 34,
+   "status": "kept",
+   "style": "fill",
+   "settings": {
+    "colors": [
+     [
+      255,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      255
+     ]
+    ],
+    "seconds": 45,
+    "rest": 3
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "a red tree turns blue one bulb at a time over 45 seconds, rests, then turns back"
+  },
+  {
+   "name": "Red Dark Fill",
+   "number": 35,
+   "status": "kept",
+   "style": "fill",
+   "settings": {
+    "colors": [
+     [
+      0,
+      0,
+      0
+     ],
+     [
+      255,
+      0,
+      0
+     ]
+    ],
+    "seconds": 45,
+    "rest": 3
+   },
+   "clear_lights": "on",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "a dark string lights up red one bulb at a time over 45 seconds, rests, then goes dark the same way"
+  },
+  {
+   "name": "Harvest Glow",
+   "number": 36,
+   "status": "kept",
+   "style": "harvest glow",
+   "settings": {},
+   "clear_lights": "either",
+   "note": "deep red, rust, pumpkin, gold and amber, gently breathing",
+   "season": "fall"
+  },
+  {
+   "name": "Falling Leaves",
+   "number": 37,
+   "status": "kept",
+   "style": "falling leaves",
+   "settings": {},
+   "clear_lights": "off",
+   "note": "red, orange and gold leaves drift slowly down with a wide sway over a faint warm glow",
+   "season": "fall"
+  },
+  {
+   "name": "Harvest Twist",
+   "number": 38,
+   "status": "kept",
+   "style": "harvest twist",
+   "settings": {},
+   "clear_lights": "on",
+   "note": "three wide bands of deep red, pumpkin and gold, slowly turning around the tree",
+   "season": "fall"
+  },
+  {
+   "name": "Leaf Drift Pine",
+   "number": 39,
+   "status": "kept",
+   "style": "leaf drift",
+   "settings": {
+    "sky": [
+     [
+      0,
+      12,
+      3
+     ],
+     [
+      0,
+      18,
+      5
+     ]
+    ]
+   },
+   "clear_lights": "off",
+   "note": "leaves let go from the top and pile up at the bottom over about 35 minutes; dim evergreen behind them",
+   "season": "fall"
+  },
+  {
+   "name": "Leaf Drift Plum",
+   "number": 40,
+   "status": "kept",
+   "style": "leaf drift",
+   "settings": {
+    "sky": [
+     [
+      3,
+      0,
+      10
+     ],
+     [
+      4,
+      0,
+      13
+     ]
+    ],
+    "sky2": [
+     [
+      0,
+      0,
+      11
+     ],
+     [
+      0,
+      1,
+      14
+     ]
+    ]
+   },
+   "clear_lights": "off",
+   "note": "leaves fall from the top into drifts at the bottom, over deep purple mixed with dark blue",
+   "season": "fall"
+  },
+  {
+   "name": "Leaf Drift Dark",
+   "number": 41,
+   "status": "kept",
+   "style": "leaf drift",
+   "settings": {
+    "sky": [
+     0,
+     0,
+     0
+    ]
+   },
+   "clear_lights": "off",
+   "note": "leaves fall from the top into drifts at the bottom, with every other bulb dark",
+   "season": "fall"
+  },
+  {
+   "name": "Snowdrift",
+   "number": 42,
+   "status": "kept",
+   "style": "snowdrift",
+   "settings": {
+    "stick": 0.1,
+    "pile_level": 0.3
+   },
+   "clear_lights": "off",
+   "note": "snow falls through a dusk-blue sky and piles up at the bottom; few flakes stick, so it fills very slowly",
+   "skips": [
+    "before-christmas"
+   ]
+  },
+  {
+   "name": "Ember",
+   "number": 43,
+   "status": "kept",
+   "style": "ember",
+   "settings": {},
+   "clear_lights": "off",
+   "note": "coals in a fireplace: deep reds and oranges with a slow, uneven flicker",
+   "season": "fall"
+  },
+  {
+   "name": "Snowfall",
+   "number": 44,
+   "status": "kept",
+   "style": "snowfall",
+   "settings": {},
+   "clear_lights": "off",
+   "note": "soft white flakes drift down over midnight blue",
+   "skips": [
+    "before-christmas"
+   ]
+  },
+  {
+   "name": "Starry Night",
+   "number": 45,
+   "status": "kept",
+   "style": "night sky",
+   "settings": {},
+   "clear_lights": "off",
+   "note": "a slowly swirling midnight-blue sky with white and gold stars and now and then a shooting star",
+   "skips": [
+    "before-christmas"
+   ]
+  },
+  {
+   "name": "Candy Twist",
+   "number": 46,
+   "status": "kept",
+   "style": "twist",
+   "settings": {},
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair",
+    "red-white"
+   ],
+   "note": "red and white candy-cane stripes slowly turning around the tree"
+  },
+  {
+   "name": "Gold Solid",
+   "number": 47,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "gold"
+    ]
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "every bulb gold, standing still"
+  },
+  {
+   "name": "Yellow Gold",
+   "number": 48,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "yellow gold"
+    ]
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "every bulb a yellower gold, standing still"
+  },
+  {
+   "name": "Gold Blink",
+   "number": 49,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "gold"
+    ],
+    "share": 0.1
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "solid gold with 1 bulb in 10 blinking"
+  },
+  {
+   "name": "Gold Busy Blink",
+   "number": 50,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "gold"
+    ],
+    "share": 0.25
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "solid gold with 1 bulb in 4 blinking, for a livelier tree"
+  },
+  {
+   "name": "Gold Sparkle",
+   "number": 51,
+   "status": "kept",
+   "style": "sparkle",
+   "settings": {
+    "flash": [
+     255,
+     120,
+     30
+    ],
+    "base": [
+     110,
+     26,
+     2
+    ],
+    "per_bulb": [
+     2,
+     4
+    ],
+    "length": [
+     8,
+     16
+    ],
+    "fade": "flash"
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "bright gold flashes on dim gold"
+  },
+  {
+   "name": "Gold Soft Spark",
+   "number": 52,
+   "status": "kept",
+   "style": "sparkle",
+   "settings": {
+    "flash": "yellow gold",
+    "base": [
+     60,
+     12,
+     0
+    ],
+    "per_bulb": [
+     2,
+     4
+    ],
+    "length": [
+     14,
+     28
+    ],
+    "fade": "soft"
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "yellow gold that swells and fades on very dark gold; slower and softer than Gold Sparkle"
+  },
+  {
+   "name": "Gold Amber Swap",
+   "number": 53,
+   "status": "kept",
+   "style": "swap",
+   "settings": {
+    "colors": [
+     "gold",
+     "amber"
+    ],
+    "every": 4
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "gold and amber bulbs that trade colors every 4 seconds; the two are close, so the change is gentle"
+  },
+  {
+   "name": "Gold Chasers",
+   "number": 54,
+   "status": "kept",
+   "style": "chasers",
+   "settings": {
+    "base": [
+     110,
+     26,
+     2
+    ],
+    "head": [
+     255,
+     100,
+     12
+    ],
+    "seconds": 20,
+    "every": 2,
+    "scatter": 0.8,
+    "vary": 0.03,
+    "side_swing": 5
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "gold"
+   ],
+   "note": "gold lights run down a dim gold tree, unevenly spaced so they never look like a marching row"
+  },
+  {
+   "name": "Warm Mix",
+   "number": 55,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": "warm mix"
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "red and orange with a little green and blue, standing still"
+  },
+  {
+   "name": "Warm Mix Blink",
+   "number": 56,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": "warm mix",
+    "share": 0.1
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "the Warm Mix colors with 1 bulb in 10 blinking"
+  },
+  {
+   "name": "Warm Mix Busy",
+   "number": 57,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": "warm mix",
+    "share": 0.25
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "the Warm Mix colors with 1 bulb in 4 blinking"
+  },
+  {
+   "name": "Warm All Blink",
+   "number": 58,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": "warm mix",
+    "share": 1.0
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "the Warm Mix colors with every bulb blinking on its own"
+  },
+  {
+   "name": "Warm Mix Flip",
+   "number": 59,
+   "status": "kept",
+   "style": "swap",
+   "settings": {
+    "colors": "warm mix",
+    "every": 4
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "the Warm Mix colors step one bulb along and back, every 4 seconds"
+  },
+  {
+   "name": "Hot Mix",
+   "number": 60,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": "hot mix"
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "red and orange with some green and no blue, standing still"
+  },
+  {
+   "name": "Hot Mix Blink",
+   "number": 61,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": "hot mix",
+    "share": 0.15
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "the Hot Mix colors with about 1 bulb in 7 blinking"
+  },
+  {
+   "name": "Classic Flip",
+   "number": 62,
+   "status": "kept",
+   "style": "swap",
+   "settings": {
+    "colors": [
+     "red",
+     "green",
+     "orange",
+     "blue"
+    ],
+    "every": 3
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "the Classic 4 colors step one bulb along and back, every 3 seconds"
+  },
+  {
+   "name": "Classic 6 Flip",
+   "number": 63,
+   "status": "kept",
+   "style": "swap",
+   "settings": {
+    "colors": "classic 6",
+    "every": 2
+   },
+   "clear_lights": "either",
+   "tags": [
+    "multi"
+   ],
+   "note": "all six Classic colors step one bulb along and back, every 2 seconds"
+  },
+  {
+   "name": "Ice Blue",
+   "number": 64,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "blue"
+    ]
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid"
+   ],
+   "note": "every bulb deep blue; cleanest over warm white, because blue washes out the reds in multicolor lights",
+   "skips": [
+    "before-christmas"
+   ]
+  },
+  {
+   "name": "Orange Solid",
+   "number": 65,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "orange"
+    ]
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid"
+   ],
+   "note": "every bulb pumpkin orange"
+  },
+  {
+   "name": "Red Gold",
+   "number": 66,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "red",
+     "gold"
+    ]
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "red and gold, every other bulb, standing still"
+  },
+  {
+   "name": "Red Gold Blink",
+   "number": 67,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "red",
+     "gold"
+    ],
+    "share": 0.1
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "red and gold, every other bulb, with 1 in 10 blinking"
+  },
+  {
+   "name": "Red Yellow Wink",
+   "number": 68,
+   "status": "kept",
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "red",
+     "yellow",
+     "red"
+    ],
+    "share": 0.25
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "two reds to each yellow, with 1 bulb in 4 blinking"
+  },
+  {
+   "name": "Blue White",
+   "number": 69,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "blue",
+     "white"
+    ]
+   },
+   "clear_lights": "either",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "blue and warm white, every other bulb: a wintry pair",
+   "skips": [
+    "before-christmas"
+   ]
+  },
+  {
+   "name": "Purple Gold",
+   "number": 70,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "purple",
+     "gold"
+    ]
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "purple and gold, every other bulb"
+  },
+  {
+   "name": "Green Gold",
+   "number": 71,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "green",
+     "gold"
+    ]
+   },
+   "clear_lights": "steady-warm-white",
+   "tags": [
+    "solid-pair"
+   ],
+   "note": "green and gold, every other bulb"
+  },
+  {
+   "name": "Gold White Twst",
+   "number": 72,
+   "status": "kept",
+   "style": "twist",
+   "settings": {
+    "colors": [
+     "gold",
+     "white"
+    ]
+   },
+   "clear_lights": "twinkle-warm-white",
+   "tags": [
+    "gold-white"
+   ],
+   "note": "gold and warm-white stripes slowly turning around the tree"
+  },
+  {
+   "name": "Gold Speckle 2",
+   "number": 73,
+   "status": "kept",
+   "style": "speckle",
+   "settings": {
+    "base": "gold",
+    "dot": "pure white",
+    "share": 0.35
+   },
+   "clear_lights": "twinkle-warm-white",
+   "tags": [
+    "gold-white"
+   ],
+   "note": "gold with pure white on about 1 bulb in 3; with fewer, the white starts to look blue"
+  },
+  {
+   "name": "Gold White Mix",
+   "number": 74,
+   "status": "kept",
+   "style": "repeat",
+   "settings": {
+    "colors": [
+     "gold",
+     "pure white",
+     "yellow gold",
+     "pure white",
+     "orange",
+     "pure white"
+    ]
+   },
+   "clear_lights": "twinkle-warm-white",
+   "tags": [
+    "gold-white"
+   ],
+   "note": "gold, yellow gold and orange, each next to a pure-white bulb"
+  },
+  {
+   "name": "White On Gold",
+   "number": 75,
+   "status": "kept",
+   "style": "sparkle",
+   "settings": {
+    "flash": "pure white",
+    "base": "gold",
+    "per_bulb": [
+     2,
+     4
+    ],
+    "length": [
+     8,
+     18
+    ],
+    "fade": "flash"
+   },
+   "clear_lights": "twinkle-warm-white",
+   "tags": [
+    "gold-white"
+   ],
+   "note": "pure-white sparks on solid gold"
+  },
+  {
+   "name": "Warm Pop",
+   "number": 76,
+   "status": "kept",
+   "style": "sparkle",
+   "settings": {
+    "flash": "pure white",
+    "base": "gold",
+    "per_bulb": [
+     2,
+     4
+    ],
+    "length": [
+     8,
+     18
+    ],
+    "fade": "flash",
+    "fade_color": "warm"
+   },
+   "clear_lights": "twinkle-warm-white",
+   "tags": [
+    "gold-white"
+   ],
+   "note": "pure-white sparks on gold that cool through cream and yellow, so the fade never looks pink"
+  },
+  {
+   "name": "Dim Gold Pop",
+   "number": 77,
+   "status": "kept",
+   "style": "sparkle",
+   "settings": {
+    "flash": "pure white",
+    "base": "dim gold",
+    "per_bulb": [
+     2,
+     4
+    ],
+    "length": [
+     8,
+     18
+    ],
+    "fade": "flash",
+    "fade_color": "warm",
+    "hold": 3
+   },
+   "clear_lights": "twinkle-warm-white",
+   "tags": [
+    "gold-white"
+   ],
+   "note": "white pops that hold for a moment, then cool to a dim gold; the dark base makes them stand out"
+  },
+  {
+   "name": "All Red",
+   "number": 78,
+   "style": "repeat",
+   "clear_lights": "steady-multi",
+   "note": "every bulb pure red; the one solid color that also suits multicolor tree lights",
+   "settings": {
+    "colors": [
+     [
+      255,
+      0,
+      0
+     ]
+    ]
+   },
+   "status": "kept"
+  },
+  {
+   "name": "Holly Gold Wink",
+   "number": 79,
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "gold",
+     "gold",
+     "red",
+     "gold",
+     "gold",
+     "gold",
+     "gold",
+     "gold",
+     "gold",
+     "red",
+     "gold",
+     "gold"
+    ],
+    "blink_colors": [
+     "red"
+    ],
+    "share": 1.0
+   },
+   "status": "kept",
+   "clear_lights": "steady-warm-white",
+   "note": "gold with 2 bulbs in 12 red, and every red one blinks",
+   "tags": [
+    "solid-pair"
+   ]
+  },
+  {
+   "name": "Holly Gold Red",
+   "number": 80,
+   "style": "speckle",
+   "settings": {
+    "base": "gold",
+    "dot": "red",
+    "share": 0.12,
+    "seed": 25
+   },
+   "status": "kept",
+   "clear_lights": "steady-warm-white",
+   "note": "steady gold with about 1 bulb in 8 red, scattered like berries",
+   "tags": [
+    "solid-pair"
+   ]
+  },
+  {
+   "name": "Holly Wink Red",
+   "number": 81,
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "gold",
+     "red",
+     "gold",
+     "gold",
+     "red",
+     "gold",
+     "gold",
+     "red",
+     "gold",
+     "gold",
+     "red",
+     "gold"
+    ],
+    "blink_colors": [
+     "red"
+    ],
+    "share": 1.0
+   },
+   "status": "kept",
+   "clear_lights": "steady-warm-white",
+   "note": "Holly Gold Wink with twice the red: 4 bulbs in 12, all blinking",
+   "tags": [
+    "solid-pair"
+   ]
+  },
+  {
+   "name": "Holly Gold Red2",
+   "number": 82,
+   "style": "speckle",
+   "settings": {
+    "base": "gold",
+    "dot": "red",
+    "share": 0.24,
+    "seed": 25
+   },
+   "status": "kept",
+   "clear_lights": "steady-warm-white",
+   "note": "Holly Gold Red with twice the red: about 1 bulb in 4",
+   "tags": [
+    "solid-pair"
+   ]
+  },
+  {
+   "name": "Red Gold Blink2",
+   "number": 83,
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "red",
+     "red",
+     "gold"
+    ],
+    "share": 0.1
+   },
+   "status": "kept",
+   "clear_lights": "steady-warm-white",
+   "note": "Red Gold Blink with two reds to each gold",
+   "tags": [
+    "solid-pair"
+   ]
+  },
+  {
+   "name": "White Gold Red",
+   "number": 84,
+   "style": "sparkle",
+   "settings": {
+    "flash": "pure white",
+    "base": "gold",
+    "per_bulb": [
+     2,
+     4
+    ],
+    "length": [
+     8,
+     18
+    ],
+    "fade": "flash",
+    "share": 0.88,
+    "steady": "red"
+   },
+   "status": "kept",
+   "clear_lights": "twinkle-warm-white",
+   "note": "White On Gold with steady red on about 1 bulb in 8",
+   "tags": [
+    "gold-white"
+   ]
+  },
+  {
+   "name": "Warm Pop Red",
+   "number": 85,
+   "style": "sparkle",
+   "settings": {
+    "flash": "pure white",
+    "base": "gold",
+    "per_bulb": [
+     2,
+     4
+    ],
+    "length": [
+     8,
+     18
+    ],
+    "fade": "flash",
+    "fade_color": "warm",
+    "share": 0.88,
+    "steady": "red"
+   },
+   "status": "kept",
+   "clear_lights": "twinkle-warm-white",
+   "note": "Warm Pop with steady red on about 1 bulb in 8",
+   "tags": [
+    "gold-white"
+   ]
+  },
+  {
+   "name": "Holly Green Red",
+   "number": 86,
+   "style": "speckle",
+   "settings": {
+    "base": "green",
+    "dot": "red",
+    "share": 0.12,
+    "seed": 25
+   },
+   "status": "kept",
+   "clear_lights": "either",
+   "note": "steady green with red berries on about 1 bulb in 8"
+  },
+  {
+   "name": "Holly Red Green",
+   "number": 87,
+   "style": "speckle",
+   "settings": {
+    "base": "red",
+    "dot": "green",
+    "share": 0.12,
+    "seed": 25
+   },
+   "status": "kept",
+   "clear_lights": "either",
+   "note": "steady red with green on about 1 bulb in 8"
+  },
+  {
+   "name": "Holly Red White",
+   "number": 88,
+   "style": "speckle",
+   "settings": {
+    "base": "red",
+    "dot": "white",
+    "share": 0.12,
+    "seed": 25
+   },
+   "status": "kept",
+   "clear_lights": "off",
+   "note": "steady red with warm white on about 1 bulb in 8; the tree's own lights stay off so the white stays crisp"
+  },
+  {
+   "name": "Holly White Red",
+   "number": 89,
+   "style": "speckle",
+   "settings": {
+    "base": "white",
+    "dot": "red",
+    "share": 0.12,
+    "seed": 25
+   },
+   "status": "kept",
+   "clear_lights": "off",
+   "note": "steady warm white with red on about 1 bulb in 8; the tree's own lights stay off so the red stays clear"
+  },
+  {
+   "name": "Holly Red Gold",
+   "number": 90,
+   "style": "speckle",
+   "settings": {
+    "base": "red",
+    "dot": "gold",
+    "share": 0.12,
+    "seed": 25
+   },
+   "status": "kept",
+   "clear_lights": "steady-warm-white",
+   "note": "steady red with gold on about 1 bulb in 8"
+  },
+  {
+   "name": "Holly Blink",
+   "number": 91,
+   "style": "blink",
+   "settings": {
+    "colors": [
+     "green",
+     "green",
+     "red",
+     "green",
+     "green",
+     "green",
+     "green",
+     "green",
+     "green",
+     "red",
+     "green",
+     "green"
+    ],
+    "blink_colors": [
+     "red"
+    ],
+    "share": 1.0
+   },
+   "status": "kept",
+   "clear_lights": "either",
+   "note": "green with 2 bulbs in 12 red, unevenly spaced, and every red one blinks"
+  }
+ ]
+}

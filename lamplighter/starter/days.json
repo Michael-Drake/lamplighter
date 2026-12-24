@@ -1,0 +1,76 @@
+{
+ "note": "The day maker's settings: each day's schedule is made from this file, always the same way for a given date, so the Light Book can show tomorrow ahead of time. A program file for a date (programs/YYYY-MM-DD.json) wins over the made day, and days before \"from\" play the other program files. The looks to choose from are the kept looks that are in season, are not in leave_out and are not refused by the tree's theme (trees.json). Each plays with the first entry of the tree's own_lights that the pairing rules (rules.json) allow, or with the look's own clear_lights when it names a mode. time_zone: the time zone the trees are in, like \"Europe/Paris\"; null is the computer's own. A change here makes every day again; no restart is needed.",
+ "said": "Different looks at different times each day, so the trees never settle into the same daily round.",
+ "time_zone": null,
+ "from": "2026-01-01",
+ "on": {
+  "at": "08:00",
+  "said": "When the trees come on, every day."
+ },
+ "off": {
+  "at": "23:00",
+  "said": "When the trees go off, every day."
+ },
+ "ending": {
+  "look": "Classic Strings",
+  "clear": "off",
+  "from": "22:00",
+  "to": "22:30",
+  "said": "The last look of the evening, on every tree, with the trees' own lights off; choose any. It starts at a time between from and to, different from day to day, and plays until the trees go off."
+ },
+ "slots": {
+  "shortest": 45,
+  "longest": 150,
+  "step": 15,
+  "said": "How long one look plays, in minutes. Start times fall on a multiple of step: 15 keeps them on the quarter hour."
+ },
+ "repeats": {
+  "back_to_back": false,
+  "next_day_within": 120,
+  "said": "back_to_back: whether a tree may play the same look twice in a row. next_day_within: a tree does not play a look within this many minutes of the time it started that look the day before."
+ },
+ "spread": {
+  "days": 7,
+  "said": "A tree's next look is one of those it has played least over this many days, so all of its looks get a turn."
+ },
+ "shared": {
+  "most_a_day": 2,
+  "said": "The most slots a day in which two trees may show the same look; the ending does not count."
+ },
+ "staples": {
+  "said": "Staples are a tree's favorite looks: {tree: {\"looks\": [names], \"weight\": 1.5}}. They play in the rotation a little more often than the others: weight is how many times as often. For a party or a holiday you can have the trees play nothing but their staples. in_step: the trees then move through their lists together, so the looks in the same place on each list show at the same time. No tree has any to begin with; example.json has lists to try.",
+  "in_step": true
+ },
+ "staples_only": [],
+ "own_lights_default": {
+  "said": "What a tree's own built-in lights may do, in order of preference: a look takes the first entry the pairing rules allow. A look that names its own mode gets that one first, and a look marked \"on\" never plays with them off. modes: for lights with modes of their own. plain: for lights that only turn on and off. A tree without built-in lights needs none of this.",
+  "modes": [
+   "steady-multi",
+   "steady-warm-white",
+   "twinkle-warm-white",
+   "off"
+  ],
+  "plain": [
+   "steady-multi",
+   "steady-warm-white",
+   "off"
+  ]
+ },
+ "own_lights": {
+  "said": "One tree's own list, in place of the default: {tree: [modes in order]}."
+ },
+ "leave_out": {
+  "looks": [
+   "Orange Purple",
+   "Orange Solid",
+   "Orange White",
+   "Purple Gold"
+  ],
+  "said": "Looks the day maker never chooses; you can still pick them by hand. These orange and purple looks suit Halloween more than Christmas. Delete a name to put the look in the rotation."
+ },
+ "fallback": {
+  "fir": "Classic 4",
+  "spruce": "Classic 4",
+  "cedar": "Classic 4"
+ }
+}

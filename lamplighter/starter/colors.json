@@ -1,0 +1,383 @@
+{
+ "note": "The named colors and palettes. A look may give a color by name (\"candle\", \"gold\", \"red\") or as [r, g, b], and a list of colors by a palette's name; changing a value here changes every look that uses the name. The strings run warm, so the whites here carry less blue than a screen white. white: slightly warm, because full [255, 255, 255] looks bluish on the bulbs. pure white: a whiter white, best as an accent on gold. dim gold: gold at a quarter of its brightness. candle: matches the warm white of a tree's built-in lights. classic gold: yellower than gold, which can look orange beside warm white. classic yellow: a yellow with less green in it than yellow.",
+ "colors": {
+  "red": [
+   255,
+   0,
+   0
+  ],
+  "green": [
+   0,
+   190,
+   0
+  ],
+  "orange": [
+   255,
+   28,
+   0
+  ],
+  "blue": [
+   0,
+   0,
+   255
+  ],
+  "pink": [
+   255,
+   40,
+   90
+  ],
+  "purple": [
+   70,
+   0,
+   255
+  ],
+  "white": [
+   255,
+   200,
+   140
+  ],
+  "gold": [
+   255,
+   62,
+   4
+  ],
+  "yellow gold": [
+   255,
+   80,
+   8
+  ],
+  "amber": [
+   255,
+   42,
+   2
+  ],
+  "pure white": [
+   255,
+   235,
+   200
+  ],
+  "dim gold": [
+   64,
+   16,
+   1
+  ],
+  "candle": [
+   255,
+   110,
+   16
+  ],
+  "yellow": [
+   255,
+   150,
+   0
+  ],
+  "classic gold": [
+   255,
+   92,
+   2
+  ],
+  "classic yellow": [
+   255,
+   125,
+   0
+  ]
+ },
+ "palettes": {
+  "warm mix": [
+   "red",
+   "orange",
+   "red",
+   "green",
+   "orange",
+   "red",
+   "blue",
+   "orange"
+  ],
+  "hot mix": [
+   "red",
+   "orange",
+   "red",
+   "green",
+   "orange",
+   "red",
+   "orange",
+   "green"
+  ],
+  "classic candle": [
+   "candle",
+   "classic yellow",
+   "candle",
+   "classic gold",
+   "candle",
+   "classic gold",
+   "candle",
+   "classic gold"
+  ],
+  "classic 6": [
+   "red",
+   "green",
+   "orange",
+   "blue",
+   "pink",
+   "purple"
+  ],
+  "classic 6 alt": [
+   "red",
+   "blue",
+   "orange",
+   "green",
+   "purple",
+   "red",
+   "blue",
+   "orange",
+   "green",
+   "pink"
+  ],
+  "warm shuffle": [
+   "red",
+   "orange",
+   "green",
+   "red",
+   "orange",
+   [
+    140,
+    22,
+    50
+   ],
+   "red",
+   "orange",
+   "blue",
+   "red",
+   "orange",
+   [
+    38,
+    0,
+    140
+   ]
+  ],
+  "golds": [
+   [
+    255,
+    62,
+    4
+   ],
+   [
+    255,
+    50,
+    3
+   ],
+   [
+    235,
+    55,
+    6
+   ],
+   [
+    220,
+    38,
+    3
+   ],
+   [
+    255,
+    42,
+    2
+   ]
+  ],
+  "golds 2": [
+   [
+    255,
+    72,
+    6
+   ],
+   [
+    255,
+    68,
+    5
+   ],
+   [
+    235,
+    66,
+    8
+   ],
+   [
+    220,
+    62,
+    6
+   ],
+   [
+    255,
+    66,
+    4
+   ],
+   [
+    255,
+    80,
+    8
+   ]
+  ],
+  "embers": [
+   [
+    150,
+    4,
+    0
+   ],
+   [
+    200,
+    14,
+    0
+   ],
+   [
+    230,
+    26,
+    0
+   ],
+   [
+    255,
+    36,
+    0
+   ],
+   [
+    110,
+    2,
+    0
+   ]
+  ],
+  "harvest": [
+   [
+    150,
+    3,
+    0
+   ],
+   [
+    200,
+    20,
+    0
+   ],
+   [
+    255,
+    34,
+    0
+   ],
+   [
+    255,
+    62,
+    4
+   ],
+   [
+    230,
+    48,
+    2
+   ]
+  ],
+  "leaves": [
+   [
+    190,
+    10,
+    0
+   ],
+   [
+    255,
+    32,
+    0
+   ],
+   [
+    255,
+    64,
+    4
+   ],
+   [
+    150,
+    2,
+    0
+   ],
+   [
+    235,
+    45,
+    0
+   ]
+  ]
+ },
+ "families": {
+  "note": "Color families: how the schedule check measures what colors a look shows on a tree. A bulb belongs to the first family, in this order, whose hue range (degrees, low up to but not including high) and saturation range (0 gray to 1 pure) its color fits, and it counts by its brightness. Bulbs dimmer than lit_min (0-255) are left out. The strings run warm, so the warm families are narrow: red is 352 to 5 degrees, orange 5 to 12, gold/yellow 12 to 70, and candle/warm white is 18 to 40 but not fully saturated; anything under 0.3 saturation is white. A tree's theme in trees.json uses these names.",
+  "lit_min": 16,
+  "families": [
+   {
+    "name": "white",
+    "sat": [
+     0,
+     0.3
+    ]
+   },
+   {
+    "name": "candle/warm white",
+    "hue": [
+     [
+      18,
+      40
+     ]
+    ],
+    "sat": [
+     0.3,
+     0.96
+    ]
+   },
+   {
+    "name": "red",
+    "hue": [
+     [
+      352,
+      360
+     ],
+     [
+      0,
+      5
+     ]
+    ]
+   },
+   {
+    "name": "orange",
+    "hue": [
+     [
+      5,
+      12
+     ]
+    ]
+   },
+   {
+    "name": "gold/yellow",
+    "hue": [
+     [
+      12,
+      70
+     ]
+    ]
+   },
+   {
+    "name": "green",
+    "hue": [
+     [
+      70,
+      180
+     ]
+    ]
+   },
+   {
+    "name": "blue",
+    "hue": [
+     [
+      180,
+      255
+     ]
+    ]
+   },
+   {
+    "name": "purple/pink",
+    "hue": [
+     [
+      255,
+      352
+     ]
+    ]
+   }
+  ]
+ }
+}

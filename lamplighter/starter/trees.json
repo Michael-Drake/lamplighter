@@ -1,0 +1,41 @@
+{
+ "note": "The light strings, one entry per tree. These three are examples, there until you add a tree of your own. name: a short word the other settings know the tree by; it never changes. label (optional): the name you gave the tree, any words. id (written by the program): what the string calls itself, so that it is known again at another address. host: the string's IP address. leds: how many bulbs. layout (written by the program): the copy of the bulb map read from the string, in shapes/; without one the tree is drawn as a cone. fps: frames a second the string draws. movie_frames: the most frames its movie memory holds, for all saved movies together. device: a description, for you. clear_entity (optional): the tree's own built-in lights in Home Assistant; clear_modes: which modes those lights have, {mode: its name in Home Assistant}; false for only on and off, true for every mode. height_ft (optional): the tree's height in feet; the Light Book draws the trees to this scale. theme (optional): the tastes of one tree, in the color families of colors.json. In a theme, forbid lists families that may show no more than trace, and at_most gives a family's largest share; a look outside these is refused. prefer says what the tree mostly plays: the families in mostly together make up at least mostly_share of a look, with its own forbid, trace and at_most. A look outside prefer is an \"other\", and a day has at most others_a_day slots of those. always lists looks the theme never refuses. example.json shows a theme at work. A change here is picked up while the trees play.",
+ "trees": [
+  {
+   "name": "fir",
+   "host": "192.0.2.11",
+   "leds": 400,
+   "fps": 20,
+   "movie_frames": 3000,
+   "device": "A pretend 400-bulb string",
+   "height_ft": 8,
+   "clear_entity": "switch.fir_lights",
+   "clear_modes": false,
+   "note": "An example of a tree whose own lights only turn on and off."
+  },
+  {
+   "name": "spruce",
+   "host": "192.0.2.12",
+   "leds": 600,
+   "fps": 10,
+   "movie_frames": 2000,
+   "device": "A pretend 600-bulb string",
+   "height_ft": 7,
+   "clear_entity": "light.spruce_lights",
+   "clear_modes": true,
+   "note": "An example of a longer, slower string on a tree whose own lights have modes."
+  },
+  {
+   "name": "cedar",
+   "host": "192.0.2.13",
+   "leds": 200,
+   "fps": 20,
+   "movie_frames": 3000,
+   "device": "A pretend 200-bulb string",
+   "height_ft": 5,
+   "clear_entity": "light.cedar_lights",
+   "clear_modes": true,
+   "note": "An example of a tree of another height."
+  }
+ ]
+}

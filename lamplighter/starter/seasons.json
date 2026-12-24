@@ -1,0 +1,34 @@
+{
+ "note": "The seasons: named spans of dates. A look in looks.json may name one season it belongs to (\"season\") and seasons it sits out (\"skips\"); a look with neither plays all year. The schedule check refuses a day that plays a look out of season. A date is \"MM-DD\", or the nth weekday of a month, plus days_after if you like. \"to\" is the last day of the season.",
+ "seasons": {
+  "fall": {
+   "from": "09-15",
+   "to": {
+    "month": 11,
+    "weekday": "thursday",
+    "nth": 4
+   },
+   "said": "Mid-September through Thanksgiving Day: leaves, harvest colors and embers."
+  },
+  "christmas": {
+   "from": {
+    "month": 11,
+    "weekday": "thursday",
+    "nth": 4,
+    "days_after": 1
+   },
+   "to": "01-06",
+   "said": "The day after Thanksgiving through January 6."
+  },
+  "before-christmas": {
+   "from": {
+    "month": 11,
+    "weekday": "thursday",
+    "nth": 4,
+    "days_after": 1
+   },
+   "to": "12-25",
+   "said": "The day after Thanksgiving through Christmas Day. Looks that are mostly blue, mostly green or wintry skip it and come back on December 26."
+  }
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "note": "An example of per-tree tastes. on: true turns all of it on, false turns it off. Each entry of tastes goes to one tree, in the order of your trees: the first to the first tree, and so on; trees after the last entry have no tastes. theme: the colors the tree leans to, written as in trees.json. staples: the looks it plays a little more often, and alone when you ask for staples only, written as in days.json. in_step: with staples only, the trees move through their lists together, so the looks in the same place on each list show at the same time. A tree's own theme or staples win over these.",
+ "said": "One tree leans red, one carries gold, and all three have staples: a short list of favorites, to play alone on a day you choose.",
+ "on": false,
+ "in_step": true,
+ "tastes": [
+  {
+   "name": "Leans red",
+   "said": "Mostly red and candle white, with up to three other looks a day.",
+   "theme": {
+    "said": "This tree leans red, and no color is ruled out.",
+    "forbid": [],
+    "trace": 0.02,
+    "at_most": {},
+    "prefer": {
+     "said": "Mostly red and candle white, with some gold and hardly any green, blue, purple or pink.",
+     "mostly": [
+      "red",
+      "candle/warm white"
+     ],
+     "mostly_share": 0.5,
+     "forbid": [
+      "green",
+      "blue",
+      "purple/pink"
+     ],
+     "trace": 0.02,
+     "at_most": {
+      "gold/yellow": 0.5
+     }
+    },
+    "others_a_day": 3,
+    "others_said": "Up to three times a day the tree may show a look outside the theme, so it keeps some variety.",
+    "always": [
+     "Classic Strings"
+    ],
+    "always_said": "The last look of the evening plays here too, whatever the theme."
+   },
+   "staples": {
+    "looks": [
+     "Holly Wink Red",
+     "Holly Gold Red2",
+     "Red Gold Blink2",
+     "White Gold Red",
+     "Warm Pop Red"
+    ],
+    "weight": 1.5,
+    "said": "Red with touches of gold and white."
+   }
+  },
+  {
+   "name": "Carries gold",
+   "said": "Any look may play, and gold ones come round more often.",
+   "staples": {
+    "looks": [
+     "Holly Gold Wink",
+     "Holly Gold Red",
+     "Red Gold Blink",
+     "White On Gold",
+     "Warm Pop"
+    ],
+    "weight": 1.5,
+    "said": "Gold with touches of red and white."
+   }
+  },
+  {
+   "name": "A bit of everything",
+   "said": "Any look may play, and a short list in many colors comes round more often.",
+   "staples": {
+    "looks": [
+     "Classic 4",
+     "Candy Twist",
+     "Warm Mix Blink",
+     "Gold Sparkle",
+     "Red Gold"
+    ],
+    "weight": 1.5,
+    "said": "Some of each color."
+   }
+  }
+ ]
+}

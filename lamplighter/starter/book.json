@@ -1,0 +1,374 @@
+{
+ "note": "The Light Book's words and order. The rest of the page comes from the other settings files, so nothing here repeats a look's own details. styles: a row for each style, with the look (or an example entry, written like a draft) that its picture plays. saved.groups: the groups of saved looks, in order; a kept look in no group is shown under saved.new_group, and a tried look in no group is named in saved.tried_line. clear_words: what a look asks of the tree's own lights, in plain words. own_words: what a tree's own lights are doing in the day's captions, with different words for every mode. open_minutes: how far into the show the picture opens for a look that starts empty and fills up as it plays, at most 25.",
+ "title": "Light Book",
+ "intro": "All your trees share this one library. A *style* is how the lights behave. A *look* is a style plus colors and settings. To make a new look, start from a style and some colors, like \"Twist in red and green\" or \"Glow in blues\". Each entry plays the look's real frames on a drawing of the tree and a strip of its bulbs; screen colors are close, not exact.",
+ "day": {
+  "heading": "A day on the trees",
+  "sub": "The trees change through the day on a schedule. Sometimes they all show the same look, in step; at other times each tree has its own. You can put any look on a tree at any time.",
+  "about": "Every day is different: the looks and their times change from day to day. The evening ends with Classic Strings on every tree, with the trees' own lights off.",
+  "staples": "Staples on the {tree}, played a little more often: {looks}.",
+  "staples_only": "Only staples on the {tree} from {time}.",
+  "today": "Today",
+  "tomorrow": "Tomorrow"
+ },
+ "styles": {
+  "heading": "Styles",
+  "sub": "{n} styles so far. Each takes colors plus a few settings.",
+  "rows": [
+   {
+    "name": "Repeat",
+    "does": "Colors repeat bulb by bulb, standing still.",
+    "settings": "colors (2 to 6)",
+    "say": "Repeat in red, green, orange, blue",
+    "look": "Classic 4"
+   },
+   {
+    "name": "Blink",
+    "does": "A repeat where some bulbs blink off at random.",
+    "settings": "colors, share of bulbs that blink",
+    "say": "Blink in red and white, one in ten",
+    "look": "Classic 6 Blink"
+   },
+   {
+    "name": "Speckle",
+    "does": "One solid color with a share of bulbs in a second color.",
+    "settings": "base color, dot color, share",
+    "say": "Speckle orange with white",
+    "look": "Orange White"
+   },
+   {
+    "name": "Swap",
+    "does": "A repeat where every few seconds all bulbs switch at once.",
+    "settings": "colors, seconds between swaps",
+    "say": "Swap red and blue",
+    "look": "Red Blue Swap"
+   },
+   {
+    "name": "Sparkle",
+    "does": "Bulbs flash at random and fade back to a base: dark, a color, or steady on part of the tree.",
+    "settings": "flash color, base, how many, how long",
+    "say": "Sparkle red on dark, lots",
+    "look": "Red Sparks Dark"
+   },
+   {
+    "name": "Toggle",
+    "does": "Each flash flips a bulb between two states: on and off, or color A and color B.",
+    "settings": "the two states, how often",
+    "say": "Toggle green and red",
+    "look": "Green Red Flip"
+   },
+   {
+    "name": "Fill",
+    "does": "The whole tree is one color, then bulbs change to a second color one at a time, in random order, until the whole tree has turned. It rests, then changes back the same way.",
+    "settings": "the two colors, seconds for one turnover, rest",
+    "say": "Fill green to red",
+    "look": "Red Green Fill"
+   },
+   {
+    "name": "Shuffle",
+    "does": "Bulbs trade colors in pairs, with no fade. The number of bulbs in each color never changes, and over time every bulb shows every color.",
+    "settings": "the repeating colors, seconds between one bulb's changes",
+    "say": "Shuffle the Classic 6 Alt colors",
+    "look": "Warm Shuffle"
+   },
+   {
+    "name": "Glow",
+    "does": "A set of close colors, each bulb at its own brightness, breathing and drifting slowly.",
+    "settings": "palette, brightness, how much it breathes",
+    "say": "Glow in golds",
+    "look": "Gold Glow"
+   },
+   {
+    "name": "Chase",
+    "does": "Lights run down the tree's spiral, one or several at a time.",
+    "settings": "light color, base, speed, how many",
+    "say": "Chase bright gold on dim gold",
+    "look": "Gold Chasers"
+   },
+   {
+    "name": "Twist",
+    "does": "Bold diagonal stripes wound around the tree, slowly turning. Uses the map of where each bulb is.",
+    "settings": "stripe colors, how many, how slanted, speed",
+    "say": "Twist red and white",
+    "look": "Candy Twist"
+   },
+   {
+    "name": "Swirl",
+    "does": "Soft, low-contrast swirls slowly turning around the tree. Uses the map of where each bulb is.",
+    "settings": "two close colors, speed",
+    "say": "Swirl blue",
+    "example": {
+     "name": "Swirl Example",
+     "style": "swirl",
+     "settings": {
+      "colors": [
+       [
+        0,
+        0,
+        88
+       ],
+       [
+        0,
+        52,
+        135
+       ]
+      ]
+     },
+     "clear_lights": "off"
+    }
+   },
+   {
+    "name": "Snowfall",
+    "does": "Soft dots drifting down the tree on a background color. Uses the map of where each bulb is.",
+    "settings": "dot color, background, how many",
+    "say": "Snowfall white on midnight",
+    "look": "Snowfall"
+   },
+   {
+    "name": "Drift",
+    "does": "Single lights fall slowly from the top and pile up at the bottom, in drifts that vary in height around the tree. It fills slowly, never clears while it plays, and never covers more than about the bottom fifth. It never repeats.",
+    "settings": "flake colors, sky colors, how high it piles",
+    "say": "Drift white on dusk",
+    "look": "Snowdrift"
+   },
+   {
+    "name": "Strings",
+    "does": "Like an old-fashioned tree: the bulbs belong to short strings, and some strings blink as a whole, each on its own uneven beat. Strings can each cover a patch of the tree, be wound around it end to end, or be wound twice: first the steady strings, then the blinking ones in the gaps.",
+    "settings": "colors (all one, a repeat along each string, one color per string, or steady vs blinker), how many blink, patches, wound once or wound twice",
+    "say": "Strings in green with red blinkers, wound",
+    "look": "Green Red"
+   },
+   {
+    "name": "Night Sky",
+    "does": "Swirl background with shimmering stars and the odd shooting star.",
+    "settings": "sky colors, star colors, how many stars",
+    "say": "Night sky with gold stars",
+    "look": "Starry Night"
+   }
+  ]
+ },
+ "combine": {
+  "heading": "Ways to combine",
+  "ways": [
+   {
+    "name": "Layer",
+    "text": "Run one style on top of another. Gold Toggle is Toggle laid over Glow."
+   },
+   {
+    "name": "Accent",
+    "text": "Give a share of bulbs their own color or brightness. The brighter bulbs in Gold Glow 2 are an accent."
+   }
+  ]
+ },
+ "saved": {
+  "heading": "Saved looks",
+  "sub": "Every look in the library. \"Clear lights\" is what the tree's own built-in lights should do under the look. The big number belongs to the look and never changes, so you can use it in place of the name.",
+  "groups": [
+   {
+    "name": "Classic",
+    "looks": [
+     "Classic 4",
+     "Classic 6 Blink",
+     "Classic 6 Alt",
+     "Warm Shuffle",
+     "Orange White",
+     "Red Blue"
+    ]
+   },
+   {
+    "name": "Strings",
+    "looks": [
+     "Candle Strings",
+     "Candle Strings Blink",
+     "Candle Blink",
+     "Classic Candle",
+     "Red Strings",
+     "Classic Strings",
+     "Alt Strings",
+     "Xmas Strings",
+     "Orange Purple",
+     "Green Red"
+    ]
+   },
+   {
+    "name": "Swaps",
+    "looks": [
+     "Red Blue Swap",
+     "Red Green Swap",
+     "Red White Swap"
+    ]
+   },
+   {
+    "name": "Red",
+    "looks": [
+     "Red Sparkles",
+     "Red Sparks Dark",
+     "Red Sparks Long",
+     "Red Toggle",
+     "Red Steady Mix",
+     "Green Red Flip",
+     "Red Blinkers"
+    ]
+   },
+   {
+    "name": "Glows, snaps and fills",
+    "looks": [
+     "Gold Glow",
+     "Gold Glow 2",
+     "Gold Toggle",
+     "Gold On Green",
+     "Gold Green Snap",
+     "Red Green Snap",
+     "Red Green Fill",
+     "Red Blue Fill",
+     "Red Dark Fill"
+    ]
+   },
+   {
+    "name": "Fall and Thanksgiving",
+    "looks": [
+     "Harvest Glow",
+     "Falling Leaves",
+     "Harvest Twist",
+     "Leaf Drift Pine",
+     "Leaf Drift Plum",
+     "Leaf Drift Dark"
+    ]
+   },
+   {
+    "name": "Winter and mood",
+    "looks": [
+     "Snowdrift",
+     "Ember",
+     "Snowfall",
+     "Starry Night",
+     "Candy Twist"
+    ]
+   },
+   {
+    "name": "Golds",
+    "looks": [
+     "Gold Solid",
+     "Yellow Gold",
+     "Gold Blink",
+     "Gold Busy Blink",
+     "Gold Sparkle",
+     "Gold Soft Spark",
+     "Gold Amber Swap",
+     "Gold Chasers"
+    ]
+   },
+   {
+    "name": "Color mixes",
+    "looks": [
+     "Warm Mix",
+     "Warm Mix Blink",
+     "Warm Mix Busy",
+     "Warm All Blink",
+     "Warm Mix Flip",
+     "Hot Mix",
+     "Hot Mix Blink",
+     "Classic Flip",
+     "Classic 6 Flip"
+    ]
+   },
+   {
+    "name": "Solid colors and pairs",
+    "looks": [
+     "Ice Blue",
+     "Orange Solid",
+     "Red Gold",
+     "Red Gold Blink",
+     "Red Yellow Wink",
+     "Blue White",
+     "Purple Gold",
+     "Green Gold"
+    ]
+   },
+   {
+    "name": "Gold and white",
+    "looks": [
+     "Gold White Twst",
+     "Gold Speckle 2",
+     "Gold White Mix",
+     "White On Gold",
+     "Warm Pop",
+     "Dim Gold Pop"
+    ]
+   },
+   {
+    "name": "Red and gold",
+    "looks": [
+     "All Red",
+     "Holly Gold Wink",
+     "Holly Gold Red",
+     "Holly Wink Red",
+     "Holly Gold Red2",
+     "Red Gold Blink2",
+     "White Gold Red",
+     "Warm Pop Red"
+    ]
+   },
+   {
+    "name": "Holly",
+    "looks": [
+     "Holly Green Red",
+     "Holly Red Green",
+     "Holly Red White",
+     "Holly White Red",
+     "Holly Red Gold",
+     "Holly Blink"
+    ]
+   }
+  ],
+  "new_group": "New looks",
+  "tried_line": "Tried and not kept: {names}."
+ },
+ "drafts": {
+  "heading": "Drafts",
+  "sub": "New looks you have not kept yet. A draft plays when you pick or hold it, never in the schedule; keep one and it joins the saved looks.",
+  "none": "No drafts."
+ },
+ "buttons": {
+  "note": "words: what the page says of what the trees are playing now.",
+  "words": {
+   "now_heading": "On the trees now",
+   "on_schedule": "on schedule",
+   "picked": "picked",
+   "off": "Off",
+   "unknown": "Not known",
+   "fig_now": "On now"
+  }
+ },
+ "open_minutes": 20,
+ "own_words": {
+  "line": "own lights {words}",
+  "": "as they were",
+  "on": "on",
+  "off": "off",
+  "steady-warm-white": "steady warm white",
+  "twinkle-warm-white": "twinkling warm white",
+  "slow-fade-warm-white": "slowly fading warm white",
+  "steady-multi": "steady multicolor",
+  "slow-fade-multi": "slowly fading multicolor",
+  "slow-switch": "flipping slowly",
+  "fast-switch": "flipping fast",
+  "slow-color-change": "changing colors slowly",
+  "slow-fade": "slowly fading"
+ },
+ "clear_words": {
+  "": "as they were",
+  "on": "on",
+  "off": "off",
+  "either": "either",
+  "steady-warm-white": "warm white",
+  "twinkle-warm-white": "warm white",
+  "slow-fade-warm-white": "warm white",
+  "steady-multi": "multicolor",
+  "slow-fade-multi": "multicolor",
+  "slow-switch": "on, flipping slowly",
+  "fast-switch": "on, flipping fast",
+  "slow-color-change": "on, colors changing slowly",
+  "slow-fade": "on, slow fade"
+ }
+}
