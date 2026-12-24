@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: A security weakness
+    url: https://github.com/Michael-Drake/lamplighter/security/advisories/new
+    about: Please report it privately here, not in an issue.
