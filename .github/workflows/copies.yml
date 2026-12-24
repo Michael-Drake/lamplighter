@@ -1,0 +1,30 @@
+# The second copy of this repository gets the same main and the same tags: on every release, and when somebody presses
+# "Run workflow" under Actions, which also mends a release that did not reach it. docs/packages.md says what it needs.
+name: Second copy
+on:
+  workflow_dispatch:
+  workflow_call:            # release.yml runs it
+    secrets:
+      COPY_KEY:
+        description: The private half of a deploy key that may write to the second copy
+        required: false     # without it the last step fails and says so
+
+permissions: {}
+
+jobs:
+  copy:
+    name: Make it the same
+    if: github.repository == 'duckin-alabcoat/lamplighter'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read        # to check the code out
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0    # all of the history, and every tag
+          persist-credentials: false
+      - env:
+          COPY_KEY: ${{ secrets.COPY_KEY }}
+        run: python3 tools/copies.py ssh://github.com/Michael-Drake/lamplighter.git

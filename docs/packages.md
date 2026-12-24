@@ -30,10 +30,26 @@ image's tag.
    offers the new version at once, and can install it once they are there, some minutes later.
 
 4. The same workflow makes the live page again from the version's own looks and puts it up on GitHub Pages.
+5. It also makes the second copy of the repository the same: `main` and every tag.
 
 A pre-release, like 1.0.0-beta.1, does not become `latest`. The first time, make both packages public on GitHub, and choose
 "GitHub Actions" as the source under the repository's Settings, Pages. GitHub shows no page for a private repository, so
 that step is left out while it is private.
+
+## The two copies
+
+The repository is on GitHub twice, with the same files, commits and tags. The packages, the releases, the live page and the
+problem reports belong to one of them, which the workflow files name. In the other one the same files run the checks and
+publish nothing.
+
+`.github/workflows/copies.yml` keeps them the same. It runs on every release, and by hand under Actions. `tools/copies.py`
+sends `main` and the tags together or not at all, and then compares. When the second copy was not reached, the run fails, and
+the next one makes up for it. A commit or a tag that only the second copy has is never overwritten: the run fails and names
+the difference, so make every change in the first.
+
+It needs a key that opens the second copy and nothing else. Make a pair with `ssh-keygen -t ed25519 -N "" -f copy-key`. The
+public half becomes a deploy key of the second copy, with write access. The private half becomes the secret `COPY_KEY` of the
+first, under Settings, Secrets and variables, Actions. Then delete both files.
 
 ## The live page
 
