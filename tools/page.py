@@ -25,8 +25,8 @@ DAY_TITLE = "A Saturday in December"
 STAGE = 21 * 60                # the three large trees show the looks of this minute
 STREAM_S, FADE_S = 60, 1
 KEEP = ("fps", "stage", "pictures", "trees", "intro", "day", "styles", "combine", "saved")
-OURS = ("https://michael-drake.github.io/lamplighter/", "https://michael-drake.github.io/lamplighter/preview.png",
-        "https://github.com/Michael-Drake/lamplighter")
+OURS = ("https://duckin-alabcoat.github.io/lamplighter/", "https://duckin-alabcoat.github.io/lamplighter/preview.png",
+        "https://github.com/duckin-alabcoat/lamplighter")
 ADDRESS = re.compile(r"https?://[^\"'\s)<]+", re.I)
 
 

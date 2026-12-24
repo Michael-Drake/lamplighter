@@ -27,7 +27,7 @@ address under Settings, Trees, or tell your router to keep the string's address.
 In Home Assistant, updates are offered like any other. With Docker, get the new version, take the old container away, and
 run the command from the [README](../README.md#with-docker) again:
 
-    docker pull ghcr.io/michael-drake/lamplighter
+    docker pull ghcr.io/duckin-alabcoat/lamplighter
     docker rm -f lamplighter
 
 With Docker Compose:

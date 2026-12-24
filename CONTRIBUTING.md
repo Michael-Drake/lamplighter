@@ -3,7 +3,7 @@
 Thank you for looking. Lamplighter is a small project, so an answer can take a while.
 
 **What helps most** is hearing how it went with a string that is not on the [tested list](README.md#what-is-tested): its
-number of bulbs, its firmware, and what you saw. Use the [problem form](https://github.com/Michael-Drake/lamplighter/issues/new/choose),
+number of bulbs, its firmware, and what you saw. Use the [problem form](https://github.com/duckin-alabcoat/lamplighter/issues/new/choose),
 also when it went well.
 
 **A fix** is welcome as a pull request. Keep it to one thing, add a test that fails without it, and run `./check`.

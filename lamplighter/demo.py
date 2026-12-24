@@ -30,7 +30,7 @@ SAID = ("A pretend Home Assistant stands in for yours in this demo. It switches 
         "own, and has a lamp to try with another tree.")
 RUN = "python3 -m lamplighter serve"
 RUN_DOCKER = ("docker stop lamplighter-demo; docker run -d --name lamplighter --restart unless-stopped -p 8790:8790 "
-              "-v lamplighter:/data ghcr.io/michael-drake/lamplighter")
+              "-v lamplighter:/data ghcr.io/duckin-alabcoat/lamplighter")
 
 
 class PretendHome(object):

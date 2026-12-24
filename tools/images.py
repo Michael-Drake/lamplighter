@@ -16,7 +16,7 @@ import argparse, os, subprocess, sys
 import version
 
 HERE = version.HERE
-NAME = "ghcr.io/michael-drake/lamplighter"
+NAME = "ghcr.io/duckin-alabcoat/lamplighter"
 PACKAGES = {"docker": "", "addon": "-addon"}         # the Dockerfile's targets, and what each adds to the name
 MACHINES = {"amd64": "amd64", "arm64": "aarch64"}    # Docker's word for each, and Home Assistant's
 SYSTEM = "lamplighter-system"

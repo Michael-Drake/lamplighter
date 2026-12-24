@@ -63,7 +63,7 @@ class LivePage(unittest.TestCase):
         self.assertEqual(re.findall(r"<input[^>]*id=\"(\w+)\"", html), ["find"])
         ids = set(re.findall(r"\sid=\"([^\"]+)\"", html))
         for address in re.findall(r"<a [^>]*href=\"([^\"]*)\"", html):
-            self.assertTrue(address == "https://github.com/Michael-Drake/lamplighter" or address[:1] == "#" and address[1:] in ids, address)
+            self.assertTrue(address == page.OURS[-1] or address[:1] == "#" and address[1:] in ids, address)
         for name in ("live.js", "book-parts.js"):
             with open(os.path.join(self.out, "static", name), encoding="utf-8") as fh:
                 self.assertNotRegex(fh.read(), r'"button"|\bwatch\(|\bpost\(|\bact\(|onclick', name)

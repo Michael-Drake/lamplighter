@@ -28,5 +28,5 @@ In Home Assistant, open the add-on and choose Log.
 
 ## Still stuck
 
-[Report the problem](https://github.com/Michael-Drake/lamplighter/issues/new/choose). A log can show addresses of your home
+[Report the problem](https://github.com/duckin-alabcoat/lamplighter/issues/new/choose). A log can show addresses of your home
 network, so take those out before you paste it, and never paste a token.

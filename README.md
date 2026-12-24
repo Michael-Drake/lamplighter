@@ -4,12 +4,15 @@ Light shows for Christmas trees with Twinkly strings: a fresh schedule every day
 
 ![Three trees on a dark page. A bright band runs down each one, and a new look comes in behind it.](docs/images/trees.webp)
 
-**[See every look move in the live demo](https://michael-drake.github.io/lamplighter/)**, or run the whole program on three
+**[See every look move in the live demo](https://duckin-alabcoat.github.io/lamplighter/)**, or run the whole program on three
 pretend trees. Nothing leaves your computer and nothing is kept:
 
-    docker run --rm --name lamplighter-demo -p 8790:8790 ghcr.io/michael-drake/lamplighter demo
+    docker run --rm --name lamplighter-demo -p 8790:8790 ghcr.io/duckin-alabcoat/lamplighter demo
 
 Then open http://localhost:8790/. Press Ctrl and C in the terminal to end it.
+
+Install it from https://github.com/duckin-alabcoat/lamplighter, and
+[report a problem](https://github.com/duckin-alabcoat/lamplighter/issues/new/choose) there too.
 
 ## What it is
 
@@ -39,7 +42,7 @@ Choose one way. Both are the same program.
 
 You need not know Home Assistant for this. In a terminal, run:
 
-    docker run -d --name lamplighter --restart unless-stopped -p 8790:8790 -v lamplighter:/data ghcr.io/michael-drake/lamplighter
+    docker run -d --name lamplighter --restart unless-stopped -p 8790:8790 -v lamplighter:/data ghcr.io/duckin-alabcoat/lamplighter
 
 Then open http://localhost:8790/ on that computer. It starts again by itself after a restart. If you prefer Docker Compose,
 download [compose.yaml](compose.yaml) and run this beside it instead:
@@ -49,7 +52,7 @@ download [compose.yaml](compose.yaml) and run this beside it instead:
 ### With Home Assistant
 
 1. In Home Assistant, open the add-on store (called Apps since 2026), then Repositories in its menu, and add
-   `https://github.com/Michael-Drake/lamplighter`.
+   `https://github.com/duckin-alabcoat/lamplighter`.
 2. Choose Lamplighter and press **Install**.
 3. Press **Start**, then **Open web UI**.
 
@@ -107,7 +110,7 @@ Every change has to pass the tests, and both packages have to build and start.
 - The add-on, if your Home Assistant has no add-on store. Use Docker beside it, and connect the two in Settings.
 - Use from outside your home. There is no sign-in of its own.
 - Older strings, and those with only white tones, are untested. They may work; please
-  [say how it went](https://github.com/Michael-Drake/lamplighter/issues/new/choose).
+  [say how it went](https://github.com/duckin-alabcoat/lamplighter/issues/new/choose).
 
 Lamplighter works with Twinkly strings but is not made, endorsed or supported by Twinkly, and has no connection with the
 company.

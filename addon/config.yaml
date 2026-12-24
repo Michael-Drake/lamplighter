@@ -3,8 +3,8 @@ name: Lamplighter
 version: "1.0.0"          # also the image's tag; tools/version.py sets it
 slug: lamplighter
 description: Light shows for Twinkly tree strings, on a schedule made fresh each day
-url: https://github.com/Michael-Drake/lamplighter
-image: ghcr.io/michael-drake/lamplighter-addon
+url: https://github.com/duckin-alabcoat/lamplighter
+image: ghcr.io/duckin-alabcoat/lamplighter-addon
 arch:
   - amd64
   - aarch64

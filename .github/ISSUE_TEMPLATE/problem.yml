@@ -7,7 +7,7 @@ body:
         **Everybody can read this.** Do not paste tokens, passwords, or addresses of your home network. Take them out of logs
         and pictures first.
 
-        The [troubleshooting page](https://github.com/Michael-Drake/lamplighter/blob/main/docs/troubleshooting.md) may have the answer already.
+        The [troubleshooting page](https://github.com/duckin-alabcoat/lamplighter/blob/main/docs/troubleshooting.md) may have the answer already.
   - type: textarea
     id: what
     attributes:

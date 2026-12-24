@@ -29,8 +29,8 @@ HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --start-interval=2s \
 ARG VERSION=unknown
 LABEL org.opencontainers.image.title="Lamplighter" \
       org.opencontainers.image.description="Light shows for Twinkly tree strings, on a schedule made fresh each day" \
-      org.opencontainers.image.url="https://github.com/Michael-Drake/lamplighter" \
-      org.opencontainers.image.source="https://github.com/Michael-Drake/lamplighter" \
+      org.opencontainers.image.url="https://github.com/duckin-alabcoat/lamplighter" \
+      org.opencontainers.image.source="https://github.com/duckin-alabcoat/lamplighter" \
       org.opencontainers.image.vendor="Lamplighter" \
       org.opencontainers.image.licenses="MIT" \
       org.opencontainers.image.version="$VERSION"

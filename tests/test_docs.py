@@ -7,7 +7,7 @@ from files import files  # noqa: E402
 
 SECTIONS = ["What it is", "What you need", "Install", "First run", "The Light Book", "Making a look", "What is tested",
             "What is not supported", "How this was built", "License"]
-OURS = "https://github.com/Michael-Drake/lamplighter/blob/main/"
+OURS = "https://github.com/duckin-alabcoat/lamplighter/blob/main/"
 PICTURE_PARTS = {b"VP8X", b"VP8 ", b"VP8L", b"ANIM", b"ANMF", b"ALPH"}           # no Exif, no XMP, no color profile
 
 
@@ -52,7 +52,7 @@ class Docs(unittest.TestCase):
         self.assertEqual(re.findall(r"(?m)^## (.*)$", text), SECTIONS)
         start = text.split("\n## ")[0]
         places = [start.index(w) for w in ("# Lamplighter", "Light shows", "docs/images/trees.webp",
-                                           "https://michael-drake.github.io/lamplighter/")]
+                                           "https://duckin-alabcoat.github.io/lamplighter/")]
         self.assertEqual(places, sorted(places))
 
     def test_every_picture_is_shown_small_and_only_a_picture(self):

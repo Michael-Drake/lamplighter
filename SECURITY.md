@@ -3,7 +3,7 @@
 ## Report a weakness
 
 Please do not open an issue for it. Use GitHub's private form:
-[report a vulnerability](https://github.com/Michael-Drake/lamplighter/security/advisories/new). Only the maintainer sees it.
+[report a vulnerability](https://github.com/duckin-alabcoat/lamplighter/security/advisories/new). Only the maintainer sees it.
 Say what somebody could do with the weakness and how to see it happen, and leave out your own tokens and addresses.
 
 The newest version is the one that gets fixes.
