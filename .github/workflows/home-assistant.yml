@@ -1,0 +1,21 @@
+# The link to Home Assistant, tried with its official image. It is slow, so it runs before a release, and when somebody
+# presses "Run workflow" under Actions.
+name: Home Assistant
+on:
+  workflow_dispatch:
+  workflow_call:            # release.yml runs it too
+
+permissions: {}
+
+jobs:
+  home-assistant:
+    name: Try the real one
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    permissions:
+      contents: read        # to check the code out
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: ./check-all home-assistant

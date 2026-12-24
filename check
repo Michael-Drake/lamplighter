@@ -1,0 +1,10 @@
+#!/bin/sh
+# Everything a change must pass: the tests, the code style, the public hygiene check and the version number.
+cd "$(dirname "$0")" || exit 1
+status=0
+python3 -B tools/style.py || status=1
+python3 -B tools/hygiene.py || status=1
+python3 -B tools/version.py > /dev/null || status=1
+python3 -B -m unittest discover -s tests -t . "$@" || status=1
+[ $status = 0 ] && echo "check: all passed" || echo "check: FAILED"
+exit $status

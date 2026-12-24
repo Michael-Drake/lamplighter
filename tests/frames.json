@@ -1,0 +1,457 @@
+{
+ "All Red": {
+  "cedar": "2 9adf58498a3232239e13aa1e",
+  "fir": "2 4b82ed297d2501d750dd584b",
+  "spruce": "2 ec31cdf8e884a06d136992fa"
+ },
+ "Alt Strings": {
+  "cedar": "1200 3b822b6d01145a1e88fcd899",
+  "fir": "1200 50aa311b5ea110b0dd6f40b2",
+  "spruce": "1200 00fc1bba050b90f5ecc835f4"
+ },
+ "Blue White": {
+  "cedar": "2 f74ba36e92b76a44a401b28b",
+  "fir": "2 77425ab8bfbcb42c62e8aedc",
+  "spruce": "2 ec5f2e9cb6f852f251d4330e"
+ },
+ "Candle Blink": {
+  "cedar": "400 b8aa9990dba4fcea684f6f58",
+  "fir": "400 f01028ac59ed1533b7bb0667",
+  "spruce": "400 8a6acddb4b6a000b960799e5"
+ },
+ "Candle Strings": {
+  "cedar": "1200 46f30197065ced2e4bda780e",
+  "fir": "1200 2d91f392de0a135d82f7a271",
+  "spruce": "1200 f96ca04d0e22173482f1d074"
+ },
+ "Candle Strings Blink": {
+  "cedar": "1200 f80238a325f4c9f9a58b1137",
+  "fir": "1200 d2647f743d1f01a269586f53",
+  "spruce": "1200 966f2a85305be3d2a6ec18bc"
+ },
+ "Candy Twist": {
+  "cedar": "400 542b08446b6e5f6bde281536",
+  "fir": "400 530340685c04274c23e9b785",
+  "spruce": "400 fada1e1f6873f87077a993be"
+ },
+ "Classic 4": {
+  "cedar": "2 3189df5dd18003c2706932ce",
+  "fir": "2 4e58ae356468c3bc855979fd",
+  "spruce": "2 c41321be077d20c60e59d6f7"
+ },
+ "Classic 6 Alt": {
+  "cedar": "400 3d197c6185672e5ac78890a4",
+  "fir": "400 de9b6818bac7b87c1114349e",
+  "spruce": "400 7732c60d7011a736a7efb108"
+ },
+ "Classic 6 Blink": {
+  "cedar": "400 45c4abe07cac290edbb1be0e",
+  "fir": "400 c1c3862999ea24a42f44112a",
+  "spruce": "400 8966c109312b779572f33bad"
+ },
+ "Classic 6 Flip": {
+  "cedar": "80 633ccc44e2baad734a079574",
+  "fir": "80 0fa4552d162ae888c529d297",
+  "spruce": "80 6034c8a4627bd3bbfdd41afc"
+ },
+ "Classic Candle": {
+  "cedar": "400 77cfb8c3d5d77ac3e03d4532",
+  "fir": "400 2773da92a9956fbe90510bf7",
+  "spruce": "400 85cefc9449ab895e22771c27"
+ },
+ "Classic Flip": {
+  "cedar": "120 3f442c612ba40b05709a59c6",
+  "fir": "120 1ea0215deb8c44b37f049d2c",
+  "spruce": "120 dd08c97a8f1a04b779e38e3d"
+ },
+ "Classic Strings": {
+  "cedar": "1200 b52247d8854e6176cabddf68",
+  "fir": "1200 18a4f848cad6f2b7453194a8",
+  "spruce": "1200 f1d7f2ec9544295c6ae53645"
+ },
+ "Dim Gold Pop": {
+  "cedar": "400 7fc48677a7203571404154ed",
+  "fir": "400 91b3c583369ce02a0b0daf8a",
+  "spruce": "400 522b20c4fb80db920f727455"
+ },
+ "Ember": {
+  "cedar": "400 ff1e448a3887685f92fb0a82",
+  "fir": "400 f05a450aec30c93951ed06ab",
+  "spruce": "400 74f8e651d49b7ac19b818f9c"
+ },
+ "Falling Leaves": {
+  "cedar": "800 2819214180b4472f47bed852",
+  "fir": "800 82084677d4d2d5d144a60393",
+  "spruce": "800 7f47c496147725aec11d293a"
+ },
+ "Gold Amber Swap": {
+  "cedar": "160 18c2de635ca853639e2dfa18",
+  "fir": "160 28a92fb713f1a8feaf6add2f",
+  "spruce": "160 086647a93eed14dd10e76524"
+ },
+ "Gold Blink": {
+  "cedar": "400 7a4e8ad7abd48a76610fc8a7",
+  "fir": "400 9c1d9ef44b8b6406bc5dc802",
+  "spruce": "400 49f6fbabfe776695742623b8"
+ },
+ "Gold Busy Blink": {
+  "cedar": "400 d4efe5bda6b9c02359abf95a",
+  "fir": "400 362f14f032253ce44ba4fff6",
+  "spruce": "400 7b46816694ac5073b32ff387"
+ },
+ "Gold Chasers": {
+  "cedar": "1600 c6c2b34dfecf2e420abaa1d4",
+  "fir": "1600 849090760a7f39ad330f9371",
+  "spruce": "1600 880e0d4e6bb1a8905578b080"
+ },
+ "Gold Glow": {
+  "cedar": "400 5493e2121945c66743222f46",
+  "fir": "400 ec4ffb520d21a0eb80d84412",
+  "spruce": "400 44335531a8dcea0804a9276e"
+ },
+ "Gold Glow 2": {
+  "cedar": "400 ed24f530045766d9026e1934",
+  "fir": "400 b480e36a2cc80ad8011e4f56",
+  "spruce": "400 e1d645a436b42737e6c7f988"
+ },
+ "Gold Green Snap": {
+  "cedar": "400 7193b9a0d50ab17bd59fb062",
+  "fir": "400 9dafe6aedcf3a6b55e20c61a",
+  "spruce": "400 3e3e13df29d76134a546fad6"
+ },
+ "Gold On Green": {
+  "cedar": "400 5f378ebf36606158331a70ee",
+  "fir": "400 d03c03300c0d0918a3087013",
+  "spruce": "400 50a705f404710a2927c6cc9a"
+ },
+ "Gold Soft Spark": {
+  "cedar": "400 f959577ac7618271c54d2a43",
+  "fir": "400 bb6a895f686961d9f00b84c8",
+  "spruce": "400 fe7d7156a402e7111fad5f91"
+ },
+ "Gold Solid": {
+  "cedar": "2 bab2abb9ad419c49be116160",
+  "fir": "2 3cc41d99fa00329b0984ddf4",
+  "spruce": "2 266fd5f69bea367d914064a4"
+ },
+ "Gold Sparkle": {
+  "cedar": "400 708fc5de13cdb61eeab868bc",
+  "fir": "400 96aeb4a3b2872f329714db8d",
+  "spruce": "400 a6d5d0c0ee74ecb12ffd3b3b"
+ },
+ "Gold Speckle 2": {
+  "cedar": "2 e750aa9907ae3da593d63806",
+  "fir": "2 5edb6eff55237992eea3721b",
+  "spruce": "2 c5f77e5e8c8355618c7a80eb"
+ },
+ "Gold Toggle": {
+  "cedar": "400 cef0cacdf886d73d88097976",
+  "fir": "400 f0ecee50cc49585a7b174deb",
+  "spruce": "400 59edd74f9007b393aae612e4"
+ },
+ "Gold White Mix": {
+  "cedar": "2 ca3075bd6609b85905dc712c",
+  "fir": "2 d4c7e4517634c176d39ecb20",
+  "spruce": "2 e8529f2854c77e969489667e"
+ },
+ "Gold White Twst": {
+  "cedar": "400 a095468944f7861ea5858ef9",
+  "fir": "400 98e0f2421983b7383957719e",
+  "spruce": "400 d82d84002cdce245ae11b825"
+ },
+ "Green Gold": {
+  "cedar": "2 c7f7fded332a7ce7026bb49f",
+  "fir": "2 e52c8da4134114e80645a6eb",
+  "spruce": "2 7ccc4e289ac1c30b31927220"
+ },
+ "Green Red": {
+  "cedar": "1200 d3b1d7086733cc31c5469003",
+  "fir": "1200 7a0c104cee25c32f572cac21",
+  "spruce": "1200 7d1490ac23be00722a4b7252"
+ },
+ "Green Red Flip": {
+  "cedar": "400 1fa13e810987f89a2515a1a4",
+  "fir": "400 c00a33d8ee54ac86e20db7de",
+  "spruce": "400 632e26331ab09b6ffa1e80db"
+ },
+ "Harvest Glow": {
+  "cedar": "400 0d1ea1a6c40d48848db70a9e",
+  "fir": "400 55f062d969859b26c3bd2718",
+  "spruce": "400 d300325fe327c492663004fa"
+ },
+ "Harvest Twist": {
+  "cedar": "800 b1cc4c37d6230e6547750836",
+  "fir": "800 f51e80e42536f71197e1394a",
+  "spruce": "800 17f20f109d07bf990ecf4246"
+ },
+ "Holly Blink": {
+  "cedar": "400 0527a9e6e777e0594191343d",
+  "fir": "400 40740586d2580cb6a3fb021c",
+  "spruce": "400 5f0adb4bc2f8fe52cc8cd912"
+ },
+ "Holly Gold Red": {
+  "cedar": "2 677ba320e79a1fef509296ef",
+  "fir": "2 29e240e7a166be5114e29405",
+  "spruce": "2 b4e936b7c8074b1b22015b49"
+ },
+ "Holly Gold Red2": {
+  "cedar": "2 f9abb7155cae566216623f62",
+  "fir": "2 78155e73ac622fe763140788",
+  "spruce": "2 6bbf53a3d8141e98fb211be4"
+ },
+ "Holly Gold Wink": {
+  "cedar": "400 0f084c5f185364c168f221e3",
+  "fir": "400 f7814f2ef9e9b8c7c54ccac8",
+  "spruce": "400 e7d1f1fa7a3fc94d2df84c6d"
+ },
+ "Holly Green Red": {
+  "cedar": "2 43bd2ccaa265dac5a7f6b7e7",
+  "fir": "2 c32b88d916a2663e86d2ec37",
+  "spruce": "2 b2e57f08b9c93f71c3ae2485"
+ },
+ "Holly Red Gold": {
+  "cedar": "2 4f17f69be70845d96ea86232",
+  "fir": "2 4e31f8720ecb7f395898123f",
+  "spruce": "2 abe1ed8e3ef68182f7ee34ec"
+ },
+ "Holly Red Green": {
+  "cedar": "2 3fff172460bd59c9abad7d13",
+  "fir": "2 90c0692e04d1773ee4528154",
+  "spruce": "2 e3f60f94c71002837800fc2a"
+ },
+ "Holly Red White": {
+  "cedar": "2 9e109b6ea32171eac51208c1",
+  "fir": "2 9308fd65aa937551a6ae65e6",
+  "spruce": "2 fb8ad15aac58d987f7712b82"
+ },
+ "Holly White Red": {
+  "cedar": "2 63e9b765409750667ce5361a",
+  "fir": "2 b390259c3c490cde53a51efb",
+  "spruce": "2 d415325a1bd6fbc40d695fab"
+ },
+ "Holly Wink Red": {
+  "cedar": "400 1dc2bb0c51a30405ddb65eb8",
+  "fir": "400 570163ec07936ae9b62b6d75",
+  "spruce": "400 01b7c1aaf729d0c053e1317c"
+ },
+ "Hot Mix": {
+  "cedar": "2 e8b889eb8a8e8593c49e76db",
+  "fir": "2 8ef9dda0ed6e3d350262bea3",
+  "spruce": "2 c6cd8cf1839e17067ff6501f"
+ },
+ "Hot Mix Blink": {
+  "cedar": "400 8fd7957eaf22e9628b3eb392",
+  "fir": "400 38ff5fed219658a2ca5e25e3",
+  "spruce": "400 afe3e3674993b860b1536690"
+ },
+ "Ice Blue": {
+  "cedar": "2 b9f797215f995e53a18b82eb",
+  "fir": "2 09ae64a549fd9db87d5e274c",
+  "spruce": "2 32a53d4b8d5af0ba97e079b8"
+ },
+ "Leaf Drift Dark": {
+  "cedar": "1200 e6afe050dec44897b53ebdf2",
+  "fir": "1200 74803c929bf19076d2085d74",
+  "spruce": "1200 c0e01e5079701b70dc984e78"
+ },
+ "Leaf Drift Pine": {
+  "cedar": "1200 41353c8f34d2f6fa42feb5ae",
+  "fir": "1200 0b77b07663ba25bb426a1bd8",
+  "spruce": "1200 4a1f359786e4078f35a70721"
+ },
+ "Leaf Drift Plum": {
+  "cedar": "1200 35380cbb12306fd466213edf",
+  "fir": "1200 6299e020e55195f69efb34de",
+  "spruce": "1200 1f560db83bb5c88a7ccb76dd"
+ },
+ "Orange Purple": {
+  "cedar": "1200 0116023398972167da345e84",
+  "fir": "1200 e0d2216b482fafea5c8f3885",
+  "spruce": "1200 675101ac3c447d9f14193544"
+ },
+ "Orange Solid": {
+  "cedar": "2 ed7cc7378b3fdd234ac2947b",
+  "fir": "2 f75c7e0acee03366c8602087",
+  "spruce": "2 2a2ada5c042c32ec88d98c01"
+ },
+ "Orange White": {
+  "cedar": "2 6349e0581042c79a98735cf4",
+  "fir": "2 1e782306615db0cdc2f543a4",
+  "spruce": "2 d85908793f9d123c3288e1c6"
+ },
+ "Purple Gold": {
+  "cedar": "2 3346dc200453c9a64248ee51",
+  "fir": "2 664d2897bfdb53b16806c76b",
+  "spruce": "2 47525c93221acab093c0a0c8"
+ },
+ "Red Blinkers": {
+  "cedar": "400 547ae46f66cd67961f88122c",
+  "fir": "400 bb7629b3033e2a3bec05ae95",
+  "spruce": "400 487d1ebfb9715775b8dd05d8"
+ },
+ "Red Blue": {
+  "cedar": "2 9e3c6b94e0b3df81d71e4a1f",
+  "fir": "2 c092592db3a3e9d3edb76041",
+  "spruce": "2 abbd4d99fe91426653e8bcd1"
+ },
+ "Red Blue Fill": {
+  "cedar": "1920 e052104790029f75f0c0b4af",
+  "fir": "1920 26c84e2f952249600d1fc0ae",
+  "spruce": "1920 0f576839be63794007a3ebbf"
+ },
+ "Red Blue Swap": {
+  "cedar": "400 1d2d3f8f94676dbfbca5e55e",
+  "fir": "400 8d4a68838ec92043463e6822",
+  "spruce": "400 61f7157c84cfd20bb29db067"
+ },
+ "Red Dark Fill": {
+  "cedar": "1920 a781f2d15a519e25a1ffb22a",
+  "fir": "1920 57aec8d6876884b3e7783ee1",
+  "spruce": "1920 a3f6008479d588b487f2fe76"
+ },
+ "Red Gold": {
+  "cedar": "2 c9a08ac9f6dad1c86eccae91",
+  "fir": "2 40883d639ef709c38c47c2d3",
+  "spruce": "2 7625e6c16018e1c4092f3693"
+ },
+ "Red Gold Blink": {
+  "cedar": "400 127737f223e44b403634ff09",
+  "fir": "400 d630327517c5e0c09570d688",
+  "spruce": "400 b76df2b99174b335a9156a68"
+ },
+ "Red Gold Blink2": {
+  "cedar": "400 05496d442defd4943466956c",
+  "fir": "400 234a66058251e825c49d942f",
+  "spruce": "400 b3bb230001f7ac7aaecce183"
+ },
+ "Red Green Fill": {
+  "cedar": "1920 e7dd36387c210179318c6270",
+  "fir": "1920 3d309c951c3f3bfd99d6b2ad",
+  "spruce": "1920 1fe1542a6d59ef5a14c5fd4f"
+ },
+ "Red Green Snap": {
+  "cedar": "400 e99d6f46556110ac9337adad",
+  "fir": "400 2c79e44f9659fe89c8aa6b88",
+  "spruce": "400 dccf0a2c3aa7eb45d96a7ec5"
+ },
+ "Red Green Swap": {
+  "cedar": "240 73f67a300300f3c7c7032504",
+  "fir": "240 8bfd8c612fa16b5bb6f5d5af",
+  "spruce": "240 9f3361b9be6d480812efb422"
+ },
+ "Red Sparkles": {
+  "cedar": "400 112fc4c9da045fee2f7fe1c3",
+  "fir": "400 148abba16b5a76e0a580cf03",
+  "spruce": "400 b1078081057a1f317b954510"
+ },
+ "Red Sparks Dark": {
+  "cedar": "400 63364e3cf4961bce49539eff",
+  "fir": "400 940caaec123ea7fe7c8c4549",
+  "spruce": "400 e27d497361026a8307c94f1b"
+ },
+ "Red Sparks Long": {
+  "cedar": "400 4f52b75f8c6aaf2e323ff503",
+  "fir": "400 1e3c537d44bc7828caeb0a8c",
+  "spruce": "400 f6022ed018a5bc13cced18de"
+ },
+ "Red Steady Mix": {
+  "cedar": "400 ae9ea2b3e8e59614ba9fed6a",
+  "fir": "400 aeaab63e6845954e4cfca16e",
+  "spruce": "400 1ba0a2cd36da80b52f827e58"
+ },
+ "Red Strings": {
+  "cedar": "1200 af13dec31bae9b2f77bbd318",
+  "fir": "1200 bcb70070634251e4470f6f9e",
+  "spruce": "1200 0d7c2dedb1c4a1e06cb893c3"
+ },
+ "Red Toggle": {
+  "cedar": "400 c449321ec4d05ab64014db97",
+  "fir": "400 de216974814ab0880cd9d710",
+  "spruce": "400 1ed8ad2686cbdaeb41b0f0eb"
+ },
+ "Red White Swap": {
+  "cedar": "400 78d8e516b46e2b9037170a30",
+  "fir": "400 e5980576ae2f7189b439fb5a",
+  "spruce": "400 b883eee2dff6b4512cad7c51"
+ },
+ "Red Yellow Wink": {
+  "cedar": "400 b2bd542c9252186086bc4014",
+  "fir": "400 317bc926e623dacb8fb1a38b",
+  "spruce": "400 2b89e7e9533fde7f0d6c0b36"
+ },
+ "Snowdrift": {
+  "cedar": "1200 fddf69fbdf67ccae58d92273",
+  "fir": "1200 09f05df9862063c587cf9596",
+  "spruce": "1200 cd9b2537a2a22ca305b15f03"
+ },
+ "Snowfall": {
+  "cedar": "400 f5083092085f902e7b992f91",
+  "fir": "400 105d8038cabb0b6a76a4f155",
+  "spruce": "400 e1a2c0f40b18d617feb2891e"
+ },
+ "Starry Night": {
+  "cedar": "1200 133df3e9d57a70a8165ff76e",
+  "fir": "1200 74e2b2bc92632fc575ec3600",
+  "spruce": "1200 5c8d25a5ead1890747d81bc9"
+ },
+ "Warm All Blink": {
+  "cedar": "400 467acdc9ddbe77057332df67",
+  "fir": "400 cfa916cb3ecff24b3c4f047a",
+  "spruce": "400 543d68b63c209de64d0e91fc"
+ },
+ "Warm Mix": {
+  "cedar": "2 4f292aa212a3f898c96289fc",
+  "fir": "2 8e10b294ec55651b2be5c4bd",
+  "spruce": "2 08569cb36154e3517e1ac88a"
+ },
+ "Warm Mix Blink": {
+  "cedar": "400 12130f82614145975d924ee3",
+  "fir": "400 2ed81516ad2c41aa98d29b1b",
+  "spruce": "400 166087e94d80dca91868c153"
+ },
+ "Warm Mix Busy": {
+  "cedar": "400 12508317d57dd294d9fefe9a",
+  "fir": "400 f3b25f8c374389cf8476f6fa",
+  "spruce": "400 753b4ab9c8cbfd8076fcd1b5"
+ },
+ "Warm Mix Flip": {
+  "cedar": "160 82abab8107254680ca6ab729",
+  "fir": "160 8331b9fa85958dfa0067a873",
+  "spruce": "160 6522a0006d9fc9d86a35f2f7"
+ },
+ "Warm Pop": {
+  "cedar": "400 caf585c579413dbb414809a1",
+  "fir": "400 4fa6171166a8f12a23ea7ba4",
+  "spruce": "400 ac78b3173ae1bd79b587f369"
+ },
+ "Warm Pop Red": {
+  "cedar": "400 2639b9f30e21498d155e0583",
+  "fir": "400 77800ef7e3ad806b53b545c5",
+  "spruce": "400 d879e30a5da1e3978fdad5aa"
+ },
+ "Warm Shuffle": {
+  "cedar": "1200 dd08f28cdca0778683debb01",
+  "fir": "1200 5068f3f50b62606996a8b3b1",
+  "spruce": "1200 4d015ecd308cddbf9083c9b8"
+ },
+ "White Gold Red": {
+  "cedar": "400 52190554bdd976f16460cf67",
+  "fir": "400 921dfeac4b939bebbd8dae33",
+  "spruce": "400 e755762d8a452b17b097dfdf"
+ },
+ "White On Gold": {
+  "cedar": "400 f9334176a43671c6abfa88b5",
+  "fir": "400 3390da150b1f87120d913710",
+  "spruce": "400 57af05e4fda079ef45ff5c97"
+ },
+ "Xmas Strings": {
+  "cedar": "1200 8e544957ddca588301295269",
+  "fir": "1200 397a85e8e3f77221a7ad1224",
+  "spruce": "1200 dc57a3cf744af87be3ab1633"
+ },
+ "Yellow Gold": {
+  "cedar": "2 f3932e4fab9c02f55358bd1c",
+  "fir": "2 48d9d6eacb0ffd9aa3987727",
+  "spruce": "2 506d52e8cd3be9ad73574cbc"
+ }
+}

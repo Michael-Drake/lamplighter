@@ -1,0 +1,86 @@
+# When a release is published on GitHub, tagged like v1.0.0: the same checks, then both
+# packages go to the registry, and the live page is made again from this version's looks.
+name: Release
+on:
+  release:
+    types: [published]
+
+permissions: {}
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: The same checks
+    permissions:
+      contents: read
+    uses: ./.github/workflows/checks.yml
+
+  home-assistant:
+    name: A real Home Assistant
+    permissions:
+      contents: read
+    uses: ./.github/workflows/home-assistant.yml
+
+  publish:
+    name: Send the packages
+    needs: [check, home-assistant]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    permissions:
+      contents: read        # to check the code out
+      packages: write       # to send the images to ghcr.io
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: docker/setup-qemu-action@99012661954931238ded8c8b007157a8430204e1 # v4.4.0
+        with:
+          platforms: arm64
+      - name: The tag is the program's version
+        env:
+          TAG: ${{ github.event.release.tag_name }}
+        run: test "$TAG" = "v$(python3 tools/version.py)"
+      - name: Sign in to the registry
+        env:
+          TOKEN: ${{ github.token }}
+          WHO: ${{ github.actor }}
+        run: echo "$TOKEN" | docker login ghcr.io --username "$WHO" --password-stdin
+      - run: python3 tools/images.py --push
+      - name: Sign out
+        if: always()
+        run: docker logout ghcr.io
+
+  page:
+    name: Make the live page
+    needs: [check, home-assistant]
+    if: ${{ !github.event.repository.private }}      # GitHub shows pages of public repositories only
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read        # to check the code out
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 tools/page.py build/page
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
+        with:
+          path: build/page
+
+  show:
+    name: Show the live page
+    needs: page
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions:
+      pages: write          # to put the page up
+      id-token: write       # to prove that it comes from this workflow
+    environment:
+      name: github-pages
+      url: ${{ steps.up.outputs.page_url }}
+    steps:
+      - id: up
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346 # v5.0.1

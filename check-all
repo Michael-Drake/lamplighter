@@ -1,0 +1,26 @@
+#!/bin/sh
+# Everything, or the steps you name:  ./check-all [workflows install page build packages readme home-assistant check]
+# It needs Docker. The longest step is last. ./check is that step by itself. The workflows on GitHub run these same steps; docs/developers.md says what each proves.
+cd "$(dirname "$0")" || exit 1
+ACTIONLINT=rhysd/actionlint:1.7.12@sha256:b1934ee5f1c509618f2508e6eb47ee0d3520686341fec936f3b79331f9315667
+
+step() {
+  case $1 in
+    check) ./check ;;
+    workflows) if command -v actionlint > /dev/null; then actionlint; else docker run --rm -v "$PWD:/repo:ro" -w /repo "$ACTIONLINT"; fi ;;
+    install) python3 -B tools/clean_install.py ;;
+    page) python3 -B tools/page.py build/page ;;
+    build) python3 -B tools/images.py ;;
+    packages) python3 -B -m tests.real_packages ;;
+    readme) python3 -B -m tests.real_readme --but ./check ;;
+    home-assistant) python3 -B -m tests.real_home_assistant ;;
+    *) echo "check-all: there is no step $1" >&2; return 2 ;;
+  esac
+}
+
+[ $# = 0 ] && set -- workflows install page build packages readme home-assistant check
+for s in "$@"; do
+  echo "== $s"
+  step "$s" || { echo "check-all: $s FAILED"; exit 1; }
+done
+echo "check-all: passed: $*"
