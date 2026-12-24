@@ -19,7 +19,7 @@ import collections
 from lamplighter.engine import named_colors
 from lamplighter.engine import drafts
 from lamplighter.engine import library
-from lamplighter.engine import settings
+from lamplighter.engine import settings, unknown
 from lamplighter.engine.clear_lights import CLEAR_MODES
 from lamplighter.engine.trees import FPS, tree_coords
 
@@ -42,7 +42,7 @@ Cfg = collections.namedtuple("Cfg", "on type seconds rings color brightness thic
 # ---------------------------------------------------------------- the settings ----
 
 def _obj(v, where, keys):
-    if not isinstance(v, dict) or set(v) - set(keys):
+    if not isinstance(v, dict) or unknown.extra(v, keys, where[len(FILE):].strip()):
         raise ValueError("%s is {%s}" % (where, ", ".join('"%s"' % k for k in keys)))
     return v
 

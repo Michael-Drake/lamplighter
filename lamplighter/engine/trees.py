@@ -19,7 +19,7 @@ the three wire bytes. Nothing here talks to a string.
 """
 import collections, ipaddress, json, math, os, re, unicodedata
 
-from lamplighter.engine import shape
+from lamplighter.engine import shape, unknown
 from lamplighter.engine.clear_lights import CLEAR_MODES, PICK_OWN_LIGHTS
 
 FPS = 20
@@ -38,6 +38,7 @@ TREES_MAX = 64             # the most trees
 LEDS_MIN, LEDS_MAX = 20, 2000     # the fewest and the most bulbs on one string
 HEIGHT_FT_MAX = 40
 LABEL_MAX = 40             # the longest name a user gives a tree
+DOC_KEYS = ("note", "trees", "removed")
 NEEDED = ("name", "host", "leds")
 OPTIONAL_KEYS = tuple(DEFAULTS) + ("label", "note", "theme", "height_ft", "id")   # theme: the tree's tastes, read by schedule_check.py
 TREE_KEYS = NEEDED + OPTIONAL_KEYS
@@ -79,7 +80,7 @@ def new_name(label, taken):
 def parse_trees(doc):
     """trees.json -> [TreeString]. ValueError names the file and the tree. "removed" keeps what a tree that is
     gone was, for when it comes back (edits.add_tree)."""
-    if not isinstance(doc, dict) or set(doc) - {"note", "trees", "removed"} or not isinstance(doc.get("trees"), list) \
+    if not isinstance(doc, dict) or unknown.extra(doc, DOC_KEYS) or not isinstance(doc.get("trees"), list) \
             or not isinstance(doc.get("removed", []), list):
         raise ValueError('trees.json is {"note", "trees": [...], "removed": [...]}')
     if not 1 <= len(doc["trees"]) <= TREES_MAX:
@@ -103,7 +104,7 @@ def parse_tree(t, which=""):
     where = "trees.json tree %s" % (t.get("name") if isinstance(t, dict) and isinstance(t.get("name"), str) else which)
     if not isinstance(t, dict):
         raise ValueError("%s: an object" % where)
-    extra = sorted(set(t) - set(TREE_KEYS))
+    extra = unknown.extra(t, TREE_KEYS, "tree %s" % (t.get("label") or t.get("name") or which))
     missing = [k for k in NEEDED if k not in t]
     if extra or missing:
         raise ValueError("%s: %s" % (where, ("unknown " + ", ".join(extra)) if extra else "needs " + ", ".join(missing)))

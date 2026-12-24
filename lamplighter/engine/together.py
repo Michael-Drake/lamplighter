@@ -22,6 +22,7 @@ def write(folder, docs, now=None):
                 put[name] = doc
                 continue
             settings.validate(name, doc)
+            doc = settings.with_unknown(folder, name, doc)
             if name == settings.LOOKS_FILE:
                 look_numbers.on_write(settings.read_file(folder, name), doc)
             if settings.is_layer(folder) and name not in layer.WHOLE:

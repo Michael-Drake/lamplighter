@@ -8,18 +8,18 @@ it plays more often, and alone on days you choose). The starter set has none. Th
 When it is on, the first taste goes to the first tree, the second to the second, and so on; more trees than
 tastes, and the rest have none. A tree's own theme or staples always win over the example's.
 """
-from lamplighter.engine import settings
+from lamplighter.engine import settings, unknown
 
 KEYS = {"note", "said", "on", "in_step", "tastes"}
 
 
 def parse(doc):
     """example.json, checked. ValueError says what is wrong."""
-    if not isinstance(doc, dict) or set(doc) - KEYS or not isinstance(doc.get("on", False), bool) \
+    if not isinstance(doc, dict) or unknown.extra(doc, KEYS) or not isinstance(doc.get("on", False), bool) \
             or not isinstance(doc.get("in_step", False), bool) or not isinstance(doc.get("tastes"), list):
         raise ValueError('example.json is {"on": true or false, "in_step": true or false, "tastes": [...]}')
     for n, t in enumerate(doc["tastes"]):
-        if not isinstance(t, dict) or set(t) - {"name", "said", "theme", "staples"}:
+        if not isinstance(t, dict) or unknown.extra(t, {"name", "said", "theme", "staples"}, "taste %d" % (n + 1)):
             raise ValueError('example.json taste %d: {"name", "said", "theme", "staples"}' % (n + 1))
         if "theme" in t:
             settings.parse_theme(t.get("name"), t["theme"], None)

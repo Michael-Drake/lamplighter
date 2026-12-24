@@ -27,7 +27,7 @@ alone are always allowed.
 """
 import json, os, re, sys
 
-from lamplighter.engine import looks, settings
+from lamplighter.engine import looks, settings, unknown
 
 RULES_MAX_BYTES = 64 * 1024   # the most of the file read
 RULES_MAX = 64                # the most rules
@@ -50,7 +50,7 @@ class Rules(object):
     """A parsed rules file. check(look, mode) -> None, or the broken rule's id and words."""
 
     def __init__(self, doc):
-        if not isinstance(doc, dict) or set(doc) - {"note", "tags", "rules"}:
+        if not isinstance(doc, dict) or unknown.extra(doc, {"note", "tags", "rules"}):
             raise ValueError('a rules file is {"note", "tags", "rules"}')
         tags = doc.get("tags", {})
         if not isinstance(tags, dict) or len(tags) > TAGS_MAX:
@@ -60,7 +60,7 @@ class Rules(object):
             where = "tag %s" % t
             if not re.match(r"^[a-z][a-z0-9-]{0,19}$", t):
                 raise ValueError("%s: a tag is a short lower-case word" % where)
-            if not isinstance(d, dict) or set(d) - {"said", "looks", "color_count"}:
+            if not isinstance(d, dict) or unknown.extra(d, {"said", "looks", "color_count"}, where):
                 raise ValueError('%s: {"said", "looks", "color_count"}' % where)
             lks = d.get("looks", [])
             if lks:
@@ -95,7 +95,7 @@ class Rules(object):
             allowed = {"never": {"never"}, "if_tag": {"if_tag", "modes"}, "if_mode": {"if_mode", "tags"},
                        "off_only": {"off_only"}, "keep_out": {"keep_out", "tag"},
                        "note": {"note"}}[form] | {"id", "date", "said"}
-            if set(r) - allowed:
+            if unknown.extra(r, allowed, where):
                 raise ValueError("%s: %s takes %s" % (where, form, ", ".join(sorted(allowed))))
             rule = {"id": rid, "date": r["date"], "said": r["said"], "form": form}
             if form == "never":

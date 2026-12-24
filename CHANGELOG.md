@@ -11,3 +11,5 @@ The first public version.
   and a Home Assistant add-on.
 - With Home Assistant, controls that appear by themselves, and a tree's built-in lights that follow the looks.
 - A demo with three pretend trees, and a live page of the Light Book.
+- A setting it does not know, from a newer version or a slip by hand, is named on the pages, costs nothing else, and stays in
+  your file.

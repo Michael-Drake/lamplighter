@@ -28,6 +28,7 @@ TEST_CARDS = []
 LOOK_TAGS = {}            # library look name -> the tags its entry names (the pairing rules, rules.py)
 PROBLEMS = []             # "look <name>: <why>" for every entry left out, and a bad colors.json
 UNDER = {}                # look name -> Look, what a chaser may go over: every look and draft but the layers
+LEFT_OUT = set()          # the names of the kept, tried and test-card entries that did not load
 DRAFTS = []               # the draft entries of the folder (raw), for drafts()
 STATE = {"dir": None, "key": None, "version": 0, "unnumbered": False}
 LOADING = threading.RLock()
@@ -37,7 +38,7 @@ NUMBERS = {}              # look name -> its number, every entry (kept, tried, t
 BY_NUMBER = {}            # number -> look name
 DOC_KEYS = {"note", "looks", "next_number", "retired_numbers"}
 
-Entries = collections.namedtuple("Entries", "looks test_cards tags drafts problems")
+Entries = collections.namedtuple("Entries", "looks test_cards tags drafts problems left_out", defaults=((),))
 
 
 def parse_entries(doc, named=None, palettes=None, among=None):
@@ -50,7 +51,7 @@ def parse_entries(doc, named=None, palettes=None, among=None):
     was = dict(drafts.NAMED_COLORS), dict(drafts.NAMED_PALETTES)
     if named is not None:
         _name_colors(named, palettes)
-    looks, cards, tags, draft_entries, taken = [], [], {}, [], set()
+    looks, cards, tags, draft_entries, taken, left = [], [], {}, [], set(), []
     try:
         entries = doc["looks"]
         under = drafts.looks_under((entries if among is None else entries + among)[:2 * LOOKS_MAX])
@@ -65,13 +66,14 @@ def parse_entries(doc, named=None, palettes=None, among=None):
                 lk = drafts.entry_look(e, taken, library=True, under=under)
             except ValueError as err:
                 problems.append('look "%s": %s' % (label, err))
+                left.append(label)
                 continue
             taken.add(lk.name)
             tags[lk.name] = list(drafts.DRAFT_TAGS[lk.name])   # its own, or a layer's look's
             (cards if e.get("status") == "test card" else looks).append(lk)
     finally:
         _name_colors(*was)        # parsing never changes the colors the running library uses
-    return Entries(looks, cards, tags, draft_entries, problems)
+    return Entries(looks, cards, tags, draft_entries, problems, tuple(set(left) - taken))
 
 
 def _name_colors(named, palettes):
@@ -104,6 +106,8 @@ def load(folder=None):
         got = parse_entries(doc, named, palettes)
         LOOKS[:] = got.looks
         TEST_CARDS[:] = got.test_cards
+        LEFT_OUT.clear()
+        LEFT_OUT.update(got.left_out)
         LOOK_TAGS.clear()
         LOOK_TAGS.update(got.tags)
         DRAFTS[:] = got.drafts

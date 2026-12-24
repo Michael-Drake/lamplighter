@@ -15,7 +15,7 @@ from lamplighter.engine import day_maker
 from lamplighter.engine import library
 from lamplighter.engine import rules
 from lamplighter.engine import schedule_check
-from lamplighter.engine import settings
+from lamplighter.engine import settings, unknown
 from lamplighter.engine.log import log
 from lamplighter.engine.program import PROGRAM_MAX_BYTES, Setting, parse_program, settings_dir
 from lamplighter.engine.trees import has_lights, modes_of, only_on_and_off
@@ -83,15 +83,17 @@ class Programs(object):
             if st.st_size > PROGRAM_MAX_BYTES:
                 raise ValueError("%d bytes; the most is %d" % (st.st_size, PROGRAM_MAX_BYTES))
             with open(path) as fh:
-                prog, err = self._parse(json.load(fh)), None
+                prog, err = self._parse(json.load(fh), name), None
         except (ValueError, OSError) as e:
             prog, err = None, str(e)
         self._cache[name] = (key, prog, err)
         return prog, err
 
-    def _parse(self, doc):
+    def _parse(self, doc, name=day_maker.NAME):
         fails = []
-        prog = parse_program(doc, rulebook=self.rulebook, failures=fails)
+        with unknown.set_aside(name) as found:
+            prog = parse_program(doc, rulebook=self.rulebook, failures=fails)
+        prog["unknown"] = unknown.say(found)
         prog["refused"] = fails
         return prog
 
@@ -135,7 +137,7 @@ class Programs(object):
                 fails = self.failures(prog, day)
                 if not fails:
                     self._good[name] = prog
-                    problems += prog.get("staple_problems", []) + self._only_unplayed(name, day)
+                    problems += prog["unknown"] + prog.get("staple_problems", []) + self._only_unplayed(name, day)
                     self._tell(problems, day)
                     return prog, name, problems
                 problems += ["%s: refused: %s" % (name, f) for f in fails]
@@ -175,7 +177,8 @@ class Programs(object):
         for p in problems:
             if (day, p) not in self._said:
                 self._said.add((day, p))
-                played = ": refused: " in p or "last good version" in p or p.startswith(("days.json staples", "days.json ending"))
+                played = ": refused: " in p or "last good version" in p or unknown.WORDS in p or p.startswith(
+                    ("days.json staples", "days.json ending"))
                 log("program:", p, "" if played else "(skipped; using the next file down)")
 
 

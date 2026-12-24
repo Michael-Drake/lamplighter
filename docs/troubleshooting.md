@@ -17,6 +17,7 @@ The pages say what is wrong at the top, or beside the tree. This is what helps.
 | **No controls** in Home Assistant | They are helpers: Settings, Devices & services, Helpers. The file `configuration.yaml` needs its line `default_config:`, which is there unless somebody took it out. |
 | The browser says the page **cannot be reached** from another device | Use the computer's address in numbers, with `:8790` after it. A firewall on that computer may have to let port 8790 in. |
 | Lamplighter does not answer to **a name you gave it** | Say the name when you start it: see [Who can open it](running.md#who-can-open-it). |
+| A page says Lamplighter **does not know a setting** | A settings file has something from a newer version, or a slip from editing by hand. It does nothing; everything else in the file is used, your trees play on, and the setting stays in your file. Update Lamplighter, or take the setting out. A look whose style it does not know is left out until then. |
 
 ## Look at its log
 

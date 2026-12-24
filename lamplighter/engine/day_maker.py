@@ -33,7 +33,7 @@ day (programs.candidates).
 """
 import datetime, hashlib, os, random, threading
 
-from lamplighter.engine import example, settings
+from lamplighter.engine import example, settings, unknown
 from lamplighter.engine.trees import called, has_lights
 
 DAYS_FILE = settings.DAYS_FILE
@@ -68,12 +68,12 @@ def _whole(v, where, lo, hi):
 
 def _part(doc, key, keys):
     v = doc.get(key)
-    if not isinstance(v, dict) or set(v) - set(keys) - {"said"}:
+    if not isinstance(v, dict) or unknown.extra(v, ("said",) + tuple(keys), key):
         raise ValueError('days.json %s: {%s}' % (key, ", ".join('"%s"' % k for k in ("said",) + tuple(keys))))
     return v
 
 
-def _staples(v, trees):
+def staples_of(v, trees):
     """The staples section -> {tree: {"looks": [names], "weight": n}}."""
     if not isinstance(v, dict):
         raise ValueError('days.json staples: {"said", "in_step", tree: {"looks", "weight", "said"}}')
@@ -84,7 +84,7 @@ def _staples(v, trees):
         if t not in v:
             continue
         e = v[t]
-        if not isinstance(e, dict) or set(e) - {"said", "looks", "weight"}:
+        if not isinstance(e, dict) or unknown.extra(e, {"said", "looks", "weight"}, "staples of %s" % t):
             raise ValueError('days.json staples %s: {"said", "looks", "weight"}' % t)
         names = e.get("looks")
         if not isinstance(names, list) or not names or not all(isinstance(n, str) for n in names) \
@@ -106,7 +106,8 @@ def _staples_only(v, trees, on, off):
     out = {}
     for n, e in enumerate(v):
         where = "days.json staples_only entry %d" % (n + 1)
-        if not isinstance(e, dict) or set(e) - {"said", "date", "from", "trees", "ending"}:
+        if not isinstance(e, dict) or unknown.extra(e, {"said", "date", "from", "trees", "ending"},
+                                                     "staples_only entry %d" % (n + 1)):
             raise ValueError('%s: {"date", "from", "trees", "ending", "said"}' % where)
         try:
             day = datetime.date.fromisoformat(e.get("date"))
@@ -130,7 +131,7 @@ def _staples_only(v, trees, on, off):
 def parse(doc, trees):
     """days.json -> the day maker's settings (a dict of plain values) for `trees`. ValueError names the entry.
     What it says of a tree that is not one of them is left alone: the tree may come back."""
-    if not isinstance(doc, dict) or set(doc) - set(KEYS):
+    if not isinstance(doc, dict) or unknown.extra(doc, KEYS):
         raise ValueError("days.json is {%s}" % ", ".join('"%s"' % k for k in KEYS))
     out = {}
     try:
@@ -157,14 +158,14 @@ def parse(doc, trees):
     out["within"] = _whole(r.get("next_day_within", 120), "repeats next_day_within", 0, 24 * 60)
     out["spread"] = _whole(_part(doc, "spread", ("days",)).get("days", 7), "spread days", 1, 28)
     out["shared"] = _whole(_part(doc, "shared", ("most_a_day",)).get("most_a_day", 2), "shared most_a_day", 0, 96)
-    out["staples"] = _staples(doc.get("staples", {}), trees)
+    out["staples"] = staples_of(doc.get("staples", {}), trees)
     out["in_step"] = doc.get("staples", {}).get("in_step", False)
     out["staples_only"] = _staples_only(doc.get("staples_only", []), trees, out["on"], out["off"])
     own = doc.get("own_lights", {})
     if not isinstance(own, dict):
         raise ValueError("days.json own_lights: {\"said\", tree: [modes in order]}")
     default = doc.get("own_lights_default", {})
-    if not isinstance(default, dict) or set(default) - {"said", "modes", "plain"}:
+    if not isinstance(default, dict) or unknown.extra(default, {"said", "modes", "plain"}, "own_lights_default"):
         raise ValueError('days.json own_lights_default: {"said", "modes": [modes in order], "plain": [modes in order]}')
     out["own_lights"] = {}
     from lamplighter.engine import program
@@ -181,7 +182,7 @@ def parse(doc, trees):
             modes = [m for m in modes if m in have or m not in program.looks.CLEAR_MODES] or ["off"]
         out["own_lights"][t] = list(modes)
     lo = doc.get("leave_out", {"looks": []})
-    if not isinstance(lo, dict) or set(lo) - {"said", "looks"} or not isinstance(lo.get("looks", []), list):
+    if not isinstance(lo, dict) or unknown.extra(lo, {"said", "looks"}, "leave_out") or not isinstance(lo.get("looks", []), list):
         raise ValueError('days.json leave_out: {"said", "looks": [names]}')
     out["leave_out"] = set(lo.get("looks", []))
     fb = doc.get("fallback", {})
@@ -356,10 +357,12 @@ class DayMaker(object):
         return None
 
     def _stands(self, entry):
-        """False for a chaser over a look that is gone: it does not load, and drawing it would
-        have the whole day refused. `lamplighter check` names it."""
+        """False for a look that does not load: a chaser over one that is gone, a style or a value this version does not
+        know. Drawing it would have the whole day refused. The library names it (library.PROBLEMS)."""
+        from lamplighter.engine import library
         over = entry["settings"].get("over") if isinstance(entry.get("settings"), dict) else None
-        return over is None or over in self.checker.entries
+        return (over is None or over in self.checker.entries) and not (
+            library.STATE["dir"] == self.folder and entry["name"] in library.LEFT_OUT)
 
     def pools(self, day, tree):
         """{"prefer": [(look, mode)], "other": [(look, mode)]} for `tree` on `day`, in order()."""
@@ -399,6 +402,8 @@ class DayMaker(object):
         out, problems = [], []
         for n in p["staples"].get(tree, {}).get("looks", ()):
             why, mode = _staple_entry_why(n, self.checker.entries, p), None
+            if why is None and not self._stands(self.checker.entries[n]):
+                why = "%s cannot be drawn" % n
             if why is None:
                 why = "; ".join(self.checker.season_whys(n, day)) or None
             if why is None and tree in self.checker.themes:

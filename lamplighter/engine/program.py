@@ -9,7 +9,7 @@ brightness level read from a program or from a request (brightness_level).
 """
 import collections, os, re
 
-from lamplighter.engine import looks
+from lamplighter.engine import looks, unknown
 
 PROGRAM_MAX_BYTES = 64 * 1024       # the largest program file read
 SLOTS_MAX = 96                      # the most slots in a day
@@ -58,7 +58,7 @@ def _setting(v, where, rulebook=None, drafts=(), check=True):
         v = {"look": v}
     if not isinstance(v, dict):
         raise ValueError("%s: a tree is \"off\", a look name or number, or {\"look\": ..., \"clear\": ...}" % where)
-    extra = set(v) - {"look", "clear"}
+    extra = unknown.extra(v, {"look", "clear"}, where)
     if extra:
         raise ValueError("%s: unknown key(s) %s" % (where, ", ".join(sorted(extra))))
     name = v.get("look")
@@ -165,7 +165,7 @@ def parse_program(doc, trees=None, rulebook=None, failures=None):
     trees = trees or list(looks.STRINGS)
     if not isinstance(doc, dict):
         raise ValueError("a program is a JSON object")
-    extra = set(doc) - {"note", "slots", "fallback", "brightness"}
+    extra = unknown.extra(doc, {"note", "slots", "fallback", "brightness"})
     if extra:
         raise ValueError("unknown key(s) %s" % ", ".join(sorted(extra)))
     slots = doc.get("slots")

@@ -13,6 +13,7 @@ show, which reads it at every request (load_drafts).
 """
 import collections, functools, json, os
 
+from lamplighter.engine import unknown
 from lamplighter.engine.clear_lights import CLEAR_LIGHTS, CLEAR_MODES
 from lamplighter.engine.named_colors import CLASSIC6
 from lamplighter.engine.styles.blink import BLINK_OFF_FRAMES, BLINK_OFF_SECONDS, BLINK_ON_FRAMES, BLINK_ON_SECONDS, classic6_blink
@@ -373,14 +374,14 @@ def entry_look(d, taken=(), library=False, under=None):
             limit, "Twinkly's movie-name limit" if limit == NAME_MAX else "a streamed look"))
     if name in taken:
         raise ValueError("name %r is already a look" % name)
-    extra = sorted(set(d) - set(ENTRY_KEYS))
+    extra = unknown.extra(d, ENTRY_KEYS, 'look "%s"' % name)
     if extra:
         raise ValueError("unknown key(s) %s (a look has %s)" % (", ".join(extra), ", ".join(ENTRY_KEYS)))
     status = d.get("status", "kept" if library else "draft")
     if status not in STATUSES or (status == "draft") == library:
         raise ValueError("status: %s" % (" or ".join('"%s"' % x for x in STATUSES[:3]) if library else '"draft"'))
     if style not in STYLES:
-        raise ValueError("style: one of %s" % ", ".join(sorted(STYLES)))
+        raise ValueError('style: %s "%s". The look is left out; the others play.' % (unknown.WORDS, style))
     beneath = None
     if style == LAYER_STYLE:
         if under is None:
@@ -411,9 +412,9 @@ def entry_look(d, taken=(), library=False, under=None):
     if not isinstance(settings, dict):
         raise ValueError("settings: an object")
     style_label, fn, kinds, required = STYLES[style]
-    unknown = sorted(set(settings) - set(kinds))
-    if unknown:
-        raise ValueError("%s takes %s; not %s" % (style, ", ".join(sorted(kinds)) or "no settings", ", ".join(unknown)))
+    more = unknown.extra(settings, kinds, 'look "%s"' % name)
+    if more:
+        raise ValueError("%s takes %s; not %s" % (style, ", ".join(sorted(kinds)) or "no settings", ", ".join(more)))
     missing = [k for k in required if k not in settings]
     if missing:
         raise ValueError("%s needs %s" % (style, ", ".join(missing)))

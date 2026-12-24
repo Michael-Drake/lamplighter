@@ -16,14 +16,15 @@ STARTER is the set that ships inside the program. Nothing writes there. A data f
 the user's changes only (layer.py); read_file gives the two together, so nothing else needs to know. There
 beside the changes: history/, a dated copy of a file before each write, and last-good/, the last version of
 each file that could be read. A file that is damaged is not used: its last good version is, else the
-starter's, and damaged() says so in plain words.
+starter's, and damaged() says so in plain words. A setting this version does not know (unknown.py) costs nothing but
+itself: the file keeps it, the program goes without, and damaged() names it.
 
 A folder without layer.MARK is a whole set by itself, read as it stands (the starter set, or a folder given
 with --settings). Which folder a process reads when it is not told: LAMPLIGHTER_SETTINGS, else the starter set.
 """
 import calendar, copy, datetime, hashlib, json, os, re, shutil, threading
 
-from lamplighter.engine import layer
+from lamplighter.engine import layer, unknown
 from lamplighter.engine.log import log
 
 STARTER = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "starter")
@@ -43,7 +44,9 @@ NAMES_MAX = 64         # named colors, and named palettes, at most this many eac
 PALETTE_MAX = 16       # the most colors in a named palette
 
 _READ = {}                       # (folder, name) -> (key, document, the user's changes): the last read of a file in two layers
+_SAID = {}                       # (folder, name) -> what was last logged of those
 _PROBLEMS = {}                   # (folder, name) -> why the user's file is not used
+_UNKNOWN = {}                    # (folder, name) -> (the document with what this version does not know, [unknown.Found])
 _LOCK = threading.RLock()
 
 
@@ -103,12 +106,17 @@ def _both(folder, name):
         if hit is not None and hit[0] == k:
             return hit[1], hit[2]
         base, why, got = starter(name), None, None
+        _UNKNOWN.pop(at, None)
         for where, path in (("yours", os.path.join(folder, name)), ("good", os.path.join(folder, GOOD_DIR, name))):
             if why is None and where == "good":
                 break                        # no file of the user's: the starter's as it is
             try:
                 mine = read(path, MAX_BYTES.get(name, 64 * 1024))
+                raw = copy.deepcopy(mine) if name in layer.WHOLE else layer.merge(name, base, mine)
                 got = (_whole(name, base, mine), mine)
+                _keep_unknown(at, name, raw)
+                if name in layer.WHOLE and at in _UNKNOWN:
+                    got = (got[0], _set_aside(name, mine)[0])
                 break
             except FileNotFoundError:
                 continue
@@ -137,11 +145,76 @@ def _whole(name, base, mine):
         if name == TREES_FILE and isinstance(mine, dict) and mine.get("trees") == [] and base is not None:
             validate(name, dict(mine, trees=base["trees"]))    # the last tree was removed: what those were is kept beside
             return base
-        validate(name, mine)
-        return mine
-    doc = layer.merge(name, base, mine)
+        doc = _set_aside(name, mine)[0]
+        validate(name, doc)
+        return doc
+    doc = _set_aside(name, layer.merge(name, base, mine))[0]
     validate(name, doc)
     return doc
+
+
+def _set_aside(name, doc):
+    """(a copy of `doc` without the settings this version does not know, [unknown.Found])."""
+    doc = copy.deepcopy(doc)
+    with unknown.set_aside(name) as found:
+        for part in _parts(name, doc):
+            try:
+                part()
+            except (ValueError, TypeError, AttributeError, KeyError):
+                pass                         # validate() says what is wrong with it
+    return doc, found
+
+
+def _parts(name, doc):
+    """The calls that between them look at every setting in document `name`."""
+    from lamplighter.engine import day_maker, drafts, trees
+    if not isinstance(doc, dict):
+        return
+    if name == TREES_FILE:
+        yield lambda: unknown.extra(doc, trees.DOC_KEYS)
+        for t in [t for k in ("trees", "removed") if isinstance(doc.get(k), list) for t in doc[k]]:
+            yield lambda: trees.parse_tree(t)
+            if isinstance(t, dict) and "theme" in t:
+                yield lambda: parse_theme(t.get("label") or t.get("name"), t["theme"], None)
+    elif name == LOOKS_FILE:
+        for e in [e for e in doc.get("looks", []) if isinstance(e, dict)]:
+            place = 'look "%s"' % e.get("name")
+            yield lambda: unknown.extra(e, drafts.ENTRY_KEYS, place)
+            if e.get("style") in drafts.STYLES and isinstance(e.get("settings"), dict):
+                yield lambda: unknown.extra(e["settings"], drafts.STYLES[e["style"]][2], place)
+    elif name == BOOK_FILE:
+        have = starter(name)
+        yield lambda: unknown.extra(doc, have)
+        for k in ("day", "styles", "combine", "saved", "drafts"):         # the other parts are lists of words by name
+            yield lambda: unknown.extra(doc[k], have[k], k)
+    else:
+        yield lambda: validate(name, doc)
+        if name == DAYS_FILE and isinstance(doc.get("staples"), dict):
+            yield lambda: day_maker.staples_of(doc["staples"], [t for t, v in doc["staples"].items() if isinstance(v, dict)])
+
+
+def _keep_unknown(at, name, raw):
+    found = _set_aside(name, raw)[1]
+    if found:
+        _UNKNOWN[at] = (raw, found)
+        said = unknown.say(found)
+        if _SAID.get(at) != said:
+            for s in said:
+                log("settings:", s)
+        _SAID[at] = said
+    else:
+        _SAID.pop(at, None)
+
+
+def with_unknown(folder, name, doc):
+    """`doc`, about to be written in place of the user's document `name`, with the settings of it that this version
+    does not know: nobody's change takes those away unasked."""
+    if not is_layer(folder):
+        return doc
+    with _LOCK:
+        clean = _both(folder, name)[0]
+        raw = _UNKNOWN.get((os.path.abspath(folder), name))
+        return doc if raw is None else unknown.put_back(copy.deepcopy(doc), clean, raw[0])
 
 
 def validate(name, doc):
@@ -169,13 +242,25 @@ def validate(name, doc):
 
 
 def damaged(folder):
-    """What is wrong with the user's files, in plain words ([] when every one is in use as it is)."""
+    """What is wrong with the user's files, or not known to this version, in plain words ([] when every one is in use as
+    it is)."""
     if not folder or not is_layer(folder):
         return []
     for name in LAYERED:
         _both(folder, name)
     at = os.path.abspath(folder)
-    return [_PROBLEMS[(at, n)] for n in LAYERED if (at, n) in _PROBLEMS]
+    return [_PROBLEMS[(at, n)] for n in LAYERED if (at, n) in _PROBLEMS] + [
+        s for n in LAYERED if (at, n) in _UNKNOWN for s in unknown.say(_UNKNOWN[(at, n)][1])] + [
+        '%s the settings file "%s". It does nothing here.' % (unknown.WORDS, n) for n in _strangers(folder)]
+
+
+def _strangers(folder):
+    """The files among the user's settings that no part of this version reads."""
+    from lamplighter.engine import together
+    try:
+        return sorted(n for n in os.listdir(folder) if n.endswith(".json") and n not in LAYERED + (together.JOURNAL,))
+    except OSError:
+        return []
 
 
 def stamp(now=None):
@@ -231,6 +316,7 @@ def write(folder, name, doc, now=None):
                 old = None
             look_numbers.on_write(old, doc)
         if is_layer(folder):
+            doc = with_unknown(folder, name, doc)
             return write_changes(folder, name, doc if name in layer.WHOLE else
                                  layer.split(name, starter(name), changes(folder, name), doc), now)
         _not_the_starter(folder)
@@ -307,7 +393,7 @@ def _cname(n):
 
 def parse_colors(doc):
     """colors.json -> ({name: (r, g, b)}, {palette: [(r, g, b), ...]}). ValueError names the entry."""
-    if not isinstance(doc, dict) or set(doc) - {"note", "colors", "palettes", "families"}:
+    if not isinstance(doc, dict) or unknown.extra(doc, {"note", "colors", "palettes", "families"}):
         raise ValueError('colors.json is {"note", "colors", "palettes", "families"}')
     if "families" in doc:      # the schedule check's color families
         parse_families(doc["families"])
@@ -359,7 +445,7 @@ def parse_families(v):
     """colors.json "families" -> {"lit_min": n, "families": [(name, [(lo, hi)] or None, (slo, shi))]}.
     ValueError names the entry."""
     where = 'colors.json "families"'
-    if not isinstance(v, dict) or set(v) - {"note", "lit_min", "families"}:
+    if not isinstance(v, dict) or unknown.extra(v, {"note", "lit_min", "families"}, "families"):
         raise ValueError('%s: {"note", "lit_min", "families": [...]}' % where)
     lit = v.get("lit_min", 16)
     if isinstance(lit, bool) or not isinstance(lit, int) or not 1 <= lit <= 255:
@@ -369,7 +455,8 @@ def parse_families(v):
         raise ValueError("%s: families is a list of 1-16" % where)
     out, names = [], set()
     for f in fams:
-        if not isinstance(f, dict) or set(f) - {"name", "hue", "sat"} or not isinstance(f.get("name"), str):
+        if not isinstance(f, dict) or unknown.extra(f, {"name", "hue", "sat"}, "family %s" % f.get("name")) \
+                or not isinstance(f.get("name"), str):
             raise ValueError('%s: a family is {"name", "hue": [[lo, hi], ...], "sat": [lo, hi]}' % where)
         w = "%s %s" % (where, f["name"])
         if f["name"] in names or not 0 < len(f["name"]) <= 24:
@@ -423,7 +510,7 @@ def parse_theme(tree, v, families):
     a look in always is never refused by the theme."""
     where = "trees.json tree %s theme" % tree
     keys = {"said", "forbid", "trace", "at_most", "prefer", "others_a_day", "others_said", "always", "always_said"}
-    if not isinstance(v, dict) or set(v) - keys:
+    if not isinstance(v, dict) or unknown.extra(v, keys, "theme of %s" % tree):
         raise ValueError('%s: {"said", "forbid": [families], "trace": share, "at_most": {family: share}, '
                          '"prefer": {...}, "others_a_day": n, "always": [looks]}' % where)
     known = [f[0] for f in families] if families else None
@@ -431,7 +518,8 @@ def parse_theme(tree, v, families):
     out["said"] = v.get("said", "")
     pref = v.get("prefer")
     if pref is not None:
-        if not isinstance(pref, dict) or set(pref) - {"said", "forbid", "trace", "at_most", "mostly", "mostly_share"}:
+        if not isinstance(pref, dict) or unknown.extra(pref, {"said", "forbid", "trace", "at_most", "mostly", "mostly_share"},
+                                                       "theme of %s, prefer" % tree):
             raise ValueError('%s: prefer is {"said", "mostly", "mostly_share", "forbid", "trace", "at_most"}' % where)
         pref = _shares(pref, where, "prefer ", known)
     out["prefer"] = pref
@@ -455,7 +543,7 @@ def _date_end(v, where):
         except ValueError:
             raise ValueError('%s: a day is "MM-DD" or {"month", "weekday", "nth", "days_after"}' % where)
         return ("day", m, d)
-    if (isinstance(v, dict) and not set(v) - {"month", "weekday", "nth", "days_after"}
+    if (isinstance(v, dict) and not unknown.extra(v, {"month", "weekday", "nth", "days_after"}, where.partition(" ")[2])
             and v.get("weekday") in WEEKDAYS and isinstance(v.get("month"), int) and 1 <= v["month"] <= 12
             and isinstance(v.get("nth"), int) and 1 <= v["nth"] <= 5
             and isinstance(v.get("days_after", 0), int) and -31 <= v.get("days_after", 0) <= 31):
@@ -474,14 +562,14 @@ def _on(end, year):
 
 def parse_seasons(doc):
     """seasons.json -> {name: {"from": end, "to": end, "said": str}}. ValueError names the season."""
-    if not isinstance(doc, dict) or set(doc) - {"note", "seasons"} or not isinstance(doc.get("seasons"), dict):
+    if not isinstance(doc, dict) or unknown.extra(doc, {"note", "seasons"}) or not isinstance(doc.get("seasons"), dict):
         raise ValueError('seasons.json is {"note", "seasons": {name: {"from", "to", "said"}}}')
     if len(doc["seasons"]) > 16:
         raise ValueError("seasons.json: at most 16 seasons")
     out = {}
     for name, s in doc["seasons"].items():
         where = "seasons.json season %s" % name
-        if not isinstance(s, dict) or set(s) - {"from", "to", "said"} or "from" not in s or "to" not in s:
+        if not isinstance(s, dict) or unknown.extra(s, {"from", "to", "said"}, "season %s" % name) or "from" not in s or "to" not in s:
             raise ValueError('%s: {"from", "to", "said"}' % where)
         out[name] = {"from": _date_end(s["from"], where + " from"), "to": _date_end(s["to"], where + " to"),
                      "said": s.get("said", "")}
@@ -612,7 +700,8 @@ def begin(root):
             if mine and (os.path.abspath(folder), name) not in _PROBLEMS and not _same(good, mine):
                 write_whole(good, mine)
     for p in bad:
-        log("settings:", p)
+        if p not in sum(_SAID.values(), []):           # those are said when they are read
+            log("settings:", p)
     return folder
 
 
