@@ -62,6 +62,7 @@ def now(player):
             "demo": player.demo.said() if getattr(player, "demo", None) else None,
             "home_assistant": home_assistant(player), "clock": {"date": at.date().isoformat(), "minute": at.hour * 60 + at.minute},
             "zone_known": not player.settings or settings.zone_known(player.settings),
+            "zone_found": settings.found_zone(player.settings) if player.settings else None,
             "making": player.making, "finding": bool(finder_of(player).targets()), "problems": problems, "trees": rows}
 
 

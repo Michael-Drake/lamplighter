@@ -243,7 +243,7 @@ class WhoIsAnswered(Home):
              ("settings/tree-change", {"tree": "fir", "height_ft": 9}), ("settings/tree-rename", {"tree": "fir", "label": "Other"}),
              ("settings/tree-remove", {"tree": "fir"}), ("settings/look-rename", {"name": "Ember", "label": "Other"}),
              ("settings/look-save", {"name": "Mine", "value": LOOK}), ("settings/look-remove", {"name": "Ember"}),
-             ("settings/color-remove", {"name": "candle"}),
+             ("settings/color-remove", {"name": "candle"}), ("settings/zone-found", {"zone": "Europe/Paris"}),
              ("homeassistant/connect", {"address": "127.0.0.1:1", "token": "x" * 40}), ("homeassistant/forget", {}),
              ("demo/leave", {}),
              ("strings/find", {}), ("strings/look", {"host": "127.0.0.1:1"}), ("preview", {"tree": "fir", "entry": LOOK})]

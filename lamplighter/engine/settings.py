@@ -3,7 +3,7 @@
     trees.json        the strings: host, bulbs, bulb map, fps, movie memory, built-in lights, theme (trees.py)
     colors.json       the named colors ("candle", "classic gold", "red"), palettes and color families
     looks.json        every look: kept, tried, test card or draft, each with its number (look_numbers.py),
-                      style, settings, clear lights, tags and note
+                      style, settings, built-in lights, tags and note
     rules.json        the pairing rules (rules.py); a look's tags are on the look
     seasons.json      the seasons, named date spans a look may be tagged with (schedule_check.py)
     days.json         the day maker: how each day's schedule is made (day_maker.py), and the time zone
@@ -34,6 +34,7 @@ SEASONS_FILE, DAYS_FILE, TRANSITIONS_FILE = "seasons.json", "days.json", "transi
 EXAMPLE_FILE, BOOK_FILE = "example.json", "book.json"
 PROGRAMS_DIR, HISTORY_DIR, GOOD_DIR, SHAPES_DIR = "programs", "history", "last-good", "shapes"
 SEEN_FILE = "starter-set.json"         # in last-good/: the starter set the user's changes were last used with
+ZONE_FILE = "found-zone.json"          # {"zone"}: the time zone the first setup found; no change of the user's
 FILES = (TREES_FILE, COLORS_FILE, LOOKS_FILE, RULES_FILE)      # the files a whole set must have
 LAYERED = FILES + (SEASONS_FILE, DAYS_FILE, TRANSITIONS_FILE, EXAMPLE_FILE, BOOK_FILE)
 MAX_BYTES = {TREES_FILE: 512 * 1024, COLORS_FILE: 128 * 1024, LOOKS_FILE: 2048 * 1024, RULES_FILE: 256 * 1024,
@@ -47,6 +48,7 @@ _READ = {}                       # (folder, name) -> (key, document, the user's 
 _SAID = {}                       # (folder, name) -> what was last logged of those
 _PROBLEMS = {}                   # (folder, name) -> why the user's file is not used
 _UNKNOWN = {}                    # (folder, name) -> (the document with what this version does not know, [unknown.Found])
+_ZONE = {}                       # folder -> (key, the zone found): the last read of ZONE_FILE
 _LOCK = threading.RLock()
 
 
@@ -258,7 +260,7 @@ def _strangers(folder):
     """The files among the user's settings that no part of this version reads."""
     from lamplighter.engine import together
     try:
-        return sorted(n for n in os.listdir(folder) if n.endswith(".json") and n not in LAYERED + (together.JOURNAL,))
+        return sorted(n for n in os.listdir(folder) if n.endswith(".json") and n not in LAYERED + (ZONE_FILE, together.JOURNAL))
     except OSError:
         return []
 
@@ -745,21 +747,56 @@ def _after_update(root, folder):
 # ---------------------------------------------------------------- the time zone ----
 
 def now(folder=None):
-    """The time where the trees are, without a zone: days.json "time_zone", else the computer's own."""
-    zone = None
+    """The time where the trees are, without a zone: days.json "time_zone", else the computer's own, else the one found."""
+    folder, zone = folder or default_dir(), None
     try:
-        zone = zone_of(read_file(folder or default_dir(), DAYS_FILE).get("time_zone"))
+        zone = zone_of(read_file(folder, DAYS_FILE).get("time_zone") or found_zone(folder))
     except (OSError, ValueError, AttributeError):
         pass
     return datetime.datetime.now(zone).replace(tzinfo=None) if zone else datetime.datetime.now()
 
 
+def _computer_has_zone():
+    return bool(os.environ.get("TZ") or os.path.exists("/etc/localtime"))
+
+
+def found_zone(folder):
+    """The time zone note_zone wrote down, or None: there is none, or the computer has its own."""
+    if not is_layer(folder) or _computer_has_zone():
+        return None
+    at, k = os.path.abspath(folder), key(folder, ZONE_FILE)
+    hit = _ZONE.get(at)
+    if hit is None or hit[0] != k:
+        try:
+            zone = read(os.path.join(folder, ZONE_FILE)).get("zone")
+            zone_of(zone)
+        except (OSError, ValueError, AttributeError):
+            zone = None
+        hit = _ZONE[at] = (k, zone)
+    return hit[1]
+
+
+def note_zone(folder, zone):
+    """Write down the time zone of the device that the first setup is done on, unless one is known. True when it was."""
+    if not is_layer(folder):
+        raise ValueError("%s is not a folder of changes" % folder)
+    if not isinstance(zone, str) or not zone:
+        raise ValueError("a time zone is a name like \"Europe/Paris\"")
+    zone_of(zone)
+    if zone_known(folder):
+        return False
+    write_whole(os.path.join(folder, ZONE_FILE), {"zone": zone})
+    return True
+
+
 def zone_known(folder=None):
-    """Whether the time zone is known: set in days.json, or by the computer. Most containers have none, and would run by UTC."""
-    if os.environ.get("TZ") or os.path.exists("/etc/localtime"):
+    """Whether the time zone is known: set in days.json, by the computer, or found. Most containers have none, and would
+    run by UTC."""
+    if _computer_has_zone():
         return True
+    folder = folder or default_dir()
     try:
-        return bool(read_file(folder or default_dir(), DAYS_FILE).get("time_zone"))
+        return bool(read_file(folder, DAYS_FILE).get("time_zone") or found_zone(folder))
     except (OSError, ValueError, TypeError):
         return True              # a damaged file: the pages say so, and nothing is set over it
 

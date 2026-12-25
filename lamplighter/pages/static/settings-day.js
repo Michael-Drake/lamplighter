@@ -200,9 +200,11 @@ function drawOut() {
 // ---- the time zone ----
 function here() { try { return Intl.DateTimeFormat().resolvedOptions().timeZone; } catch (e) { return ""; } }
 function zoneName(z) { return z.replace(/_/g, " "); }
+// The one the first setup found, where the computer has none of its own. It is nobody's change.
+function foundZone() { return (now && now.zone_found) || null; }
 function drawZone() {
   if (!zone || !latest) return;
-  const z = day("time_zone") || null, at = now && now.clock ? clock(now.clock.minute) : "";
+  const z = day("time_zone") || foundZone(), at = now && now.clock ? clock(now.clock.minute) : "";
   if (!zone.words) {
     zone.words = el("p"); zone.at = el("p", "note"); zone.append(zone.words, zone.at, button("Change the time zone", null, chooseZone));
   }
@@ -211,9 +213,9 @@ function drawZone() {
   if (zone.at.textContent !== t) zone.at.textContent = t;
 }
 function chooseZone() {
-  const was = day("time_zone") || null, all = [[null, "This computer's"]];
+  const was = day("time_zone") || null, found = foundZone(), all = [[null, found ? zoneName(found) : "This computer's"]];
   let known = []; try { known = Intl.supportedValuesOf("timeZone"); } catch (e) { /* an old browser: the list is short */ }
-  Array.from(new Set(known.concat(here() || [], was || []))).sort().forEach(function (z) { all.push([z, zoneName(z)]); });
+  Array.from(new Set(known.concat(here() || [], was || []))).sort().forEach(function (z) { if (z !== found || z === was) all.push([z, zoneName(z)]); });
   let picked = was;
   form("Time zone", function (body) {
     const find = el("input"), list = el("fieldset", "parts-ticks parts-scroll"), none = el("p", "note", "No time zone has these words."); none.hidden = true;

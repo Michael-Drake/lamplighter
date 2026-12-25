@@ -199,7 +199,7 @@ async function addAll(list) {
 // A container does not know what time it is at home, so the schedule would be hours off. This device does.
 async function ourZone() {
   if (!latest || latest.zone_known !== false) return;
-  try { await change("save", { kind: "day", name: "time_zone", value: Intl.DateTimeFormat().resolvedOptions().timeZone }); }
+  try { await change("zone-found", { zone: Intl.DateTimeFormat().resolvedOptions().timeZone }); }
   catch (e) { /* it can be chosen under Settings */ }
 }
 function cardAt(host) { return cards.find(function (c) { return c.row.host === host; }); }

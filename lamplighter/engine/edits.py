@@ -569,4 +569,4 @@ CALLS = {"save": (save, ("kind", "name", "value")), "hide": (hide, ("kind", "nam
          "tree-change": (change_tree, ("tree",)), "tree-rename": (rename_tree, ("tree", "label")),
          "tree-remove": (remove_tree, ("tree",)), "look-save": (save_look, ("name", "value")),
          "look-rename": (rename_look, ("name", "label")), "look-remove": (remove_look, ("name",)),
-         "color-remove": (remove_color, ("name",))}
+         "color-remove": (remove_color, ("name",)), "zone-found": (settings.note_zone, ("zone",))}

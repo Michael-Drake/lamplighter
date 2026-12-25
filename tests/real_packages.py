@@ -213,7 +213,8 @@ def step_docker():
     docker(*documented())
     until("it answers", lambda: ask(url)[0] == 200, 60)
     assert said(url + "now")["zone_known"] is False              # the first page tells it, from the device it is open on
-    said(url + "settings/save", body={"kind": "day", "name": "time_zone", "value": zone_where_it_is_evening()})
+    said(url + "settings/zone-found", body={"zone": zone_where_it_is_evening()})
+    assert said(url + "settings.json")["changes"] == []          # it is nobody's change
     found = said(url + "strings/look", body={"host": string})["strings"][0]
     assert found["leds"] == 400 and not found["problem"], found
     said(url + "settings/tree-add", body={"label": "Window tree", "host": string, "height_ft": 6})

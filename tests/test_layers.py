@@ -277,6 +277,36 @@ class TheTimeZone(Layered):
         self.addCleanup(player.sock.close)
         self.assertLess(abs(player.now() - want), datetime.timedelta(seconds=5))
 
+    def test_the_one_found_at_setup_is_nobodys_change(self):
+        """Where the computer has none, as in most containers, the first page tells it from the device it is open on."""
+        def ahead():
+            utc = datetime.datetime.now(datetime.timezone.utc).replace(tzinfo=None)
+            return round((settings.now(self.folder) - utc).total_seconds() / 3600)
+
+        def marked():
+            return [(c["kind"], c["name"], c["state"]) for c in edits.listing(self.folder)]
+        self.assertFalse(edits.call(self.folder, "zone-found", {"zone": "Asia/Tokyo"}))         # this computer has its own
+        with mock.patch.object(settings, "_computer_has_zone", return_value=False):
+            self.assertEqual((settings.zone_known(self.folder), marked()), (False, []))
+            for bad in ("Mars/Base", "", None, 5):
+                with self.assertRaises(ValueError):
+                    edits.call(self.folder, "zone-found", {"zone": bad})
+            self.assertTrue(edits.call(self.folder, "zone-found", {"zone": "Asia/Tokyo"}))
+            self.assertEqual((settings.zone_known(self.folder), settings.found_zone(self.folder), ahead(), marked()),
+                             (True, "Asia/Tokyo", 9, []))
+            self.assertEqual(settings.damaged(self.folder), [])
+            self.assertFalse(edits.call(self.folder, "zone-found", {"zone": "Asia/Dubai"}))     # known: it stays
+            for put_back in (lambda: edits.back(self.folder, "day", "time_zone"),
+                             lambda: edits.save(self.folder, "day", "time_zone", None), lambda: edits.back_all(self.folder)):
+                edits.save(self.folder, "day", "time_zone", "Asia/Dubai")
+                self.assertEqual((ahead(), marked()), (4, [("day", "time_zone", "changed")]))
+                put_back()
+                self.assertEqual((ahead(), marked()), (9, []))
+            with open(os.path.join(self.folder, settings.ZONE_FILE), "w") as fh:
+                fh.write("{")
+            self.assertFalse(settings.zone_known(self.folder))                                  # damaged: asked for again
+        self.assertIsNone(settings.found_zone(self.folder))                 # the computer's own goes before it
+
 
 class ADamagedFile(Layered):
     def test_the_last_good_version_of_each_file_is_used_and_it_is_said(self):
