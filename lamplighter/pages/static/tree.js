@@ -19,6 +19,9 @@ export function stateOf(t) {
   return t.said && t.said !== playing(t) ? t.said : "";
 }
 
+// Nothing for "Back to schedule" to do. A tree turned off by hand stays off until it is turned on, which goes back to the schedule.
+export function onSchedule(t) { return t.state === "schedule" || t.state === "off"; }
+
 // Hold, Back to schedule, Turn on or off. update(t) at every reading; the buttons themselves are never made again.
 export function treeButtons(t) {
   const box = el("div", "buttons"), hold = el("button", null, "Hold"), back = el("button", null, "Back to schedule"), power = el("button");
@@ -32,7 +35,7 @@ export function treeButtons(t) {
     const held = d.state === "held";
     hold.setAttribute("aria-pressed", held ? "true" : "false"); setOff(hold, !held && !d.look && !d.wanted);
     hold.setAttribute("aria-label", "Hold, " + d.label); back.setAttribute("aria-label", "Back to schedule, " + d.label);
-    setOff(back, d.state === "schedule");
+    setOff(back, onSchedule(d));
     setText(power, d.on ? "Turn off" : "Turn on"); power.setAttribute("aria-label", power.textContent + ", " + d.label);
   }
   update(t);

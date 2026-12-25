@@ -2,7 +2,7 @@
 // sent (`live`) about once a second; they are played a moment late, so the picture moves evenly between two answers.
 import { el, q, act, watch, bar, busy, setText, now as last } from "./common.js";
 import { addSource, dropPics, forget, onScreen, still } from "./lights.js";
-import { named, setOff, playing, stateOf, openTree } from "./tree.js";
+import { named, setOff, playing, stateOf, onSchedule, openTree } from "./tree.js";
 
 const ASK_MS = 1000, STILL_MS = 3000;     // between two questions; and when the person asked for less motion
 const BEHIND_S = 1.5;                     // how far behind the lights the picture plays
@@ -119,5 +119,5 @@ watch(function (d) {
   q("all").hidden = !d.trees.length; staples.hidden = q("staples-note").hidden = !some.length;
   staples.setAttribute("aria-pressed", some.length && some.every(function (t) { return t.state === "staples"; }) ? "true" : "false");
   setText(back, d.trees.length > 1 ? "All trees: back to schedule" : "Back to schedule");
-  setOff(back, d.trees.every(function (t) { return t.state === "schedule"; }));
+  setOff(back, d.trees.every(onSchedule));
 });
