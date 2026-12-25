@@ -52,7 +52,7 @@ itself after a restart. If you prefer Docker Compose, download [compose.yaml](co
 ### With Home Assistant
 
 1. Open **[Lamplighter in your Home Assistant](https://my.home-assistant.io/redirect/supervisor_addon/?addon=af47d607_lamplighter&repository_url=https://github.com/duckin-alabcoat/lamplighter)**
-   with this link, and say yes to what it asks: to open it, and to add this address to its store.
+   with this link. Press **Open link**, then **Add**: that adds this address to its store. Home Assistant now calls add-ons apps.
 2. Press **Install**, then **Start**.
 3. Press **Open Web UI**. With **Show in sidebar** on the same page you have it at hand later.
 
@@ -68,8 +68,9 @@ Repositories, press **Add** and paste `https://github.com/duckin-alabcoat/lampli
 The first look plays within a minute or so. At night the schedule has the trees off; **Turn it on now** lights yours anyway.
 
 **Built-in lights.** If the tree has lights of its own on a plug or a light that Home Assistant knows, they can follow the
-looks. With the add-on, choose them beside the tree's name. Later, or with Docker, press **See your trees**, then **Settings**
-at the top of Lamplighter's own page, and choose them under Trees; Docker first needs connecting there, under Home Assistant.
+looks: on with some, off with others, and the day in the Light Book says which. With the add-on, choose them under the tree's
+name before you start. Later, or with Docker, press **See your trees**, then **Settings** at the top of Lamplighter's own
+page, and choose them under Trees; Docker first needs connecting there, under Home Assistant.
 
 **One app at a time.** A string listens to one program. If Home Assistant has the Twinkly integration for these strings
 (Settings, Devices & services), turn it off there, and any timer in the Twinkly app, or the lights freeze and jump.
