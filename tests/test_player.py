@@ -97,7 +97,7 @@ class ProgramFiles(unittest.TestCase):
         self.assertEqual(p["slots"][1][1]["spruce"], app.Setting(None, "off"))
         # a look's own clear_lights is the default when the slot says none: Starry Night is "off"
         self.assertEqual(p["slots"][2][1]["fir"], ("Starry Night", "off"))
-        # Classic 4 is "either": in a program slot the clear lights are left as they are (a pick or
+        # Classic 4 is "either": in a program slot the built-in lights are left as they are (a pick or
         # hold with no clear sets them: OwnLightsForAPick)
         self.assertEqual(p["slots"][1][1]["fir"], ("Classic 4", None))
 
@@ -111,7 +111,7 @@ class ProgramFiles(unittest.TestCase):
             ({"slots": [{"at": "09:00", "all": "Ember", "fir": "off"}]}, "\"all\" and a named tree"),
             ({"slots": [{"at": "09:00", "all": {"look": "Ember", "clear": "dim"}}]}, "clear is"),
             # demo-x1 cycles everything: not a look, so not allowed; and the -x1 name is not the word
-            ({"slots": [{"at": "09:00", "all": {"look": "Ember", "clear": "demo"}}]}, "clear-light mode"),
+            ({"slots": [{"at": "09:00", "all": {"look": "Ember", "clear": "demo"}}]}, "mode of the built-in lights"),
             ({"slots": [{"at": "09:00", "all": {"look": "Ember", "clear": "twinkle-warm-white-x1"}}]}, "not 'twinkle"),
             ({"slots": [{"at": "09:00", "all": "Ember"}], "fallback": {"fir": "Snowdrift"}}, "streamed look"),
             ({"slots": [{"at": "09:00", "all": "Ember"}], "extra": 1}, "unknown key"),
@@ -163,7 +163,7 @@ class ProgramFiles(unittest.TestCase):
             {"at": "09:00", "all": {"look": "Classic 4", "clear": "twinkle-warm-white"}},
             {"at": "11:00", "fir": {"look": "Ember", "clear": "on"}, "spruce": {"look": "Ember", "clear": "slow-switch"}}]})
         self.assertEqual(p["slots"][0][1]["spruce"], ("Classic 4", "twinkle-warm-white"))
-        # the Spruce's and the Cedar's clear lights have modes; the Fir's are a plug
+        # the Spruce's and the Cedar's built-in lights have modes; the Fir's are a plug
         self.assertTrue(looks.STRINGS["spruce"].clear_modes)
         self.assertTrue(looks.STRINGS["cedar"].clear_modes)
         self.assertEqual(app.clear_for("cedar", "twinkle-warm-white"), ("on", "twinkle-warm-white"))
@@ -544,7 +544,7 @@ class OffStringGetsNoBrightness(unittest.TestCase):
 
 
 class OwnLightsForAPick(unittest.TestCase):
-    """own_lights_for: the own-lights mode a pick or hold takes when nothing names one."""
+    """own_lights_for: the built-in lights' mode a pick or hold takes when nothing names one."""
 
     class Rules(object):
         def __init__(self, refused=()):
@@ -706,7 +706,7 @@ class Live(unittest.TestCase):
         self.playing("Gold Glow", "Gold Glow")
         self.player.act("fir", "pick", "Ember")
         self.playing("Ember", "Gold Glow")
-        self.assertEqual(self.tree("fir")["clear"], "off")      # Ember's own clear lights
+        self.assertEqual(self.tree("fir")["clear"], "off")      # Ember's built-in lights
         self.clock[0] = at("09:00")
         self.playing("Classic 6 Blink", "Leaf Drift Plum")
 
@@ -789,7 +789,7 @@ class Live(unittest.TestCase):
         self.clock[0] = at("08:00", day=self.NEXT)
         self.all_three("Gold Glow", "program")
         for n, mode in (("fir", None), ("spruce", "twinkle-warm-white"), ("cedar", "twinkle-warm-white")):
-            # that slot's clear lights and brightness, as any morning (the Fir's are a plug: plain on)
+            # that slot's built-in lights and brightness, as any morning (the Fir's are a plug: plain on)
             self.assertEqual((self.tree(n)["on"], self.tree(n)["clear"], self.tree(n)["clear_mode"],
                               self.tree(n)["brightness"]), (True, "on", mode, 70))
         self.assertTrue(wait_for(lambda: all(f.mode == "rt" for f in self.fakes.values())))
@@ -1014,7 +1014,7 @@ class Live(unittest.TestCase):
         self.clock[0] = at("06:00")                              # before the first look (08:00)
         self.player.act("spruce", "on")
         self.assertEqual(self.on_wants("spruce"), (True, "Gold Glow"))
-        self.assertEqual(self.tree("spruce")["clear"], "on")      # the 08:00 slot's clear lights
+        self.assertEqual(self.tree("spruce")["clear"], "on")      # the 08:00 slot's built-in lights
         self.assertEqual(self.tree("spruce")["clear_mode"], "twinkle-warm-white")
         with open(os.path.join(self.root, "programs", "2037-11-10.json"), "w") as fh:   # a day with no look
             json.dump({"slots": [{"at": "08:00", "all": "off"}],
@@ -1346,7 +1346,7 @@ class Live(unittest.TestCase):
             with self.assertRaises(urllib.error.HTTPError) as cm:
                 self.post(base, "/tree/fir/off?clear=on")
             self.assertIn("clear goes with pick or hold", json.load(cm.exception)["error"])
-            # a hold with no clear: Classic Flip is "either", so the Cedar's own lights take the mode the
+            # a hold with no clear: Classic Flip is "either", so the Cedar's built-in lights take the mode the
             # schedule pairs it with
             self._program(self.PROGRAM["slots"] + [
                 {"at": "15:00", "all": {"look": "Classic Flip", "clear": "twinkle-warm-white"}}])
@@ -1361,7 +1361,7 @@ class Live(unittest.TestCase):
             json.dump({"slots": slots, "fallback": self.PROGRAM["fallback"]}, fh)
 
     def test_a_pick_or_hold_with_no_clear_sets_the_trees_own_lights_too(self):
-        """A pick changes the string and the tree's own lights together. Classic 4 is "either"; the
+        """A pick changes the string and the tree's built-in lights together. Classic 4 is "either"; the
         schedule pairs it."""
         shutil.copy(os.path.join(settings.STARTER, "rules.json"), os.path.join(self.root, "rules.json"))
         self._program([
@@ -1415,7 +1415,7 @@ class Live(unittest.TestCase):
             self.assertEqual(st["fir"]["look"], "Gold Glow")
             self.assertIn("Starry Night", st["looks"])
             self.assertIn("fir: Gold Glow (program)", st["summary"])
-            # the clear lights: a mode on the Spruce, plain on for the Fir's plug, one flat value each
+            # the built-in lights: a mode on the Spruce, plain on for the Fir's plug, one flat value each
             self.assertEqual((st["spruce"]["clear"], st["spruce"]["clear_mode"]), ("on", "twinkle-warm-white"))
             self.assertEqual((st["fir"]["clear"], st["fir"]["clear_mode"]), ("on", None))
             self.assertEqual((st["fir_clear"], st["spruce_clear"]), ("on", "on:twinkle-warm-white"))
@@ -1425,7 +1425,7 @@ class Live(unittest.TestCase):
                                          headers={"Content-Type": "application/json"}, method="POST")
             self.assertEqual(json.load(urllib.request.urlopen(req))["wanted"], "Ember")
             st = json.load(urllib.request.urlopen(base + "/state"))
-            self.assertEqual(st["spruce_clear"], "off")          # Ember's own clear lights
+            self.assertEqual(st["spruce_clear"], "off")          # Ember's built-in lights
             req = urllib.request.Request(base + "/tree/spruce/pick?look=Nope", data=b"", method="POST")
             with self.assertRaises(urllib.error.HTTPError) as cm:
                 urllib.request.urlopen(req)

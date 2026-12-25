@@ -42,8 +42,8 @@ def candidates(dirs, day, made=False):
 class Programs(object):
     """Reads the programs folder. Files are re-read when they change (mtime/size).
 
-    THE SCHEDULE CHECK: a program is refused when it breaks a pairing rule (the own
-    lights' modes among them), a tree's color theme, or a look's season on that day (schedule_check.py);
+    THE SCHEDULE CHECK: a program is refused when it breaks a pairing rule (the
+    built-in lights' modes among them), a tree's color theme, or a look's season on that day (schedule_check.py);
     every failure is a problem naming the slot, tree, look and why. A refused file plays its last good
     version, if this process read one (an edit that fails changes nothing on the trees), else the next
     file down, as for a bad file."""
@@ -272,8 +272,8 @@ def schedule_look(programs, now, tree):
 
 
 def own_lights_for(programs, now, tree, name, never_off=False):
-    """The own-lights mode a pick or hold of `name` on `tree` takes when the ask names none and the
-    look's own clear_lights names no one mode, so that the string and the tree's own lights change together.
+    """The built-in lights' mode a pick or hold of `name` on `tree` takes when the ask names none and the
+    look's own clear_lights names no one mode, so that the string and the tree's built-in lights change together.
     In order:
     1. the pairing today's program (a programs/ file or the made day) gives `name` on `tree`: the
        latest slot at or before now, else the next one;
@@ -281,7 +281,7 @@ def own_lights_for(programs, now, tree, name, never_off=False):
     3. else the first of clear_lights.PICK_OWN_LIGHTS the pairing rules allow for `name` (and, when
        days.json is there, that is on the tree's own_lights list);
     4. else "off" ("on" for a look marked "on": `never_off`).
-    A pairing is a clear-light mode or "off" ("on" and "leave them" name no mode), and it must pass the
+    A pairing is a mode of the built-in lights or "off" ("on" and "leave them" name no mode), and it must pass the
     pairing rules like any program slot."""
     from lamplighter.engine import clear_lights
     if not has_lights(tree):

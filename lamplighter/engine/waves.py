@@ -7,7 +7,7 @@ starts a new wave over the running one, two deep at most: under that, and for ev
 look needs one of the render processes (clock.feeds_max), the old side goes still on its last frame and its
 processes are closed.
 
-THE TREE'S OWN LIGHTS follow the new show when it reaches the middle of the tree. Such lights
+THE BUILT-IN LIGHTS follow the new show when it reaches the middle of the tree. Such lights
 are slow to switch, so type 3 shows its base_own_lights only when the base is at the middle for
 OWN_DWELL_S (transitions.py) or more; a quicker one switches once, to the new show's.
 """
@@ -62,7 +62,7 @@ class Playing(object):
 
 
 class Wave(object):
-    """One transition running on one tree since tick k0. own_before: the own lights it started from."""
+    """One transition running on one tree since tick k0. own_before: the built-in lights it started from."""
 
     def __init__(self, cfg, tree, old, k0, base=None, own_before=None):
         self.cfg, self.tree, self.old, self.k0, self.own_before = cfg, tree, old, k0, own_before
@@ -87,20 +87,20 @@ class Wave(object):
         return k - self.k0 >= self.length
 
     def own(self, k, want):
-        """The own lights now, when the new show's are `want` (None: it leaves them as they were)."""
+        """The built-in lights now, when the new show's are `want` (None: it leaves them as they were)."""
         n = k - self.k0
         if n >= self.new_at:
             return self.settled(want)
         return self.cfg.base_own_lights if self.based and n >= self.base_at else self.own_before
 
     def settled(self, want):
-        """The own lights once the new show has them: a look that leaves them alone (None) gets back
+        """The built-in lights once the new show has them: a look that leaves them alone (None) gets back
         what a base took away."""
         return self.back if want is None and (self.based or self.back != self.own_before) else want
 
     @property
     def based(self):
-        """Whether the own lights show the base: long enough, and it is known what to bring back after."""
+        """Whether the built-in lights show the base: long enough, and it is known what to bring back after."""
         return self.base_at is not None and self.own_before is not None
 
     def prune(self, k):
@@ -210,7 +210,7 @@ class Waves(object):
                 t.wave.prune(k)
 
     def _own_now(self, t):
-        """The own-lights value to tell Home Assistant for tree `t` (a Setting's clear). It changes at
+        """The built-in lights' value to tell Home Assistant for tree `t` (a Setting's clear). It changes at
         once with the ask unless a transition is coming or running, which carries it."""
         d = t.desired
         if not isinstance(d, Setting):

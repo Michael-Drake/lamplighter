@@ -1,5 +1,5 @@
 """The schedule check (schedule_check.py): each tree's color theme by measurement, the seasons and the
-own-light modes rule, and where they bite (`lamplighter check`, the player's program, a pick or hold).
+built-in lights' modes rule, and where they bite (`lamplighter check`, the player's program, a pick or hold).
 
 Nothing here talks to a real string.
 """

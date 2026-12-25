@@ -2,9 +2,9 @@
 
     python3 -m lamplighter demo [--port 8790]
 
-Three trees of different heights play the starter set: one with multicolor lights of its own, one with plain ones on a
+Three trees of different heights play the starter set: one with multicolor built-in lights, one with plain ones on a
 plug, one with none. A fourth string waits to be found, and a pretend Home Assistant (homeassistant/pretend.py) switches
-the trees' own lights. It always begins at six in the evening, as the trees are off at night. Whatever is changed is gone
+the trees' built-in lights. It always begins at six in the evening, as the trees are off at night. Whatever is changed is gone
 when it stops, and stay_here() lets nothing leave the computer.
 
 PretendHome is the same for a test, with any trees.
@@ -26,8 +26,8 @@ TREES = ({"label": "Fir", "leds": 400, "height_ft": 8, "clear_entity": "light.fi
          {"label": "Spruce", "leds": 600, "height_ft": 7, "clear_entity": "switch.spruce_plug"},
          {"label": "Cedar", "leds": 200, "height_ft": 5})
 SPARE = (400,)
-SAID = ("A pretend Home Assistant stands in for yours in this demo. It switches the lights that Fir and Spruce have of their "
-        "own, and has a lamp to try with another tree.")
+SAID = ("A pretend Home Assistant stands in for yours in this demo. It switches the built-in lights of Fir and Spruce, "
+        "and has a lamp to try with another tree.")
 RUN = "python3 -m lamplighter serve"
 RUN_DOCKER = ("docker stop lamplighter-demo; docker run -d --name lamplighter --restart unless-stopped -p 8790:8790 "
               "-v lamplighter:/data ghcr.io/duckin-alabcoat/lamplighter")
@@ -139,7 +139,7 @@ class Demo(object):
 
     def __init__(self, port=0, listen="127.0.0.1", leave=None, wait=False):
         self.assistant = PretendHomeAssistant()
-        self.assistant.add("light.fir_lights", effect_list=MODES, effect=MODES[0], friendly_name="Fir's own lights")
+        self.assistant.add("light.fir_lights", effect_list=MODES, effect=MODES[0], friendly_name="Fir's built-in lights")
         self.assistant.add("switch.spruce_plug", friendly_name="Spruce's plug")
         self.assistant.add("light.garland", effect_list=MODES, effect=MODES[0])
         account = accounts.Account(accounts.tidy(self.assistant.address), TOKEN)

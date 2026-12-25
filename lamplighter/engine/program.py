@@ -4,7 +4,7 @@ THE PROGRAM is data. A slot names each tree's look, or "off", or {"look": ..., "
 every tree at once. A slot's "brightness" sets the level at that slot. parse_program refuses a bad
 document naming the first problem, so a bad file is skipped (programs.Programs) and never half-played.
 
-Also here: what a Setting's clear means for one tree's own clear lights (clear_for, clear_want), and a
+Also here: what a Setting's clear means for one tree's built-in lights (clear_for, clear_want), and a
 brightness level read from a program or from a request (brightness_level).
 """
 import collections, os, re
@@ -16,7 +16,7 @@ SLOTS_MAX = 96                      # the most slots in a day
 
 OFF = "off"
 Setting = collections.namedtuple("Setting", "look clear")   # look None = the tree is off
-# clear: None (leave the clear lights), "on", "off", or a clear-light mode (= on, in that mode)
+# clear: None (leave the built-in lights), "on", "off", or a mode of the built-in lights (= on, in that mode)
 CLEAR_VALUES = ("on", "off") + looks.CLEAR_MODES
 
 
@@ -50,7 +50,7 @@ def find_look(name, drafts=()):
 
 def _setting(v, where, rulebook=None, drafts=(), check=True):
     """A program's or a request's value -> Setting. drafts: the drafts (pick and hold only; never a program).
-    rulebook: the pairing rules a clear-light mode is checked against (check False: not here, the
+    rulebook: the pairing rules a mode of the built-in lights is checked against (check False: not here, the
     caller checks it and collects what breaks)."""
     if v == OFF:
         return Setting(None, OFF)
@@ -73,9 +73,9 @@ def _setting(v, where, rulebook=None, drafts=(), check=True):
     if clear is None and lk.clear_lights != "either":
         clear = lk.clear_lights
     if clear is None and rulebook is not None and rulebook.off_only(lk.name):
-        clear = OFF   # an off_only rule (rules.py): leaving the tree's lights alone could leave them on
+        clear = OFF   # an off_only rule (rules.py): leaving the built-in lights alone could leave them on
     if clear is not None and clear not in CLEAR_VALUES:
-        raise ValueError("%s: clear is \"on\", \"off\" or a clear-light mode (%s), not %r"
+        raise ValueError("%s: clear is \"on\", \"off\" or a mode of the built-in lights (%s), not %r"
                          % (where, ", ".join(looks.CLEAR_MODES), clear))
     why = rulebook.check(lk.name, clear) if rulebook is not None and check else None
     if why:
@@ -90,16 +90,16 @@ def on_tree(tree, st):
 
 
 def clear_for(tree, clear):
-    """What tree's clear lights do for a Setting's clear: (clear, mode). clear is "on", "off" or
+    """What tree's built-in lights do for a Setting's clear: (clear, mode). clear is "on", "off" or
     None (leave them); mode is a CLEAR_MODES name only when a mode was asked for and this tree's
-    clear lights have it (trees.modes_of). Lights on a plain plug get plain "on"."""
+    built-in lights have it (trees.modes_of). Lights on a plain plug get plain "on"."""
     if clear in looks.CLEAR_MODES:
         return "on", (clear if tree in looks.STRINGS and clear in looks.trees.modes_of(tree) else None)
     return clear, None
 
 
 def clear_want(clear, mode):
-    """What a tree's clear lights should do in one value (/state <tree>_clear): "off", "on" (on, mode
+    """What a tree's built-in lights should do in one value (/state <tree>_clear): "off", "on" (on, mode
     untouched), "on:<mode>", or None (leave them)."""
     if clear == "on" and mode:
         return "on:" + mode

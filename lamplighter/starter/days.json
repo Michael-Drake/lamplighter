@@ -16,7 +16,7 @@
   "clear": "off",
   "from": "22:00",
   "to": "22:30",
-  "said": "The last look of the evening, on every tree, with the trees' own lights off; choose any. It starts at a time between from and to, different from day to day, and plays until the trees go off."
+  "said": "The last look of the evening, on every tree, with the trees' built-in lights off; choose any. It starts at a time between from and to, different from day to day, and plays until the trees go off."
  },
  "slots": {
   "shortest": 45,
@@ -43,7 +43,7 @@
  },
  "staples_only": [],
  "own_lights_default": {
-  "said": "What a tree's own built-in lights may do, in order of preference: a look takes the first entry the pairing rules allow. A look that names its own mode gets that one first, and a look marked \"on\" never plays with them off. modes: for lights with modes of their own. plain: for lights that only turn on and off. A tree without built-in lights needs none of this.",
+  "said": "What a tree's built-in lights may do, in order of preference: a look takes the first entry the pairing rules allow. A look that names its own mode gets that one first, and a look marked \"on\" never plays with them off. modes: for lights with modes of their own. plain: for lights that only turn on and off. A tree without built-in lights needs none of this.",
   "modes": [
    "steady-multi",
    "steady-warm-white",

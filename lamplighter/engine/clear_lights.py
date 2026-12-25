@@ -1,8 +1,8 @@
 """The built-in lights of the trees: the modes the pairing rules know.
 
-Many artificial trees come with lights of their own, separate from the Twinkly string. Some only turn on and off; some
-have modes, each called whatever its maker called it. trees.json "clear_modes" says which of the modes here a tree's
-lights have, and by what name (homeassistant/lights.py matches the names).
+Many artificial trees come with built-in lights, separate from the Twinkly string. Some only turn on and off; some
+have modes, each called whatever its maker called it. trees.json "clear_modes" says which of the modes here a tree
+has, and by what name (homeassistant/lights.py matches the names).
 """
 
 # Which mode may go with which look is not decided here: that is the pairing rules, data in settings/rules.json,

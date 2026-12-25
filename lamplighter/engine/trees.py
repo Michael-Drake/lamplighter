@@ -27,7 +27,7 @@ UDP_PORT = 7777            # where a string takes its frames
 
 # id: what the string calls itself, the same at any address (None: not met yet). host: its IP address, with :port when
 # it is not a real one. leds: its bulbs. layout: its bulb map's file name, None: no map. fps: frames a second
-# it draws. movie_frames: the most frames its movie memory holds. clear_entity: THE TREE'S OWN BUILT-IN LIGHTS in Home
+# it draws. movie_frames: the most frames its movie memory holds. clear_entity: THE TREE'S BUILT-IN LIGHTS in Home
 # Assistant, "" for a tree without any. clear_modes: which modes those have (clear_lights.CLEAR_MODES) and what they are called
 # there, ((mode, name), ...); () for only on and off; True: every mode, names not said; None: nobody has looked yet.
 TreeString = collections.namedtuple("TreeString", "name host leds layout fps movie_frames device clear_entity clear_modes height_ft "
@@ -201,7 +201,7 @@ def named(words):
 
 
 def has_lights(tree):
-    """Whether tree `tree` (its name) has built-in lights of its own. The pairing rules are for those only."""
+    """Whether tree `tree` (its name) has built-in lights. The pairing rules are for those only."""
     s = STRINGS.get(tree)
     return s is None or bool(s.clear_entity)
 

@@ -458,7 +458,7 @@ class ASlot(Stepped):
 
 
 class OwnLights(Stepped):
-    """The tree's own lights, as the state gives them to Home Assistant."""
+    """The tree's built-in lights, as the state gives them to Home Assistant."""
 
     def follow(self, ticks):
         """[(tick from here, the Fir's clear value)] at each change."""

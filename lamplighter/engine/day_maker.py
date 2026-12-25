@@ -5,11 +5,11 @@ maker draws each day's looks and times anew. Every number and choice is in days.
 follows them:
 
 - the trees come on at "on" and go off at "off", every day;
-- the evening ends with "ending" (a look and its own-lights mode) on every tree, starting between its
+- the evening ends with "ending" (a look and its built-in lights' mode) on every tree, starting between its
   "from" and "to";
 - between, slots of "shortest" to "longest" minutes on a "step" grid, drawn afresh each day;
 - each tree's look in a slot is a kept look, in season on that day (seasons, skips), not left out,
-  that its theme does not refuse, with the first own-lights mode in its "own_lights" list the pairing
+  that its theme does not refuse, with the first built-in lights' mode in its "own_lights" list the pairing
   rules allow (the look's own clear_lights first when it names one). Never a draft or a tried look;
 - a tree with a theme "prefer" plays preferred looks, except up to the theme's others_a_day slots;
 - not the same look back to back on a tree ("repeats": "back_to_back"); not the look a tree played
@@ -176,7 +176,7 @@ def parse(doc, trees):
         kind = "plain" if s is not None and trees_mod.only_on_and_off(t) else "modes"
         modes = own.get(t, default.get(kind, OWN_LIGHTS_DEFAULT[kind]))
         if not isinstance(modes, list) or not modes or set(modes) - set(program.CLEAR_VALUES):
-            raise ValueError("days.json own_lights %s: a list of own-lights modes (%s)"
+            raise ValueError("days.json own_lights %s: a list of built-in lights' modes (%s)"
                              % (t, ", ".join(program.CLEAR_VALUES)))
         if kind == "modes":                 # only what its lights have; none of the list: they are turned off or left out
             modes = [m for m in modes if m in have or m not in program.looks.CLEAR_MODES] or ["off"]
@@ -342,7 +342,7 @@ class DayMaker(object):
         return m is not None, m
 
     def mode(self, tree, entry):
-        """The own-lights mode a look plays with on `tree`: the look's own clear_lights when it names
+        """The built-in lights' mode a look plays with on `tree`: the look's own clear_lights when it names
         one this tree's list has, else the first of the tree's list the pairing rules allow ("on": not
         off). None: no mode fits (the look is not for this tree)."""
         modes = self.settings["own_lights"][tree]

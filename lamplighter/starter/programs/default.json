@@ -1,5 +1,5 @@
 {
- "note": "The program that plays on a day that has no other: no program file of its own and no day made from days.json. Each slot starts at \"at\" and names a look for one tree or for \"all\", with \"clear\" for the trees' own lights. fallback: the look each string shows by itself when Lamplighter is not running.",
+ "note": "The program that plays on a day that has no other: no program file of its own and no day made from days.json. Each slot starts at \"at\" and names a look for one tree or for \"all\", with \"clear\" for the trees' built-in lights. fallback: the look each string shows by itself when Lamplighter is not running.",
  "fallback": {},
  "slots": [
   {

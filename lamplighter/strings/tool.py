@@ -3,7 +3,7 @@
     python3 -m lamplighter.strings.tool <command>
 
     strings                          the strings: name, address, bulbs, frame rate, movie memory
-    list                             every look: approved or not, clear lights, style, note
+    list                             every look: approved or not, built-in lights, style, note
     show "<Look>"                    one look: frames, seconds, bytes and digest (a streamed look: the
                                      digest of its first frames)
     info <string>                    the string's mode, saved movies and playlist

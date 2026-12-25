@@ -1,7 +1,7 @@
 """The Light Book's contents, built from the settings folder each time it is asked for. No device access.
 
 The book is one of the pages (site.py, book.html). Its words and their order are the folder's book.json;
-everything else comes from the rest of the folder: the looks with their style, clear lights and note
+everything else comes from the rest of the folder: the looks with their style, built-in lights and note
 (looks.json, its drafts too), the trees (trees.json) and the day (the program the player plays, programs/
 or days.json). The day section shows today's schedule and tomorrow's, each as the player plays it. The
 pictures play each look's real frames from the site's `frames` (viewer.py), so the book holds no copy of any look.
@@ -36,13 +36,13 @@ def clock(at):
 
 
 def words(clear, table):
-    """The trees' own lights in plain words, from book.json's clear_words ("" is a tree left as it was)."""
+    """The trees' built-in lights in plain words, from book.json's clear_words ("" is a tree left as it was)."""
     k = "" if clear is None else clear
     return table.get(k, k.replace("-", " "))
 
 
 def own_words(b):
-    """book.json's own_words over the starter's: a tree's own lights in the day's captions, and the "line" they go in."""
+    """book.json's own_words over the starter's: a tree's built-in lights in the day's captions, and the "line" they go in."""
     try:
         out = settings.read_file(settings.seed_dir(), BOOK_FILE).get("own_words") or {}
     except (OSError, ValueError):
@@ -54,7 +54,7 @@ def own_words(b):
 def day_slots(doc, trees, table, rulebook=None):
     """A program document -> [{"time", "minute", "trees": [{"who", "tree", "look", "own"}], one per tree, always,
     or None (every tree off)}]. A tree a slot does not name keeps what it had, as on the player; one no
-    slot has named yet is left out. "own" is what the tree's own lights do in words: the player's parser
+    slot has named yet is left out. "own" is what the tree's built-in lights do in words: the player's parser
     and resolver say it (parse_program with the pairing rules, clear_for), never a rule here. ValueError:
     the parser refused the program (it names the problem)."""
     parsed = parse_program(doc, trees=trees, rulebook=rulebook, failures=[])
@@ -151,7 +151,7 @@ def book_settings(folder):
 
 
 def _clear_pill(cl, table):
-    return "Clear lights " + words(cl, table)
+    return "Built-in lights " + words(cl, table)
 
 
 def opens_at(lk, b):
@@ -191,7 +191,7 @@ def doc(folder, key_of=lambda lk: "", drafts=None, draft_errors=(), examples=Non
                 e["v"], e["start"] = key_of(lk) if lk else "", opens_at(lk, b)
                 e["clear_on"] = e["clear"] != "off" and trees_mod.has_lights(e["tree"])
                 if e["own"]:
-                    e["own"] = own.get("line", "own lights {words}").replace("{words}", e["own"])
+                    e["own"] = own.get("line", "built-in lights {words}").replace("{words}", e["own"])
         times = [s["time"] for s in slots]
         about = ("%s to %s." % (times[0], times[-1]) if times else "No program reads that day.")
         if day_b.get("about"):

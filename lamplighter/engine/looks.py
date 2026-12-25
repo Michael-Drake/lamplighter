@@ -16,7 +16,7 @@ The parts, one job each:
     look_numbers    each look's number (settings/looks.json), checked and given
     library         LOOKS, TEST_CARDS (settings/looks.json), find (by name or number), approved, load / refresh
     streams         stream-only looks and what to stream for a look
-    clear_lights    the trees' own clear-light modes
+    clear_lights    the trees' built-in lights' modes
     drafts          the styles a look entry may name, and parsing an entry (a draft or a library look)
     night           which night it is
 

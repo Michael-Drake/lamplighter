@@ -70,7 +70,7 @@ class Strings(unittest.TestCase):
 
 
 class Pairings(unittest.TestCase):
-    """Looks that differ only in how they move go with the same modes of a tree's own lights."""
+    """Looks that differ only in how they move go with the same modes of a tree's built-in lights."""
     ALIKE = (("Candle Strings", ("Candle Strings Blink", "Candle Blink")),
              ("Warm Mix", ("Warm All Blink",)),
              ("Classic 6 Alt", ("Warm Shuffle",)),

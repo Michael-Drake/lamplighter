@@ -42,8 +42,8 @@ class Tree(object):
         self.look = None
         self.wave = None          # the transition bringing `look` in (waves.Wave), while it runs
         self.ask = None           # (look, type): the transition a pick asked for, until its cue is made
-        self.own = None           # the own-lights value /state gives now (a Setting's clear)
-        self.own_kept = None      # (Setting, value): what the own lights went back to after a base
+        self.own = None           # the built-in lights' value /state gives now (a Setting's clear)
+        self.own_kept = None      # (Setting, value): what the built-in lights went back to after a base
         self.override = None      # (Setting, slot key): a person's pick or on, until the next slot
         self.off = False          # an off by hand: until the next program day
         self.off_since = None     # datetime the off was made (offs.json): its end is worked out from it

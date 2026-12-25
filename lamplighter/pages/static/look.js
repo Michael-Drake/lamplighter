@@ -377,7 +377,7 @@ function build() {                         // the whole form, from `entry`
     });
   }
   const cl = select(styles.clear_lights, entry.clear_lights || "either"); cl.addEventListener("change", function () { entry.clear_lights = cl.value; state(); });
-  when.appendChild(field("The tree’s built-in lights", cl, "For a tree with lights of its own besides the string."));
+  when.appendChild(field("The tree’s built-in lights", cl, "For a tree that has some, besides the string."));
   const no = el("textarea"); no.rows = 2; no.maxLength = styles.note_max; no.value = entry.note || ""; no.addEventListener("input", function () { if (no.value.trim()) entry.note = no.value; else delete entry.note; state(); });
   when.appendChild(field("Note", no, "Any words you like. The Light Book shows them."));
 

@@ -243,7 +243,7 @@ class Library(object):
         return lk, [fr[i % len(fr)] for i in range(n)]
 
     def transition(self, frm, to, tree=None, tried=None):
-        """(frames blob, Cfg, [[frame, own lights]]) for the change from look `frm` to `to` on `tree`.
+        """(frames blob, Cfg, [[frame, built-in lights]]) for the change from look `frm` to `to` on `tree`.
         `tried`: {setting: text} in place of the file's. KeyError names a look there is not; ValueError a
         bad setting."""
         st = lib.get_string(tree or first_tree())

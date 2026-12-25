@@ -1,11 +1,11 @@
 {
- "note": "The Light Book's words and order. The rest of the page comes from the other settings files, so nothing here repeats a look's own details. styles: a row for each style, with the look (or an example entry, written like a draft) that its picture plays. saved.groups: the groups of saved looks, in order; a kept look in no group is shown under saved.new_group, and a tried look in no group is named in saved.tried_line. clear_words: what a look asks of the tree's own lights, in plain words. own_words: what a tree's own lights are doing in the day's captions, with different words for every mode. open_minutes: how far into the show the picture opens for a look that starts empty and fills up as it plays, at most 25.",
+ "note": "The Light Book's words and order. The rest of the page comes from the other settings files, so nothing here repeats a look's own details. styles: a row for each style, with the look (or an example entry, written like a draft) that its picture plays. saved.groups: the groups of saved looks, in order; a kept look in no group is shown under saved.new_group, and a tried look in no group is named in saved.tried_line. clear_words: what a look asks of the tree's built-in lights, in plain words. own_words: what a tree's built-in lights are doing in the day's captions, with different words for every mode. open_minutes: how far into the show the picture opens for a look that starts empty and fills up as it plays, at most 25.",
  "title": "Light Book",
  "intro": "All your trees share this one library. A *style* is how the lights behave. A *look* is a style plus colors and settings. To make a new look, start from a style and some colors, like \"Twist in red and green\" or \"Glow in blues\". Each entry plays the look's real frames on a drawing of the tree and a strip of its bulbs; screen colors are close, not exact.",
  "day": {
   "heading": "A day on the trees",
   "sub": "The trees change through the day on a schedule. Sometimes they all show the same look, in step; at other times each tree has its own. You can put any look on a tree at any time.",
-  "about": "Every day is different: the looks and their times change from day to day. The evening ends with Classic Strings on every tree, with the trees' own lights off.",
+  "about": "Every day is different: the looks and their times change from day to day. The evening ends with Classic Strings on every tree, with the trees' built-in lights off.",
   "staples": "Staples on the {tree}, played a little more often: {looks}.",
   "staples_only": "Only staples on the {tree} from {time}.",
   "today": "Today",
@@ -162,7 +162,7 @@
  },
  "saved": {
   "heading": "Saved looks",
-  "sub": "Every look in the library. \"Clear lights\" is what the tree's own built-in lights should do under the look. The big number belongs to the look and never changes, so you can use it in place of the name.",
+  "sub": "Every look in the library. Each says what a tree's built-in lights do under it. The big number belongs to the look and never changes, so you can use it in place of the name.",
   "groups": [
    {
     "name": "Classic",
@@ -342,7 +342,7 @@
  },
  "open_minutes": 20,
  "own_words": {
-  "line": "own lights {words}",
+  "line": "built-in lights {words}",
   "": "as they were",
   "on": "on",
   "off": "off",

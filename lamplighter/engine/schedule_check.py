@@ -18,7 +18,7 @@ What suits a tree is settings; this code only measures and checks:
 - SEASONS (seasons.json): named date spans, each end a month-day or the nth weekday of a month plus
   days. A look's entry may carry "season": a program day outside it fails; and "skips": a program day
   inside one of those fails. An untagged look plays in any season.
-The own-light modes are a pairing rule in rules.json (rules.py), checked with the program.
+The built-in lights' modes are a pairing rule in rules.json (rules.py), checked with the program.
 
 A makeup is cached per look, settings and tree in the player root's color-measure.json: the key
 is a digest of the look's entry, colors.json and the tree's entry, so a retuned color or family

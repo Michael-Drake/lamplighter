@@ -17,7 +17,7 @@ Everything can be tried in the demo first, where nothing is kept.
 
 - **Kept** looks join the schedule. A **draft** plays only when you press its button.
 - **Season** makes a look play only then. **Leave it out in** does the opposite. See [Seasons](seasons.md).
-- **The tree's built-in lights** matters only for a tree with lights of its own. See [Pairing rules](pairing-rules.md).
+- **The tree's built-in lights** matters only for a tree that has some. See [Pairing rules](pairing-rules.md).
 
 ## Good to know
 

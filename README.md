@@ -63,14 +63,16 @@ Repositories, press **Add** and paste `https://github.com/duckin-alabcoat/lampli
 
 1. Lamplighter lists the strings it finds. If yours is not there, which is usual with Docker, type its address and press
    **Look there**. The Twinkly app shows the address in the string's device details.
-2. Change the tree's name if you like, and press **Start the lights**.
+2. With more than one string found, tick yours: a neighbor's can answer too, so none is ticked for you.
+3. Change the tree's name if you like, and press **Start the lights**.
 
 The first look plays within a minute or so. At night the schedule has the trees off; **Turn it on now** lights yours anyway.
 
-**Built-in lights.** If the tree has lights of its own on a plug or a light that Home Assistant knows, they can follow the
-looks: on with some, off with others, and the day in the Light Book says which. With the add-on, choose them under the tree's
-name before you start. Later, or with Docker, press **See your trees**, then **Settings** at the top of Lamplighter's own
-page, and choose them under Trees; Docker first needs connecting there, under Home Assistant.
+**Built-in lights.** If the tree came with lights on it, and Home Assistant knows their plug or light, they can follow the
+looks: on with some, off with others. Under each tree the pages say whether they are on or off now, and the day in the Light
+Book says it for the whole day. With the add-on, choose them under the tree's name before you start. Later, or with Docker,
+press **See your trees**, then **Settings** at the top of Lamplighter's own page, and choose them under Trees; Docker first
+needs connecting there, under Home Assistant.
 
 **One app at a time.** A string listens to one program. If Home Assistant has the Twinkly integration for these strings
 (Settings, Devices & services), turn it off there, and any timer in the Twinkly app, or the lights freeze and jump.

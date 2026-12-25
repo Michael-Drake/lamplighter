@@ -31,7 +31,7 @@ WIDTH = (1, 200)           # thickness and gap, in rings
 TOTAL_MAX_S = 120          # the longest a whole transition may take, last ring included
 EDGES = ("plain", "ring")
 OWN_CLEAR = "steady-warm-white"      # what base_own_lights "clear" means (plain on where there are no modes)
-OWN_DWELL_S = 6.0          # the shortest time worth switching a tree's own lights for
+OWN_DWELL_S = 6.0          # the shortest time worth switching a tree's built-in lights for
 OLD, NEW, BASE, RING = "old", "new", "base", "ring"
 BUILT_IN = {"white": named_colors.WHITE, "candle": named_colors.CLEAR_MATCH}
 
@@ -216,7 +216,7 @@ def shown(cfg, tick, ring):
 
 
 def middle(cfg, what):
-    """The first tick at which the middle ring shows `what` (BASE or NEW): when the tree's own lights
+    """The first tick at which the middle ring shows `what` (BASE or NEW): when the tree's built-in lights
     follow. None when this transition never shows it."""
     before = 0
     for name, deep in layers(cfg):
@@ -230,7 +230,7 @@ def middle(cfg, what):
 
 
 def own_steps(cfg):
-    """(the tick the tree's own lights go to base_own_lights or None, the tick they go to the new
+    """(the tick the tree's built-in lights go to base_own_lights or None, the tick they go to the new
     show's). None when the base is at the middle too briefly for Home Assistant to do both."""
     base, new = middle(cfg, BASE), middle(cfg, NEW)
     return (base if base is not None and new - base >= OWN_DWELL_S * FPS else None), new

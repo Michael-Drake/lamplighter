@@ -6,7 +6,7 @@ in red on dark, dense). THE LOOKS ARE SETTINGS: one entry each in settings/looks
 
 An entry's status: "kept" means the user approved it (approved True); "tried" is in the library but not
 approved; "test card" exists to check what a string renders; "draft" is a look on trial (drafts_of(),
-never in LOOKS). clear_lights is what the tree's own clear lights should be doing under it: "on", "off",
+never in LOOKS). clear_lights is what the tree's built-in lights should be doing under it: "on", "off",
 "either", or one of clear_lights.CLEAR_MODES (on, in that built-in mode). Twinkly movie names are at most
 15 characters (16+ gets HTTP 400); a streamed look is never a movie, so its name may be longer. A kept
 look of the starter set never changes: its frames are frozen by digest in tests/frames.json, so a new idea

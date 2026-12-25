@@ -1,5 +1,5 @@
 // Built-in lights: the pairing rules (engine/rules.py), said in plain sentences made from their data, and changed through
-// ticks; what a tree's own lights prefer; and which looks count as which kind.
+// ticks; what a tree's built-in lights prefer; and which looks count as which kind.
 import { el, change, now, sure, field, select } from "./common.js";
 import { original, saveItem, stateOf, valueOf } from "./settings-common.js";
 import { button, first, form, heading, join, kept, listed, pickLooks, redraw, same, ticks, trees, values } from "./settings-parts.js";
@@ -22,7 +22,7 @@ function many(v) { return Array.isArray(v) ? v : v == null ? [] : [v]; }
 
 export function build(section, data) {
   latest = data; markers = new Map(); kindMarks = new Map();
-  section.appendChild(el("p", "sub", "Some trees come with lights of their own, besides the Twinkly string. These rules say which looks go with them, and matter only for a tree whose built-in lights Lamplighter controls."));
+  section.appendChild(el("p", "sub", "Some trees come with built-in lights, besides the Twinkly string. These rules say which looks go with them, and matter only for a tree whose built-in lights Lamplighter controls."));
   about = el("p", "parts-lead"); section.appendChild(about);
 
   heading(section, "Rules", "A look may always play with the built-in lights off.");

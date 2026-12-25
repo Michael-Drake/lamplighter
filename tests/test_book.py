@@ -21,7 +21,7 @@ def one(look, clear):
     return {"look": look, "clear": clear}
 
 
-# A program with every kind of slot: all trees alike, each its own, own lights in a mode, and all off.
+# A program with every kind of slot: all trees alike, each its own, built-in lights in a mode, and all off.
 A_DAY = {"slots": [
     {"at": "08:00", "all": one("Gold Glow", "off")},
     {"at": "09:00", "all": one("Classic 4", "steady-multi")},
@@ -108,7 +108,7 @@ class TheDay(unittest.TestCase):
 
     def test_every_slot_says_what_the_player_resolves_wherever_the_settings_are(self):
         """The book reads a settings folder of any name, the player <root>/settings: the same pairing rules
-        decide the trees' own lights in both."""
+        decide the trees' built-in lights in both."""
         d = tempfile.mkdtemp()
         try:
             copy, root = os.path.join(d, "elsewhere", "copy"), os.path.join(d, "player")
@@ -142,7 +142,7 @@ class TheDay(unittest.TestCase):
 
     def test_the_caption_line_and_the_starters_words(self):
         slot = book_doc(day=datetime.date(2037, 12, 15))["day"]["slots"][0]
-        self.assertTrue(all(e["own"].startswith("own lights ") for e in slot["trees"]), slot)
+        self.assertTrue(all(e["own"].startswith("built-in lights ") for e in slot["trees"]), slot)
         self.assertNotIn("own", slot)                              # no separate line for the slot
         self.assertEqual(book.own_words({}), table())              # a folder that names none: the starter's
         self.assertEqual(book.own_words({"own_words": {"on": "lit"}})["on"], "lit")
@@ -245,7 +245,7 @@ class EveryLookIsInTheBook(unittest.TestCase):
             d = book_doc(folder)
             last = d["saved"]["groups"][-1]                         # a kept look in no group still shows
             self.assertEqual(last["name"], "New looks")
-            self.assertEqual((last["looks"][-1]["name"], last["looks"][-1]["pill"]), ("Brand New", "Clear lights on"))
+            self.assertEqual((last["looks"][-1]["name"], last["looks"][-1]["pill"]), ("Brand New", "Built-in lights on"))
             self.assertEqual(d["saved"]["tried"], "Tried and not kept: %d Not Kept." % library.number_of("Not Kept"))
             self.assertEqual([(r["name"], r["status"]) for r in d["drafts"]["looks"]], [("On Trial", "draft")])
             self.assertIn("On Trial", book.every_name(viewer.Library(settings_dir=folder).book()))

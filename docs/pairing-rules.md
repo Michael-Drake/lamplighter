@@ -1,6 +1,6 @@
 # Pairing rules
 
-Many artificial trees come with lights of their own, besides the string you add. If you name them, Lamplighter turns them on
+Many artificial trees come with built-in lights, besides the string you add. If you name them, Lamplighter turns them on
 and off, or changes their mode, to go with each look. The pairing rules say what goes with what. Without built-in lights, or
 with ones you did not name, they change nothing.
 

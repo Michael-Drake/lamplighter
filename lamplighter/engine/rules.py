@@ -1,4 +1,4 @@
-"""The pairing-rules framework: which of the tree's own clear-light modes may go with which look.
+"""The pairing-rules framework: which of the tree's built-in lights' modes may go with which look.
 
     python3 -m lamplighter.engine.rules [--file PATH]                 print the rules and every look's tags
     python3 -m lamplighter.engine.rules [--file PATH] "<Look>" MODE   is this pair allowed? (exit 1 if not, naming the rule)
@@ -14,15 +14,15 @@ A look has a tag when its own entry lists it ("tags" in settings/looks.json, a l
 draft's), or when the tag names it in "looks", or (drafts only) when the draft's own colors number lo..hi
 ("color_count"): a draft that does not name a counted tag gets it from its colors. The rule forms:
     "never": [modes]                          these modes are never used
-    "if_tag": [tags], "modes": [modes]        a look with any of these tags: the tree only in these modes
-    "if_mode": [modes], "tags": [tags]        the tree in any of these modes: only a look with one of these tags
-    "off_only": [tags]                        a look with any of these tags: the tree's lights only off (not
-                                              "on", not any mode); a slot or pick that leaves the clear lights
+    "if_tag": [tags], "modes": [modes]        a look with any of these tags: the built-in lights only in these modes
+    "if_mode": [modes], "tags": [tags]        the built-in lights in any of these modes: only a look with one of these tags
+    "off_only": [tags]                        a look with any of these tags: the built-in lights only off (not
+                                              "on", not any mode); a slot or pick that leaves the built-in lights
                                               alone turns them off instead (the player asks off_only())
     "keep_out": [looks], "tag": tag           these looks never have this tag: the file is refused if the tag
                                               lists one, and a draft of that name never gets it
     "note": "..."                             recorded, not checked (a rule that needs no check)
-Apart from off_only, only a clear-light MODE is checked: "on", "off" and leaving the clear lights
+Apart from off_only, only a MODE of the built-in lights is checked: "on", "off" and leaving the built-in lights
 alone are always allowed.
 """
 import json, os, re, sys
@@ -160,7 +160,7 @@ class Rules(object):
         return None
 
     def check(self, name, mode):
-        """None if `name` may play over the clear lights in `mode`; else "rule <id> (<date>: "<said>"):
+        """None if `name` may play over the built-in lights in `mode`; else "rule <id> (<date>: "<said>"):
         <what broke it>". "off" and None (leave them) always pass; "on" fails only an off_only rule."""
         if mode is None or mode == OFF:
             return None
@@ -168,17 +168,17 @@ class Rules(object):
         for r in self.rules:
             why = None
             if r["form"] == "off_only" and tags & r["tags"]:
-                why = "%s is %s: the tree's lights only off, not %s" % (
+                why = "%s is %s: the built-in lights only off, not %s" % (
                     name, "/".join(sorted(tags & r["tags"])), mode)
             elif mode not in looks.CLEAR_MODES:
                 continue
             elif r["form"] == "never" and mode in r["modes"]:
-                why = "the tree's %s mode is never used" % mode
+                why = "the built-in lights' %s mode is never used" % mode
             elif r["form"] == "if_tag" and tags & r["tags"] and mode not in r["modes"]:
-                why = "%s is %s: the tree only in %s, not %s" % (
+                why = "%s is %s: the built-in lights only in %s, not %s" % (
                     name, "/".join(sorted(tags & r["tags"])), ", ".join(sorted(r["modes"])), mode)
             elif r["form"] == "if_mode" and mode in r["modes"] and not tags & r["tags"]:
-                why = "over the tree's %s mode only a look tagged %s; %s is %s" % (
+                why = "over the built-in lights' %s mode only a look tagged %s; %s is %s" % (
                     mode, " or ".join(sorted(r["tags"])), name, "/".join(sorted(tags)) or "untagged")
             if why:
                 return 'rule %s (%s: "%s"): %s' % (r["id"], r["date"], r["said"], why)

@@ -80,7 +80,7 @@ function row(t) {
   return r;
 }
 
-// The tree's own built-in lights: which, from Home Assistant's list, and which of their modes is which.
+// The tree's built-in lights: which, from Home Assistant's list, and which of their modes is which.
 let known = [], was = null;                  // the lights to pick from; whether Home Assistant was there at the last look
 function ownLights(name) {
   const box = el("div", "tree-own"), pick = empty(), modes = el("details"), told = el("p", "note"), why = el("p", "bad");

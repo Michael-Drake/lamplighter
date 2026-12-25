@@ -253,7 +253,7 @@ class WhilePlaying(Trees):
         with urllib.request.urlopen(urllib.request.Request(url, data=b"", method="POST"), timeout=30) as r:
             self.assertEqual(r.status, 200)
         self.assertTrue(wait_for(lambda: self.tree("second")["look"] == "Red Blue"))
-        self.assertIsNone(self.tree("second")["clear"])                  # it has no lights of its own to set
+        self.assertIsNone(self.tree("second")["clear"])                  # it has no built-in lights to set
 
     def test_a_string_changed_for_another(self):
         self.assertTrue(self.on("sapin", "second"), self.player.state())

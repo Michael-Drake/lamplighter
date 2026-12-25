@@ -30,7 +30,7 @@ from lamplighter.engine.styles.twist import candy_twist, harvest_twist, swirl
 from lamplighter.engine.trees import FPS
 
 # A look: a name, how to build its frames, whether it is kept (approved),
-# what the tree's own clear lights do under it, its style's label, and a note.
+# what the tree's built-in lights do under it, its style's label, and a note.
 Look = collections.namedtuple("Look", "name build approved clear_lights style note")
 
 # The named colors and palettes a setting may use by name (settings/colors.json; library.load sets
@@ -390,7 +390,7 @@ def entry_look(d, taken=(), library=False, under=None):
         beneath = _look_under(over, under) if over is not None else None
     clear = d.get("clear_lights", beneath.clear_lights if beneath else "either")
     if clear not in CLEAR_LIGHTS:
-        raise ValueError("clear_lights: on, off, either, or a clear-light mode (%s)" % ", ".join(CLEAR_MODES))
+        raise ValueError("clear_lights: on, off, either, or a mode of the built-in lights (%s)" % ", ".join(CLEAR_MODES))
     note = d.get("note", "")
     if not isinstance(note, str):
         raise ValueError("note: text")

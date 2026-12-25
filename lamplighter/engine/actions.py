@@ -48,7 +48,7 @@ class Actions(object):
     def act(self, tree, action, look=None, clear=None, transition=None):
         """on | off | pick (look) | hold [look] | staples | program; tree "all" takes staples and program.
         staples: only the tree's staples (days.json) for the rest of the day. clear (pick, hold): the
-        tree's own clear lights with the look ("on", "off" or a clear-light mode), checked by the
+        tree's built-in lights with the look ("on", "off" or a mode of the built-in lights), checked by the
         pairing rules like a program slot; without it the look's own clear_lights when that names one
         mode or off, else the mode the schedule pairs the look with (own_lights_for). transition
         (pick): 1, 2 or 3, the transition it comes in with, whatever the settings say. Returns the
@@ -191,7 +191,7 @@ class Actions(object):
         """On: a tree that starts from off picks up the schedule unless a person asked for something
         else (a hold). A hold and "only the staples" outlast the off; a pick, a change in the Twinkly
         app and a failed render do not. When the slot says off, the tree plays the schedule's look for
-        today (schedule_look), with that slot's clear lights and brightness, until the next slot.
+        today (schedule_look), with that slot's built-in lights and brightness, until the next slot.
         Never the last look streamed."""
         t.off = False
         t.override = t.manual = t.failed = None

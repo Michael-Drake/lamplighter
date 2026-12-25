@@ -1,5 +1,5 @@
 {
- "note": "The pairing rules: which modes of a tree's own built-in lights may go with which look. The rules are data: edit this file to change them. A look gets a tag from its entry in looks.json, from a tag's \"looks\" list here, or, for a draft, from how many colors it uses (\"color_count\"). \"said\" is the reason for a rule, shown when the rule refuses a pair.",
+ "note": "The pairing rules: which modes of a tree's built-in lights may go with which look. The rules are data: edit this file to change them. A look gets a tag from its entry in looks.json, from a tag's \"looks\" list here, or, for a draft, from how many colors it uses (\"color_count\"). \"said\" is the reason for a rule, shown when the rule refuses a pair.",
  "tags": {
   "multi": {
    "said": "Looks in three or more colors. A draft with that many colors counts too.",
@@ -32,7 +32,7 @@
    "said": "Red mixed with white and nothing else."
   },
   "red-on-multi": {
-   "said": "Solid red that is bright enough to hold its own over multicolor tree lights.",
+   "said": "Solid red that is bright enough to hold its own over multicolor built-in lights.",
    "looks": [
     "All Red"
    ]
@@ -42,7 +42,7 @@
   {
    "id": "pair-1",
    "date": "2026-01-01",
-   "said": "Multicolor tree lights lean blue and pink, which muddies most plain colors, so only multicolor looks, gold looks and solid red go over them.",
+   "said": "Multicolor built-in lights lean blue and pink, which muddies most plain colors, so only multicolor looks, gold looks and solid red go over them.",
    "if_mode": [
     "steady-multi",
     "slow-fade-multi"
@@ -81,7 +81,7 @@
   {
    "id": "pair-4",
    "date": "2026-01-01",
-   "said": "Any look may play with the tree's own lights off.",
+   "said": "Any look may play with the tree's built-in lights off.",
    "note": "Nothing to check: \"off\" is always allowed."
   },
   {
@@ -99,7 +99,7 @@
   {
    "id": "pair-6",
    "date": "2026-01-01",
-   "said": "Beside a tree's warm-white lights the white in a red and white look turns dingy, so these looks play with the tree's own lights off.",
+   "said": "Beside warm-white built-in lights the white in a red and white look turns dingy, so these looks play with the tree's built-in lights off.",
    "off_only": [
     "red-white"
    ]
@@ -107,7 +107,7 @@
   {
    "id": "own-1",
    "date": "2026-01-01",
-   "said": "A tree's own lights use only steady-multi, steady-warm-white or twinkle-warm-white, or plain on and off; the other modes distract from the look.",
+   "said": "A tree's built-in lights use only steady-multi, steady-warm-white or twinkle-warm-white, or plain on and off; the other modes distract from the look.",
    "never": [
     "slow-fade-warm-white",
     "slow-fade-multi",
