@@ -19,8 +19,8 @@ EVERYONE = "255.255.255.255"
 WAIT = 2.0             # s: answers are waited for this long, and asked for three times in it
 FOUND_MAX = 64         # the most strings one search reads
 NOTHING = ("No Twinkly string answered. Check that the strings are plugged in and on the same Wi-Fi network as Lamplighter. "
-           "You can always type a string's address: the Twinkly app shows it under the string's settings.")
-OFF = "Looking for strings is turned off. Type a string's address: the Twinkly app shows it under the string's settings."
+           "You can always type a string's address: the Twinkly app shows it in the string's device details.")
+OFF = "Looking for strings is turned off. Type a string's address: the Twinkly app shows it in the string's device details."
 
 
 def tidy(typed):

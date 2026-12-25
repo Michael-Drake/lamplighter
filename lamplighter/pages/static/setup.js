@@ -47,7 +47,7 @@ function homeAssistant(d) {                  // one plain line about it, and its
   if (is !== wasLinked) { wasLinked = is; if (is) lights(true).then(function (list) { toChoose = list; tellCards(); }); else { toChoose = []; tellCards(); } }
   q("home").hidden = false; q("home-link").hidden = is || !!h.addon;
   put(q("home-said"), is ? (h.state === "starting" || h.state === "ok" ? "Home Assistant is connected. Controls for your trees appear there by themselves." : h.said)
-    : h.state === "none" ? "Using Home Assistant? It is optional: connect it and controls for your trees appear there." : h.said);
+    : h.state === "none" ? "Using Home Assistant? It is optional: connect it to have controls for your trees there, and to use the trees’ built-in lights." : h.said);
 }
 
 function card(row, open) {
@@ -139,6 +139,7 @@ async function lookThere() {
     if (row.problem) throw new Error(row.problem);
     if (row.tree) throw new Error("That string is already the tree “" + row.tree + "”.");
     const c = take(found).added[0];
+    q("search").textContent = "";                          // "No string answered" is not so any more
     box.value = ""; q("address-label").textContent = "Another one? Type its address";
     c.name.focus({ preventScroll: true }); c.box.scrollIntoView({ block: "nearest" });
     return true;

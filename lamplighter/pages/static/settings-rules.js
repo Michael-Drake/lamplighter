@@ -49,7 +49,7 @@ export function build(section, data) {
 export function update(data) {
   latest = data;
   const with_ = trees(data).filter(function (t) { return t.clear_entity; }).map(function (t) { return t.label; });
-  const line = !trees(data).length || data.trees.example || !with_.length ? "This is not set up for any of your trees, so the rules change nothing yet." :
+  const line = !trees(data).length || data.trees.example || !with_.length ? "None of your trees has built-in lights chosen, so the rules change nothing yet. They are chosen under Trees, once Home Assistant is connected." :
     "Set up for " + join(with_) + (with_.length < trees(data).length ? ". The rules change nothing on your other trees." : ".");
   if (about.textContent !== line) about.textContent = line;
   drawRules(); drawModes(); drawKinds(); plain.update(data);

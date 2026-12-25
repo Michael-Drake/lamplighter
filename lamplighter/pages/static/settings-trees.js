@@ -108,7 +108,7 @@ function ownLights(name) {
     const have = e.clear_modes && typeof e.clear_modes === "object" ? e.clear_modes : e.clear_modes === true && light ? light.match : {};
     if (document.activeElement !== pick) fill(pick, known, e.clear_entity);
     choice.hidden = !there && !e.clear_entity; pick.disabled = !there;
-    put(told, there ? "" : e.clear_entity ? "Home Assistant is not there just now, so this cannot be changed." : "Built-in lights can follow the looks when Home Assistant is connected. It is optional.");
+    put(told, there ? "" : e.clear_entity ? "Home Assistant is not there just now, so this cannot be changed." : "A light or plug of Home Assistant can follow the looks as this tree\u2019s built-in lights. Connect it first, under Home Assistant on this page.");
     told.hidden = !told.textContent;
     const names = light ? light.modes : [];
     modes.hidden = !there || !e.clear_entity || !names.length;
