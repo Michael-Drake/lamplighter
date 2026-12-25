@@ -15,11 +15,11 @@ class Gone(OSError):
 
 
 class NotHere(Gone):
-    """Something answered, and it is no WebSocket."""
+    """Something answered, and it is no WebSocket. `where`: the address it sends its callers to, if it does."""
 
-    def __init__(self, status):
+    def __init__(self, status, where=None):
         super().__init__("answered with status %s" % status)
-        self.status = status
+        self.status, self.where = status, where if status in ("301", "302", "307", "308") else None
 
 
 class WebSocket(object):
@@ -50,7 +50,7 @@ class WebSocket(object):
         said = dict((k.strip().lower(), v.strip()) for k, _, v in (x.partition(":") for x in lines[1:]))
         status = (lines[0].split(" ") + ["", ""])[1]
         if status != "101" or said.get("sec-websocket-accept") != base64.b64encode(hashlib.sha1(key + MAGIC).digest()).decode():
-            raise NotHere(status)
+            raise NotHere(status, said.get("location"))
 
     def _more(self, wait):
         """Read what has come, waiting up to `wait` seconds. False: nothing did."""

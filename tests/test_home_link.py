@@ -1,5 +1,5 @@
 """The link to Home Assistant, with a pretend one over real sockets (lamplighter/homeassistant/pretend.py) and the real program."""
-import json, os, stat, threading, time, unittest, urllib.error, urllib.request
+import http.server, json, os, socket, stat, threading, time, unittest, urllib.error, urllib.request
 from unittest import mock
 
 from lamplighter.engine import edits, log
@@ -247,6 +247,69 @@ class ComingAndGoing(Linked):
             got = self.ask("homeassistant/connect", address=address, token=token)
             self.assertIn(words, got.get("error", ""))
         self.assertFalse(os.path.exists(os.path.join(self.home.root, account.FILE)))
+
+
+class Moved(Linked):
+    """A newer Home Assistant listens on port 80. Port 8123 sends its callers there for a while, and then is closed."""
+
+    def test_an_address_without_a_port_is_tried_at_both(self):
+        for typed, want in (("homeassistant.local", [8123, 80]), ("http://192.0.2.5/", [8123, 80]), ("192.0.2.5:8123", [8123]),
+                            ("http://192.0.2.5:80", [80]), ("[2001:db8::5]", [8123, 80])):
+            self.assertEqual([int(w.rpartition(":")[2]) for w in account.ways(typed)], want, typed)
+        self.assertEqual(account.ways("https://ha.example.com"), ["https://ha.example.com"])
+        with mock.patch.object(account, "ways", return_value=["http://127.0.0.1:1", self.ha.address]):
+            self.assertNotIn("error", self.ask("homeassistant/connect", address="127.0.0.1", token=TOKEN))
+        self.is_state("ok")
+        self.assertEqual(account.load(self.home.root, {}).address, self.ha.address)
+
+    def test_what_a_container_cannot_reach_is_explained(self):
+        self.assertIn("is the container itself", self.ask("homeassistant/connect", address="localhost:1", token=TOKEN).get("error", ""))
+        self.assertIn("address in numbers", client.why(socket.gaierror(8, "no such name"), "homeassistant.local"))
+
+    def sends_to(self, where):
+        """The address of a server that sends every caller to `where`; {path} is what was asked for."""
+        class H(http.server.BaseHTTPRequestHandler):
+            def do_GET(self):
+                self.send_response(307)
+                self.send_header("Location", where.format(path=self.path))
+                self.send_header("Content-Length", "0")
+                self.end_headers()
+
+            def log_message(self, *a):
+                pass
+        srv = http.server.ThreadingHTTPServer(("127.0.0.1", 0), H)
+        threading.Thread(target=srv.serve_forever, args=(0.05,), daemon=True).start()
+        self.addCleanup(srv.server_close)
+        self.addCleanup(srv.shutdown)
+        return "http://127.0.0.1:%d" % srv.server_address[1]
+
+    def test_the_old_address_still_signs_in_and_the_new_one_is_kept(self):
+        got = self.ask("homeassistant/connect", address=self.sends_to(self.ha.address + "{path}"), token=TOKEN)
+        self.assertNotIn("error", got)
+        self.is_state("ok")
+        self.assertEqual(account.load(self.home.root, {}).address, self.ha.address)
+
+    def test_one_that_moves_later_is_found_too(self):
+        self.connect()
+        self.is_state("ok")
+        old = account.Account(self.sends_to(self.ha.address + "{path}"), TOKEN)
+        account.save(self.home.root, old)
+        self.home.homeassistant._use(old)
+        self.is_state("ok")
+        self.assertEqual(account.load(self.home.root, {}).address, self.ha.address)
+
+    def test_the_token_is_not_taken_to_another_host(self):
+        there = self.ha.address.replace("127.0.0.1", "localhost")
+        for where in (there + "{path}", "ftp://127.0.0.1/api/websocket", self.ha.address + "/elsewhere",
+                      "http://127.0.0.1:x/api/websocket"):
+            before = self.ha.sign_ins
+            got = self.ask("homeassistant/connect", address=self.sends_to(where), token=TOKEN)
+            self.assertIn("it is not Home Assistant", got.get("error", ""), where)
+            self.assertEqual(self.ha.sign_ins, before)
+        safe = account.Account("https://example.com", TOKEN)
+        self.assertIsNone(account.moved(safe, "http://example.com/api/websocket"))
+        self.assertEqual(account.moved(account.Account("http://example.com:8123", TOKEN), "https://example.com/api/websocket").address,
+                         "https://example.com:443")
 
 
 class TheToken(Linked):

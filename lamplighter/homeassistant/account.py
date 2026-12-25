@@ -33,11 +33,11 @@ class Account(object):
 def tidy(address):
     """A typed address as http://host:port. ValueError says what is wrong with it."""
     if not isinstance(address, str) or not address.strip():
-        raise ValueError("Type the address you open Home Assistant at, like http://homeassistant.local:8123.")
+        raise ValueError("Type the address you open Home Assistant at, like http://homeassistant.local.")
     text = address.strip()
     if "://" not in text:
         text = "http://" + text
-    wrong = ValueError("That is not an address. It looks like http://homeassistant.local:8123.")
+    wrong = ValueError("That is not an address. It looks like http://homeassistant.local.")
     try:
         u = urllib.parse.urlsplit(text)
         host, port = u.hostname, u.port
@@ -49,6 +49,30 @@ def tidy(address):
         port = 443 if u.scheme == "https" else PORT
     host = "[%s]" % host if ":" in host else host
     return "%s://%s%s" % (u.scheme, host, "" if u.scheme == "https" and port == 443 else ":%d" % port)
+
+
+def ways(address):
+    """The addresses a typed one can mean. Home Assistant listens on port 8123, or on 80 when it was installed new since
+    late 2026: without a port, both are tried."""
+    first, text = tidy(address), address.strip()
+    given = urllib.parse.urlsplit(text if "://" in text else "http://" + text).port
+    return [first] if given or first.startswith("https:") else [first, first[:first.rindex(":")] + ":80"]
+
+
+def moved(account, where):
+    """The same Home Assistant at the address it sends its callers to, or None. Newer ones listen on port 80 and only send
+    callers of port 8123 there. The token goes to the host a person typed and no other, and never from https back to http."""
+    try:
+        u = urllib.parse.urlsplit(where or "")
+        host, port = u.hostname, u.port or (443 if u.scheme == "https" else 80)
+    except ValueError:
+        return None
+    end = "/api/websocket"
+    if (account.addon or host != account.host or u.scheme not in ("http", "https") or not u.path.endswith(end)
+            or (account.tls and u.scheme == "http")):
+        return None
+    host = "[%s]" % host if ":" in host else host
+    return Account("%s://%s:%d%s" % (u.scheme, host, port, u.path[:-len(end)]), account.token)
 
 
 def tidy_token(token):

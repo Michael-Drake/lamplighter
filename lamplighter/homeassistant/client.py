@@ -5,7 +5,7 @@
 
 One thread uses a Client. What Home Assistant sends by itself waits in `events` while an answer is waited for.
 """
-import collections, http.client, json, ssl, time, urllib.parse
+import collections, http.client, json, socket, ssl, time, urllib.parse
 
 from lamplighter.homeassistant.websocket import Gone, WebSocket
 
@@ -140,8 +140,8 @@ class Client(object):
             self.http.close()
 
 
-def why(e):
-    """What a failure to connect means, in a sentence for the person who typed the address."""
+def why(e, host=""):
+    """What a failure to connect means, in a sentence or two for the person who typed the address of that host."""
     if isinstance(e, Refused):
         return "Home Assistant did not accept that token. Make a new one there and paste it here."
     if isinstance(e, ssl.SSLCertVerificationError):
@@ -150,4 +150,10 @@ def why(e):
         return "That address does not speak https. Try it with http:// in front."
     if getattr(e, "status", None) is not None or "not Home Assistant" in str(e):
         return "Something answered at that address, but it is not Home Assistant."
+    if host == "localhost" or host.startswith("127."):
+        return ("Home Assistant did not answer at that address. In a container, %s is the container itself: type the address that "
+                "Home Assistant has at home, in numbers." % host)
+    if isinstance(e, socket.gaierror):
+        return ("Lamplighter does not find the name %s. Type Home Assistant's address in numbers, like 192.0.2.10. Home Assistant "
+                "shows it under Settings, System, Network." % host)
     return "Home Assistant did not answer at that address."

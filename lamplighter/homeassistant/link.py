@@ -16,6 +16,7 @@ from lamplighter.homeassistant import account as accounts
 from lamplighter.homeassistant import lights
 from lamplighter.homeassistant.client import Client, Failed, Refused, why
 from lamplighter.homeassistant.controls import Controls
+from lamplighter.homeassistant.websocket import NotHere
 
 LOOK_S = 0.5           # s between looks at what the trees do
 AWAY_S = (2, 3, 5, 10, 20, 30, 60)
@@ -89,14 +90,32 @@ class Link(object):
         """Sign in with what a person typed, and keep it when that works. ValueError says why it does not."""
         if self.account is not None and self.account.addon:
             raise ValueError("As an add-on, Lamplighter is signed in by itself.")
-        typed = accounts.Account(accounts.tidy(address), accounts.tidy_token(token))
-        try:
-            self.make(typed).close()
-        except (Refused, OSError) as e:
-            raise ValueError(why(e)) from None
+        token, failed = accounts.tidy_token(token), None
+        for way in accounts.ways(address):
+            typed = accounts.Account(way, token)
+            try:
+                client, typed = self._reach(typed)
+                client.close()
+                break
+            except Refused as e:
+                raise ValueError(why(e)) from None
+            except OSError as e:
+                failed = failed or e
+        else:
+            raise ValueError(why(failed, typed.host)) from None
         with self.changing:
             accounts.save(self.root, typed)
             self._use(typed)
+
+    def _reach(self, account):
+        """(a connection, the account it goes by): the one asked for, or the same Home Assistant where it has moved to."""
+        try:
+            return self.make(account), account
+        except NotHere as e:
+            there = accounts.moved(account, e.where)
+            if there is None:
+                raise
+            return self.make(there), there
 
     def forget(self):
         """Take the controls out of Home Assistant and forget the token."""
@@ -180,8 +199,12 @@ class Link(object):
             self.jobs.pop(0)[1].set()
 
     def _session(self, account):
-        client = self.make(account)
+        client, there = self._reach(account)
         try:
+            with self.changing:
+                if there is not account and self.account is account:       # moved since the address was typed
+                    accounts.save(self.root, there)
+                    self.account = there
             while not self._over() and (client.call("get_config") or {}).get("state") not in (None, "RUNNING"):
                 self._say("starting")
                 self.wake.wait(STARTING_S)
