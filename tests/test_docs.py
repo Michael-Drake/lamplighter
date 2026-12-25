@@ -1,5 +1,5 @@
 """The README, the docs and their pictures: every link inside the project leads somewhere."""
-import os, re, struct, sys, unittest
+import hashlib, os, re, struct, sys, unittest
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.join(HERE, "tools"))
@@ -46,6 +46,14 @@ class Docs(unittest.TestCase):
                     self.assertIn(at, anchors(read(to)), "%s: %s" % (page, link))
                 count += 1
         self.assertGreater(count, 20)
+
+    def test_the_link_into_home_assistant_names_this_add_on(self):
+        """Home Assistant calls an add-on by its repository's address, hashed, and the add-on's own short name."""
+        address = re.search(r"(?m)^url: (.*)$", read("repository.yaml")).group(1)
+        slug = re.search(r"(?m)^slug: (.*)$", read("addon/config.yaml")).group(1)
+        name = "%s_%s" % (hashlib.sha1(address.lower().encode()).hexdigest()[:8], slug)
+        self.assertIn("(https://my.home-assistant.io/redirect/supervisor_addon/?addon=%s&repository_url=%s)" % (name, address),
+                      read("README.md"))
 
     def test_the_readme_has_its_parts_in_order(self):
         text = read("README.md")

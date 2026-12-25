@@ -14,6 +14,7 @@ The pages say what is wrong at the top, or beside the tree. This is what helps.
 | The hours are **wrong** | Check the time zone under Settings, The day. |
 | What you chose **in the Twinkly app** stays | Lamplighter leaves it until the schedule's next change. **Back to schedule** ends it now. |
 | Home Assistant **refuses the token** | Its owner has to be an administrator. Make a new one and type it under Settings, Home Assistant. |
+| Home Assistant **did not answer** at the address you typed | With Docker, use its address in numbers, not `localhost` or `homeassistant.local`. Home Assistant shows it under Settings, System, Network. |
 | **No controls** in Home Assistant | They are helpers: Settings, Devices & services, Helpers. The file `configuration.yaml` needs its line `default_config:`, which is there unless somebody took it out. |
 | The browser says the page **cannot be reached** from another device | Use the computer's address in numbers, with `:8790` after it. A firewall on that computer may have to let port 8790 in. |
 | Lamplighter does not answer to **a name you gave it** | Say the name when you start it: see [Who can open it](running.md#who-can-open-it). |

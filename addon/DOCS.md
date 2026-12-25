@@ -23,7 +23,10 @@ There is no password then. Never forward that port to the internet.
 ## Your data
 
 Your trees and everything you change are in the add-on's own storage, and part of Home Assistant's backups. An update
-leaves them alone. Uninstalling the add-on can remove them; Home Assistant asks.
+leaves them alone.
+
+To take Lamplighter away, first remove your trees, in Lamplighter under Settings, Trees: their controls go with them. Then
+uninstall the add-on, and let Home Assistant delete its data too.
 
 ## What it may do
 
