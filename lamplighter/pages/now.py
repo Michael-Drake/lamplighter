@@ -6,6 +6,7 @@ already: they take no lock of its, make no day and draw nothing.
 import json, struct, time
 
 from lamplighter.engine import edits, layer, library, looks, settings
+from lamplighter.homeassistant import lights
 from lamplighter.strings import find
 
 STALL_S = 5            # s without a tick after which the clock has stopped
@@ -51,8 +52,11 @@ def now(player):
     rows = [tree_row(t, max(tall) if tall and all(tall) else None) for t in trees]
     table = own_words(player.settings)
     staples = player.staple_trees
+    link = getattr(player, "homeassistant", None)
     for t, r in zip(trees, rows):
         r["clear_on"], r["own"] = own_lights(t, r["own"], table)
+        lit, r["built_in"] = lights.doing(t, link)
+        r["clear_on"] = r["clear_on"] if lit is None else lit       # the picture shows what is so, where that is known
         r["has_staples"] = t.name in staples
     problems = list(dict.fromkeys(player.all_problems()))
     if player.started and time.monotonic() - player.tick_at > STALL_S:

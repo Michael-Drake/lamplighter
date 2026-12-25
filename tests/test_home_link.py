@@ -1,5 +1,6 @@
 """The link to Home Assistant, with a pretend one over real sockets (lamplighter/homeassistant/pretend.py) and the real program."""
 import http.server, json, os, socket, stat, threading, time, unittest, urllib.error, urllib.request
+from types import SimpleNamespace
 from unittest import mock
 
 from lamplighter.engine import edits, log
@@ -394,6 +395,69 @@ class BuiltInLights(Linked):
         self.ask("tree/fir/off")
         self.until("the lamp is told off", lambda: ("light.lamp", {}) in ha.did("light.turn_off"))
         self.assertFalse([d for e, d in ha.did("light.turn_on") if e == "light.lamp" and d])
+
+    def test_the_pages_say_whether_they_are_on_or_off(self):
+        """In `now`, which the first page, the trees page and the tree's box all show: on, off, or not known."""
+        ha = self.ha
+        ha.add("switch.window_plug", state="on")
+        self.assertEqual(self.tree()["built_in"], "")                                   # it has none
+        with edits.CHANGING:
+            edits.change_tree(self.player.settings, "fir", clear_entity="switch.window_plug")
+
+        def says(words):
+            self.until(words, lambda: self.tree()["built_in"] == "Built-in lights: " + words)
+            return self.tree()["clear_on"]
+        says("not known. Home Assistant is not connected.")
+        self.connect()
+        for look, clear, state in (("Ember", None, "off"), ("Gold Solid", "on", "on"), ("Ember", None, "off")):
+            self.ask("tree/fir/pick", look=look, **({"clear": clear} if clear else {}))
+            self.assertIs(says(state + " for this look."), state == "on")
+            self.assertEqual(ha.state("switch.window_plug"), state)
+        with mock.patch.object(lights, "SOON_S", 0):
+            ha.act("switch.turn_on", "switch.window_plug")                              # by hand
+            self.assertIs(says("on, though this look goes with them off."), True)
+            ha.act("switch.turn_off", "switch.window_plug")
+            says("off for this look.")
+        ha.add("switch.window_plug", state="unavailable")
+        says("not known. They do not answer Home Assistant just now.")
+        ha.drop("switch.window_plug")
+        says("not known. Home Assistant has not said.")
+        ha.add("switch.window_plug", state="off")
+        says("off for this look.")
+        self.ask("tree/fir/off")
+        says("off, like the tree.")
+        ha.stop()
+        says("not known. Lamplighter cannot reach Home Assistant just now.")
+
+    def test_the_words_for_every_way_they_can_stand(self):
+        """Never "off" unless Home Assistant says off, and never "for this look" while another look is coming in."""
+        def tree(own, look="Ember", wants="Ember", wave=None):
+            d = SimpleNamespace(look=wants)
+            string = self.player.trees["fir"].string._replace(clear_entity="switch.x", clear_modes=False)
+            return SimpleNamespace(name="fir", string=string, own=own, look=look, desired=d, wave=wave)
+
+        def says(t, state, told=None, at=0.0, failed=False, link_is="ok"):
+            tell = SimpleNamespace(told={"fir": told}, at={"fir": at}, failed={"fir": 1} if failed else {})
+            seen = {} if state is None else {"switch.x": {"state": state, "attributes": {}}}
+            return lights.doing(t, SimpleNamespace(state=link_is, seen=seen, lights=tell))
+        off, on = ("switch.x", "off", None), ("switch.x", "on", None)
+        now = time.monotonic()
+        for t, state, more, lit, words in (
+                (tree("off"), "off", {}, False, "off for this look."), (tree("on"), "on", {}, True, "on for this look."),
+                (tree(None), "on", {}, True, "on. Lamplighter leaves them as they are now."),
+                (tree("off", look="Snowfall"), "off", {}, False, "off."), (tree("on", wave=1), "on", {}, True, "on."),
+                (tree("off"), "on", {"told": on}, True, "on. They are being turned off."),
+                (tree("on"), "off", {"told": on, "at": now}, False, "off. They are being turned on."),
+                (tree("on"), "off", {"told": on, "at": now - 60}, False, "off, though this look goes with them on."),
+                (tree("off"), "on", {"told": None, "failed": True}, True, "on, though this look goes with them off."),
+                (tree("off", None, None), "off", {}, False, "off, like the tree."),
+                (tree("off", None, None), "on", {"told": off, "at": now - 60}, True, "on, though the tree is off.")):
+            self.assertEqual(says(t, state, **more), (lit, "Built-in lights: " + words))
+        for state, link_is in ((None, "ok"), ("unavailable", "ok"), ("unknown", "ok"), (None, "ok"), ("off", "away"), ("off", "refused"),
+                               ("off", "connecting"), ("off", "starting"), ("off", "none")):
+            lit, words = says(tree("off"), state, link_is=link_is)
+            self.assertIsNone(lit)
+            self.assertTrue(words.startswith("Built-in lights: not known. "), words)
 
     def test_modes_corrected_on_the_page_are_used(self):
         self.ha.add("light.garland", effect_list=["Program A", "Program B"])

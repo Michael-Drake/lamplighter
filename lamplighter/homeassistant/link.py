@@ -47,7 +47,7 @@ class Link(object):
         self.player, self.root, self.make = player, player.root, make
         self.account = accounts.load(self.root)
         self.state, self.detail, self.logged = "connecting" if self.account else "none", None, None
-        self.lights = lights.BuiltIn()
+        self.lights, self.seen = lights.BuiltIn(), {}       # seen: {entity: {"state", "attributes"}} of what is watched
         self.twinkly = {}                 # {hardware address: what Home Assistant calls it} of the strings it drives itself
         self.wake, self.changing = threading.Event(), threading.Lock()
         self.jobs, self.stopping, self.changed, self.thread = [], False, False, None
@@ -308,7 +308,7 @@ class Link(object):
         return gone
 
     def _learn_modes(self):
-        """Write down the modes of a tree's lights once Home Assistant has said them."""
+        """Write down the modes of a tree's built-in lights once Home Assistant has said them."""
         for t in list(self.player.trees.values()):
             s = t.string
             have = self.seen.get(s.clear_entity) if s.clear_entity and s.clear_modes is None else None

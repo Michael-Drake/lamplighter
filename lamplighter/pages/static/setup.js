@@ -214,11 +214,11 @@ q("another").onclick = function () { mine = []; keep(); location.reload(); };
 const tiles = {};                            // tree name -> what shows it
 let latest = null, since = 0;
 function tile(t) {
-  const box = el("section", "lit"), cv = el("canvas", "dark-ground"), said = el("p", "now-playing"), on = el("button", null, "Turn it on now");
+  const box = el("section", "lit"), cv = el("canvas", "dark-ground"), said = el("p", "now-playing"), lights = el("p", "note"), on = el("button", null, "Turn it on now");
   on.type = "button"; on.hidden = true; on.onclick = function () { busy(on, function () { return act(t.name, "on"); }); };
   const more = { clearOn: false, scale: 1 }, name = el("h3", null, t.label);
-  box.append(cv, name, said, on); addSource(cv, "tree", t.name, function (now) { return frame(t.name, now); }, more);
-  return { box: box, name: name, said: said, on: on, more: more, played: false };
+  box.append(cv, name, said, lights, on); addSource(cv, "tree", t.name, function (now) { return frame(t.name, now); }, more);
+  return { box: box, name: name, said: said, lights: lights, on: on, more: more, played: false };
 }
 function put(node, text) { if (node.textContent !== text) node.textContent = text; }
 
@@ -238,6 +238,7 @@ function show() {
     const plays = !off && !!t.look && !!(lives[t.name] && lives[t.name].frames.length);
     put(s.name, t.label);
     put(s.said, t.problem ? t.problem : off ? "Off at this hour, by the schedule. It comes on by itself." : plays ? "Playing " + t.look : t.look ? "Starting " + t.look + "…" : "Getting its first look ready…");
+    put(s.lights, t.built_in || ""); s.lights.hidden = !t.built_in;
     s.said.className = "now-playing" + (t.problem ? " bad" : "");
     s.on.hidden = !(off && !t.problem);
     if (plays) lit++;

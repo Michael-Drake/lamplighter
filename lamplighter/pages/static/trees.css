@@ -13,6 +13,7 @@ main { width: 100%; max-width: 1320px; gap: 20px; flex: 1; align-content: center
 .standing canvas { display: block; width: 100%; height: var(--tall); }
 .standing .who { display: block; font-family: var(--display); font-weight: 400; font-size: var(--name); line-height: 1.25; margin-top: 8px; }
 .standing .what { display: block; margin-top: 4px; font-size: 15px; } .standing .state { display: block; color: var(--muted); font-size: 14px; min-height: 1.4em; margin-top: 2px; }
+.standing .lights { display: block; color: var(--muted); font-size: 14px; margin-top: 2px; } .standing .lights[hidden] { display: none; }
 .standing .trouble { display: block; color: var(--bad); font-size: 14px; margin-top: 4px; }
 .standing.off .what { color: var(--muted); }
 /* one large tree in the middle; a few side by side; many in a grid */

@@ -79,14 +79,15 @@ function brightness(t) {
 
 // Everything about one tree, over the page.
 export function openTree(t) {
-  const d = sheet(t.label), what = el("p", "treenow"), state = el("p", "treestate"), words = treeWords(t), buttons = treeButtons(t), level = brightness(t);
+  const d = sheet(t.label), what = el("p", "treenow"), state = el("p", "treestate"), lights = el("p", "treestate"), words = treeWords(t), buttons = treeButtons(t), level = brightness(t);
   const go = el("div", "buttons"), choose = el("a", "button main", "Choose a look"), done = el("button", null, "Done");
   choose.href = "book#looks"; choose.onclick = function () { d.close(); }; done.type = "button"; done.onclick = function () { d.close(); };
-  go.append(choose, done); d.classList.add("treesheet"); d.append(what, state, words.box, buttons.box, level.box, go);
+  go.append(choose, done); d.classList.add("treesheet"); d.append(what, state, lights, words.box, buttons.box, level.box, go);
   const end = watch(function (now) {
     const at = named(now, t.name);
     if (!at) { d.close(); return; }
     setText(d.querySelector("h2"), at.label); setText(what, playing(at)); setText(state, stateOf(at)); state.hidden = !state.textContent;
+    setText(lights, at.built_in || ""); lights.hidden = !at.built_in;
     words.update(at); buttons.update(at); level.update(at);
   });
   d.addEventListener("close", end);

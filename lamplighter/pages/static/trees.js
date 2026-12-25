@@ -77,9 +77,9 @@ addEventListener("scroll", function () { clearTimeout(scrolled); scrolled = setT
 
 // ---- the trees ----
 function stand(t) {
-  const node = el("button", "standing"), cv = el("canvas"), who = el("span", "who"), what = el("span", "what"), state = el("span", "state"), trouble = el("span", "trouble");
+  const node = el("button", "standing"), cv = el("canvas"), who = el("span", "who"), what = el("span", "what"), state = el("span", "state"), lights = el("span", "lights"), trouble = el("span", "trouble");
   const s = { node: node, cv: cv, frames: [], more: { scene: true } };
-  node.type = "button"; node.setAttribute("aria-haspopup", "dialog"); node.append(cv, who, what, state, trouble);
+  node.type = "button"; node.setAttribute("aria-haspopup", "dialog"); node.append(cv, who, what, state, lights, trouble);
   node.onclick = function () { const at = named(last, t.name); if (at) openTree(at); };
   addSource(cv, "tree", t.name, function (at) { return frameAt(s, at); }, s.more);
   s.update = function (d) {
@@ -88,6 +88,7 @@ function stand(t) {
     s.more.scale = d.scale; s.more.clearOn = !!d.clear_on;
     s.more.dim = Math.max(0.3, Math.pow((d.brightness == null ? 100 : d.brightness) / 100, 0.6));   // a tree turned low is drawn lower, never lost
     setText(who, d.label); setText(what, playing(d)); setText(state, stateOf(d)); node.classList.toggle("off", !d.on);
+    setText(lights, d.built_in || ""); lights.hidden = !d.built_in;
     setText(trouble, d.problem || (d.connected === false && d.on ? "Its lights are not answering." : "")); trouble.hidden = !trouble.textContent;
   };
   return s;

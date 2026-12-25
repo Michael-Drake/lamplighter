@@ -116,7 +116,8 @@ class Reads(Home):
         self.assertEqual([(t["name"], t["label"], t["leds"], t["scale"]) for t in d["trees"]],
                          [("fir", "Fir", 400, 0.6), ("spruce", "Spruce", 600, 1)])
         self.assertEqual({"name", "label", "leds", "height_ft", "scale", "on", "look", "number", "wanted", "state", "until", "said",
-                          "clear_on", "own", "brightness", "connected", "problem", "notes", "warning", "address", "has_staples"},
+                          "clear_on", "own", "built_in", "brightness",
+                          "connected", "problem", "notes", "warning", "address", "has_staples"},
                          set(d["trees"][0]))
         self.assertEqual(self.tree()["state"], "schedule")
         self.assertEqual(self.json("tree/fir/pick", {"look": "Ember"})[0], 200)

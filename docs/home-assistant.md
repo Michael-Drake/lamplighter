@@ -60,6 +60,9 @@ first three is turned on and off like a plug.
 
 The lights are told something only when it changes, so what somebody switches by hand stays until the next change.
 
+Under each tree the pages say whether they are on or off, as Home Assistant reports it, and whether that is right for the
+look. When Home Assistant does not know, they say so.
+
 ## When something is wrong
 
 | What | What Lamplighter does |
