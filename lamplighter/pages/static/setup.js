@@ -2,6 +2,7 @@
 import { el, q, post, act, change, watch, readNow, bar, busy, field, check } from "./common.js";
 import { addSource, still } from "./lights.js";
 import { empty, fill, lights, linked } from "./own-lights.js";
+import { taken, tickTheOnly, toTick } from "./setup-choose.js";
 
 const LABEL_MAX = 40, TALLEST_FT = 40;       // engine/trees.py LABEL_MAX, HEIGHT_FT_MAX
 const KEPT = "lamplighter-setup";            // the trees asked for in this tab, so a reload goes on where it was
@@ -9,7 +10,7 @@ const LIVE_MS = 400, BEHIND = 16, FAR = 60;  // ask for new frames this often; s
 
 let first = null;                            // whether this is the first run: known from the first `now`, then fixed
 let trees = [];                              // the trees there are now
-let cards = [];                              // {row, box, use, name, height, touched} for each string that can be a tree
+let cards = [];                              // {row, box, use, chosen, show, name, named, height} for each string that can be a tree
 let starting = false;
 let adding = "";                             // the name of the tree being added now
 let failed = 0;                              // how many of the last Start could not be added
@@ -23,17 +24,17 @@ function fold(name) { return name.trim().replace(/\s+/g, " ").toLowerCase(); }
 // ---------------------------------------------------------------- the strings ----
 // The string's own name when a person gave it one; "Tree 1" for the name it left the factory with ("Twinkly_" and six letters or digits).
 function decent(name) { return !!name && name.length <= LABEL_MAX && !/^(twinkly|tw[a-z]*\d)/i.test(name) && /\p{L}/u.test(name) && fold(name) !== "all"; }
-function suggest(row) {
-  const taken = trees.map(function (t) { return fold(t.label); }).concat(cards.map(function (c) { return fold(c.name.value); }));
-  if (decent(row.name) && !taken.includes(fold(row.name))) return row.name;
-  let n = trees.length + 1; while (taken.includes("tree " + n)) n++;
+function suggest(row) {                      // counted among the trees and the strings that are ticked
+  const names = trees.map(function (t) { return fold(t.label); }).concat(taken(cards).filter(function (c) { return c.row !== row; }).map(function (c) { return fold(c.name.value); }));
+  if (decent(row.name) && !names.includes(fold(row.name))) return row.name;
+  let n = trees.length + 1; while (names.includes("tree " + n)) n++;
   return "Tree " + n;
 }
 function facts(row) { return [row.leds + " bulbs", row.model, row.host].filter(Boolean).join(" · "); }
 
 // Which built-in lights this string's tree has, from Home Assistant's list. Without Home Assistant there is nothing to choose.
 function builtInLights() {
-  const pick = empty(), box = field("The tree’s own built-in lights", pick, "Optional. Lamplighter turns them on and off, or changes their mode, to go with each look.");
+  const pick = empty(), box = field("The tree’s built-in lights", pick, "Optional. Lamplighter turns them on and off, or changes their mode, to go with each look.");
   box.classList.add("own-lights");
   const own = { box: box, values: function () { return pick.value ? { clear_entity: pick.value } : {}; },
     news: function (list, hidden) { fill(pick, list, pick.value); box.hidden = hidden || !list.length; } };
@@ -51,26 +52,32 @@ function homeAssistant(d) {                  // one plain line about it, and its
 }
 
 function card(row, open) {
-  const box = el("section", "panel string"), use = check("", true), fields = el("div", "string-fields");
+  const box = el("section", "panel string"), use = check("", false), fields = el("div", "string-fields"); fields.hidden = true;
   const c = { row: row, box: box, use: use.input, own: builtInLights(), why: el("p", "bad") };
   use.lastChild.append(el("b", null, row.name || "A Twinkly string"), el("span", "note", facts(row)));
   use.input.setAttribute("aria-label", "Use the string " + (row.name || row.host));
-  c.name = el("input"); c.name.type = "text"; c.name.maxLength = LABEL_MAX; c.name.autocomplete = "off"; c.name.value = suggest(row);
+  c.name = el("input"); c.name.type = "text"; c.name.maxLength = LABEL_MAX; c.name.autocomplete = "off";
   c.height = el("input"); c.height.type = "number"; c.height.min = 1; c.height.max = TALLEST_FT; c.height.step = "any"; c.height.inputMode = "decimal";
   c.why.setAttribute("role", "alert"); c.why.hidden = true;
   fields.append(field("Name", c.name), field("Height in feet", c.height));
   c.height.setAttribute("aria-describedby", "height-note");
   box.append(use, fields);
-  box.appendChild(c.own.box); c.own.news(toChoose, false);
+  box.appendChild(c.own.box);
   if ((row.notes || []).length) {
     const d = el("details"); d.open = open; d.appendChild(el("summary", null, "Good to know"));
     row.notes.forEach(function (n) { d.appendChild(el("p", "note", n)); }); box.appendChild(d);
   }
   box.appendChild(c.why);
-  use.input.onchange = function () { fields.hidden = !use.input.checked; c.own.news(toChoose, fields.hidden); fail(c, ""); ready(); };
-  c.name.oninput = c.height.oninput = function () { fail(c, ""); };
-  return c;
+  c.show = function () {
+    if (fields.hidden && use.input.checked && !c.named) c.name.value = suggest(c.row);
+    fields.hidden = !use.input.checked; c.own.news(toChoose, fields.hidden);
+  };
+  use.input.onchange = function () { c.chosen = true; c.show(); fail(c, ""); ready(); };
+  c.name.oninput = c.height.oninput = function () { c.chosen = true; c.named = c.named || this === c.name; fail(c, ""); };
+  c.own.box.addEventListener("change", function () { c.chosen = true; });
+  c.show(); return c;
 }
+function choose(c) { c.chosen = c.use.checked = true; c.show(); }
 function fail(c, words) { c.why.textContent = words; c.why.hidden = !words; }
 
 let silent = [];                             // {row, box}: strings that answered but could not be read
@@ -95,12 +102,13 @@ function take(found) {
     const c = card(row, found.strings.length <= 2); cards.push(c); got.added.push(c);
     q("strings").insertBefore(c.box, silent.length ? silent[0].box : null);
   });
+  if (!starting) { tickTheOnly(cards, silent.length); cards.forEach(function (c) { c.show(); }); }
   ready(); return got;
 }
 function drop(c) { cards = cards.filter(function (o) { return o !== c; }); c.box.remove(); }
 function ready() {
-  const n = cards.filter(function (c) { return c.use.checked; }).length;
-  q("start").hidden = !cards.length; q("height-note").hidden = !cards.length;
+  const n = taken(cards).length;
+  q("start").hidden = !cards.length; q("height-note").hidden = !n;
   q("start").disabled = !n && !starting;
   // with strings to start, the address is the lesser way and comes last; without, it is the main thing
   const form = q("typed"), late = cards.length > 0;
@@ -117,6 +125,7 @@ async function search() {
     let words = !found.strings.length ? found.said || "No string answered."
       : got.added.length ? (got.added.length === 1 ? "Found one string." : "Found " + got.added.length + " strings.")
       : got.problems.length ? "A string answered, but it could not be read." : "Every string that answered is a tree already.";
+    if (got.added.length) words = [words, toTick(cards, silent.length)].filter(Boolean).join(" ");
     if (old.length && got.added.length) words += " Already a tree: " + old.join(", ") + ".";
     if (!found.strings.length && canFind) words += " If Lamplighter runs in a container, searching often cannot work there; typing the address does.";
     q("search").textContent = words;
@@ -139,7 +148,8 @@ async function lookThere() {
     if (row.problem) throw new Error(row.problem);
     if (row.tree) throw new Error("That string is already the tree “" + row.tree + "”.");
     const c = take(found).added[0];
-    q("search").textContent = "";                          // "No string answered" is not so any more
+    choose(c); ready();
+    q("search").textContent = toTick(cards, silent.length);      // "No string answered" is not so any more
     box.value = ""; q("address-label").textContent = "Another one? Type its address";
     c.name.focus({ preventScroll: true }); c.box.scrollIntoView({ block: "nearest" });
     return true;
@@ -166,7 +176,7 @@ function checked(list) {                     // the first thing wrong with what 
 async function start() {
   if (starting) return;
   if (q("address").value.trim()) { await lookThere(); return; }      // an address still in its box is meant too: show what is there first
-  const list = cards.filter(function (c) { return c.use.checked; });
+  const list = taken(cards);
   if (!list.length || !checked(list)) return;
   await addAll(list.map(function (c) {
     const ft = c.height.value;
@@ -187,7 +197,7 @@ async function addAll(list) {
   }
   adding = ""; q("starting").textContent = "";
   if (why.some(function (w) { return !cardAt(w[0].host); })) await search();       // begun before a reload: its card is gone
-  why.forEach(function (w) { const c = cardAt(w[0].host); if (c) { c.name.value = w[0].label; if (w[0].height_ft) c.height.value = w[0].height_ft; fail(c, w[1]); } });
+  why.forEach(function (w) { const c = cardAt(w[0].host); if (c) { choose(c); c.named = true; c.name.value = w[0].label; if (w[0].height_ft) c.height.value = w[0].height_ft; fail(c, w[1]); } });
   starting = false; failed = why.length;
   if (failed) {
     q("start").textContent = "Try again"; q("choose").hidden = false;
