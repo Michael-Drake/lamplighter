@@ -35,6 +35,8 @@ With Docker Compose:
     docker compose pull
     docker compose up -d
 
+Docker keeps the old version on the disk. The last command under [Taking it away](#taking-it-away) clears old versions.
+
 Your trees and changes stay. An update can bring new looks, but it leaves alone what you changed, added or hid.
 
 ## Your data
@@ -78,8 +80,10 @@ controls out of there. Then run:
     docker rm lamplighter
     docker volume rm lamplighter
     docker rmi ghcr.io/duckin-alabcoat/lamplighter
+    docker image prune --force --filter label=org.opencontainers.image.title=Lamplighter
 
-With Docker Compose, `docker compose down --volumes --rmi all` does the same. Delete the token you made in Home Assistant, too.
+The last one clears the versions that updates left behind, and touches nothing else of yours. With Docker Compose, run
+`docker compose down --volumes --rmi all` in place of the first four. Delete the token you made in Home Assistant, too.
 
 With the add-on:
 
