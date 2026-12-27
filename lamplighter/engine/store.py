@@ -32,10 +32,10 @@ BEFORE_FILE = "before.json"
 
 
 class Tree(object):
-    def __init__(self, name, link):
-        self.name = name
+    def __init__(self, string, link):
+        self.name = string.name
         self.link = link
-        self.string = looks.STRINGS[name]      # as the link and the feeds were made for it
+        self.string = string      # as the link and the feeds were made for it
         self.step = looks.save_step(self.string)
         self.feed = None          # what is playing (the clock's)
         self.t0 = 0

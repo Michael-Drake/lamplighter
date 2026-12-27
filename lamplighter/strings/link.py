@@ -80,7 +80,8 @@ class StringLink(object):
         self._met = self._again_at = time.monotonic()
         self._restarted = False   # it was off and on again since it last went into rt
         self._sent_at, self._gap = time.monotonic(), 0.0       # when a frame last went out, and the longest pause
-        self._stop = threading.Event()
+        self._stop, self._end = threading.Event(), threading.Event()
+        self.tw.may = self._may
         self._poke = threading.Event()
         self.thread = threading.Thread(target=self._run, name="link-" + string, daemon=True)
 
@@ -99,8 +100,17 @@ class StringLink(object):
             self._poke.set()
 
     def stop(self):
+        """The link's own thread makes no call from now on, also in the middle of a check. give_back() still can."""
         self._stop.set()
         self._poke.set()
+
+    def end(self):
+        """After stop(): nobody calls the string through this link any more, whatever is still under way."""
+        self.stop()
+        self._end.set()
+
+    def _may(self):
+        return not (self._end.is_set() or self._stop.is_set() and threading.current_thread() is self.thread)
 
     def sent(self):
         """The clock sent a frame."""
@@ -191,7 +201,7 @@ class StringLink(object):
             return
         self._search_at = time.monotonic() + SEARCH_EVERY
         try:
-            host = self.finder.where(self.id, self.tw.host)
+            host = self.finder.where(self.id, self.tw.host, self._stop.is_set)
         except Exception as e:  # noqa: BLE001 - no search, no harm
             log("%s string: could not look for it: %s" % (self.string, e))
             return

@@ -7,6 +7,10 @@ WHO WINS
 - "Staples" puts only the tree's staples in its program for the rest of the day; a pick still wins
   until the next slot. "program", a hold or the next program day ends it.
 - When the player stops or a tree is removed, its string goes back to what it did before; one that is off stays off.
+
+A STOP IS THE END. stop() waits a moment for the control pass that is under way, and one that takes longer finds the stop
+at its next step: whatever starts something (a link, a renderer, giving back a string) does so with the lock held, and looks
+first whether the player was stopped, which stop() says before it takes the lock. After stop() no link makes a call.
 """
 import collections, datetime, threading, time
 
@@ -19,6 +23,7 @@ from lamplighter.engine.programs import day_starts_after, program_brightness, pr
 
 
 MAKING_S = 0.7         # s: a control pass that takes longer is making a day
+CALL_S = 0.25          # s: a stop that gives nothing back waits this long, all together, for calls to the strings to end
 
 
 class Control(object):
@@ -41,14 +46,13 @@ class Control(object):
         why = "staples" if tree.staples_since is not None else "program"
         return (st, why) if st is not None else (Setting(None, OFF), why)
 
-    def _none_yet(self):
-        """Whether the user has no tree: the starter's examples have made-up addresses, so nothing is played on them,
-        unless this Player was told where to find them (hosts)."""
-        return not self.hosts_given and bool(self.settings) and edits.no_trees(self.settings)
-
     def _wanted(self):
-        """{name: TreeString} of the trees to play."""
-        return collections.OrderedDict() if self.no_trees else collections.OrderedDict(looks.STRINGS)
+        """({name: TreeString} of the trees to play, whether the user has none yet). The starter's examples have made-up
+        addresses, so nothing is played on them, unless this Player was told where to find them (hosts). Both come from one
+        reading: a first tree may be added at any moment."""
+        read = looks.last_read()
+        none_yet = read.examples and bool(self.settings) and not self.hosts_given
+        return collections.OrderedDict() if none_yet else collections.OrderedDict(read.strings), none_yet
 
     @property
     def making(self):
@@ -60,15 +64,18 @@ class Control(object):
     def _sync_trees(self):
         """Follow trees.json while running: start a tree that was added, let go of one that was removed (its string
         goes back to what it did before), and connect again to one whose string changed. The others play on."""
+        if self._stop.is_set():           # the settings are the whole process's: not read again for one that is over
+            return
         if self.settings:
             library.refresh(self.settings)
             self._follow_looks()
-        self.no_trees = self._none_yet()
-        want = self._wanted()
+        want, self.no_trees = self._wanted()
         if list(want.items()) == [(n, t.string) for n, t in list(self.trees.items())]:
             return
         let_go = []
         with self.lock:
+            if self._stop.is_set():
+                return
             for name in [n for n in self.trees if n not in want]:
                 t = self.trees[name]
                 self._keep_state(t)
@@ -83,7 +90,7 @@ class Control(object):
                     if s.id != was.id and s.id:
                         t.link.id = s.id
                     if s.host != was.host and s.host != t.link.host:
-                        let_go.append((Tree(name, t.link), False))
+                        let_go.append((Tree(was, t.link), False))
                         t.link = self._tree(s).link
                         t.link.set_brightness(t.brightness)
                         if self.started:
@@ -103,10 +110,11 @@ class Control(object):
                 self.trees.move_to_end(name)
             for k in [k for k in self.warm if k[0] not in want]:
                 self.warm.pop(k).close()
-        for t, saved in let_go:                        # a string may take a while to answer: not here
-            t.link.stop()
-            if saved and self.started and not self._is_off(t):
-                threading.Thread(target=self._give_back, args=(t, 2.0), daemon=True).start()
+            self.leaving = [(t, th) for t, th in self.leaving if th.is_alive()]
+            for t, saved in let_go:
+                t.link.stop()
+                if saved and self.started and not self._is_off(t):
+                    self.leaving.append((t, self._giving_back(t, 2.0)))
 
     def _learn(self):
         """Write down what the strings say of themselves: bulbs, frame rate and map into the user's trees (a remapped or
@@ -142,7 +150,7 @@ class Control(object):
         return prog
 
     def control(self):
-        """Work out what each tree should show and start feeds for it. Called about 4 times a second."""
+        """Work out what each tree should show and start feeds for it. Called about 4 times a second. Nothing once stopped."""
         began = self.began = time.monotonic()
         try:
             self._control()
@@ -152,11 +160,15 @@ class Control(object):
                 self.began = None
 
     def _control(self):
+        if self._stop.is_set():
+            return
         now = self.now()
         while self.news:
             log(self.news.popleft())
         self._learn()
         self._sync_trees()
+        if self._stop.is_set():
+            return
         self.transitions.refresh()
         if not self.trees:                # no day is made for nobody
             self.slot, self.source, self.problems = None, None, []
@@ -164,9 +176,11 @@ class Control(object):
         prog, slot, src, problems, fallback = program_state(self.programs, now)
         self.programs.for_day(now.date() + datetime.timedelta(days=1))      # made here, not where the lock below is held
         ahead, ahead_slot, _, _, _ = program_state(self.programs, now + datetime.timedelta(seconds=self.lead))
-        if list(self._wanted()) != list(self.trees):      # trees.json changed since _sync_trees above: a tree just removed is
+        if list(self._wanted()[0]) != list(self.trees):      # trees.json changed since _sync_trees above: a tree just removed is
             return                        # not in this program, which would turn it off. The next pass lets it go first
         with self.lock:
+            if self._stop.is_set():
+                return
             prog = self._with_staples(prog, now)
             ahead = self._with_staples(ahead, now + datetime.timedelta(seconds=self.lead))
             self.slot, self.source, self.problems = slot, src, problems
@@ -261,7 +275,8 @@ class Control(object):
         if wait:
             self.control()
         for fn, name in ((self.run_clock, "clock"), (self.run_control, "control")):
-            threading.Thread(target=fn, name=name, daemon=True).start()
+            self.threads.append(threading.Thread(target=fn, name=name, daemon=True))
+            self.threads[-1].start()
         return self
 
     def _is_off(self, t):
@@ -270,11 +285,14 @@ class Control(object):
 
     def stop(self, saved=True, wait=2.0):
         """Stop streaming; with saved, put each string that is on back on what it did before. A tree
-        that is off (a person's off or the program's) is left off: no call to its string."""
-        self.sock.close()
+        that is off (a person's off or the program's) is left off: no call to its string.
+
+        When this returns nothing of the player goes on. It takes 5 * `wait` at the most when strings are given back; else no
+        longer than `wait` for a control pass that is making a day, and CALL_S for strings that do not answer."""
+        began = time.monotonic()
         self._stop.set()
         self.poke.set()
-        with self.lock:
+        with self.lock:                  # from here on no control pass starts anything
             for c in self.cues:
                 c.close()
             self.cues = []
@@ -288,24 +306,38 @@ class Control(object):
                 if t.wave:
                     t.wave.close()
                     t.wave = None
-        with self.lock:
-            off = set(t.name for t in self.trees.values() if self._is_off(t))
-        for t in self.trees.values():
-            t.link.stop()
+            trees, going = list(self.trees.values()), list(self.leaving)
+            for t in trees:
+                t.link.stop()
+            if saved:                    # all at once: one that does not answer holds up none of the others
+                for t in trees:
+                    if self._is_off(t):
+                        log("%s string: off; left off" % t.name)       # what it did before stays written down, for another time
+                    else:
+                        going.append((t, self._giving_back(t, wait)))
+        self._wait_for(self.threads, began + wait)
+        self.sock.close()
         self._save_before()
-        if not saved:
-            return
-        going = []                       # all at once: one that does not answer holds up none of the others
-        for t in self.trees.values():
-            if t.name in off:
-                log("%s string: off; left off" % t.name)       # what it did before stays written down, for another time
-                continue
-            going.append(threading.Thread(target=self._give_back, args=(t, wait), daemon=True))
-            going[-1].start()
-        end = time.monotonic() + 5 * wait
-        for th in going:
-            th.join(max(0.0, end - time.monotonic()))
-        self._save_before()
+        if saved:
+            self._wait_for([th for _, th in going], began + 5 * wait)
+            self._save_before()
+        else:
+            self._wait_for([t.link.thread for t in trees], time.monotonic() + CALL_S)
+        for t in trees + [t for t, _ in going]:
+            t.link.end()
+
+    @staticmethod
+    def _wait_for(threads, until):
+        """Wait for those of `threads` that run to end, until that time at the most."""
+        for th in threads:
+            if th.ident is not None and th is not threading.current_thread():
+                th.join(max(0.0, until - time.monotonic()))
+
+    def _giving_back(self, t, wait):
+        """Give the string of `t` back on a thread of its own, which is returned: a string may take a while to answer."""
+        th = threading.Thread(target=self._give_back, args=(t, wait), daemon=True)
+        th.start()
+        return th
 
     @staticmethod
     def _give_back(t, wait):

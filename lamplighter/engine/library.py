@@ -85,6 +85,11 @@ def _name_colors(named, palettes):
 
 def load(folder=None):
     """Read the settings folder's trees (trees.STRINGS), colors and looks into LOOKS / TEST_CARDS (in place). Returns PROBLEMS."""
+    with LOADING:                         # one reading at a time: two would leave a mixture
+        return _load(folder)
+
+
+def _load(folder):
     folder = folder or STATE["dir"] or settings.default_dir()
     key = settings.key(folder, *READS)
     trees.load_trees(folder)

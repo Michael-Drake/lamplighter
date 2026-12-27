@@ -49,6 +49,7 @@ class Client(object):
     def __init__(self, host, timeout=30):
         self.timeout = timeout
         self.token = None
+        self.may = None                   # asked before each call, when it is there: no call goes out unless it says so
         self.at(host)
 
     def at(self, host):
@@ -58,6 +59,8 @@ class Client(object):
         self.token = None
 
     def req(self, path, body=None, raw=False, method=None):
+        if self.may is not None and not self.may():
+            raise StringError("away", "Lamplighter has stopped, so it calls the string at %s no more." % self.host)
         data = None
         headers = {}
         if body is not None:

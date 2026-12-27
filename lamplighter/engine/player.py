@@ -53,8 +53,9 @@ class Player(StateStore, Clock, Waves, Control, Follow, Standing, Actions):
         self.sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
         self.link, self.hosts, self.started = link, hosts or {}, False
         self.hosts_given = bool(hosts)
-        self.no_trees = self._none_yet()
-        self.trees = collections.OrderedDict((name, self._tree(s)) for name, s in self._wanted().items())
+        wanted, self.no_trees = self._wanted()   # no_trees: the user has none yet
+        self.trees = collections.OrderedDict((name, self._tree(s)) for name, s in wanted.items())
+        self.leaving = []         # (Tree, thread): the trees just removed whose strings are being given back
         self.kept_state = {}      # each state file as last read: {file: {tree: ...}}, for the trees that are gone
         self.state_problems = {}  # a file of the trees' state that could not be read -> why, in plain words
         self.others_problems = ()  # what a part outside the engine has found wrong, in plain words
@@ -68,6 +69,7 @@ class Player(StateStore, Clock, Waves, Control, Follow, Standing, Actions):
         self.slot = None
         self.source, self.problems = None, []
         self._stop = threading.Event()
+        self.threads = []                        # the clock's and the control loop's
         self.poke = threading.Event()            # look now: do not wait for the next pass
         self.passed, self.begun, self.passes = threading.Condition(), 0, 0      # the control loop's passes: begun, finished
         self.began = self.ready_for = None       # when the pass going on began; the trees a pass was last finished for
@@ -86,6 +88,6 @@ class Player(StateStore, Clock, Waves, Control, Follow, Standing, Actions):
     def _tree(self, s):
         """A Tree for string `s` (a TreeString), its link not started."""
         http, udp = self.hosts.get(s.name) or looks.trees.reach(s.host)
-        t = Tree(s.name, self.link(s.name, http, udp))
-        t.string, t.link.id = s, s.id
+        t = Tree(s, self.link(s.name, http, udp))
+        t.link.id = s.id
         return t

@@ -87,6 +87,13 @@ def read_file(folder, name):
     return copy.deepcopy(_both(folder, name)[0])
 
 
+def read_both(folder, name):
+    """(read_file, changes) of settings file `name`, both from one reading of it."""
+    if not is_layer(folder):
+        return read_file(folder, name), {}
+    return copy.deepcopy(_both(folder, name))
+
+
 def changes(folder, name):
     """The user's own part of settings file `name`, as it is used (layer.py)."""
     return copy.deepcopy(_both(folder, name)[1]) if is_layer(folder) else {}

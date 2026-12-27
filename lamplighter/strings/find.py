@@ -72,8 +72,8 @@ class Finder(object):
             return []
         return [t.strip() for t in said.split(",") if t.strip()] or [EVERYONE]
 
-    def ask(self):
-        """The addresses of the strings that answer, in order."""
+    def ask(self, over=lambda: False):
+        """The addresses of the strings that answer, in order. `over` says when to ask no more."""
         to = []
         for t in self.targets():
             host, _, port = t.partition(":")
@@ -84,7 +84,7 @@ class Finder(object):
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
             s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
             start, sent = time.monotonic(), 0
-            while time.monotonic() - start < self.wait and len(found) < FOUND_MAX:
+            while time.monotonic() - start < self.wait and len(found) < FOUND_MAX and not over():
                 if time.monotonic() - start >= sent * self.wait / 4 and sent < 3:
                     for where in to:
                         try:
@@ -102,20 +102,22 @@ class Finder(object):
                     found[got] = True
         return sorted(found, key=lambda a: (ipaddress.ip_address(a.partition(":")[0]), a))
 
-    def where(self, string_id, was):
+    def where(self, string_id, was, over=lambda: False):
         """The address the string `string_id` is at now, or None. `was` is its last one. Strings that go missing
-        together share one search."""
+        together share one search. `over` says when nobody waits for the answer any more."""
         if self.given is None and self.targets() == [EVERYONE] and _loopback(was):
             return None                           # a pretend string on this computer: nobody else can have it
         with self.lock:
             if self.seen_at is None or time.monotonic() - self.seen_at > 5 * self.wait:
                 self.seen = {}
-                for host in self.ask():
+                for host in self.ask(over):
+                    if over():
+                        break
                     try:
                         self.seen[about.who(Client(host, timeout=3)).id] = host
                     except Exception:  # noqa: BLE001 - whatever answers there, it is not the one looked for
                         pass
-                self.seen_at = time.monotonic()
+                self.seen_at = None if over() else time.monotonic()
             return self.seen.get(string_id)
 
 

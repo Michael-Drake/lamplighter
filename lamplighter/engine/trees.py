@@ -208,6 +208,8 @@ def has_lights(tree):
 
 STRINGS = collections.OrderedDict()
 MAPS = {"dir": None}       # the settings folder whose shapes/ holds the bulb maps
+Read = collections.namedtuple("Read", "strings examples")      # {name: TreeString}; whether they are only the starter's examples
+_READ = [Read({}, False)]  # the last reading, put here whole: STRINGS changes tree by tree, which another thread can see
 
 
 def load_trees(folder=None):
@@ -217,9 +219,11 @@ def load_trees(folder=None):
     lights. A folder with no trees.json leaves the trees as they are."""
     global PROBLEM
     from lamplighter.engine import settings
-    folder, why = folder or settings.default_dir(), None
+    folder, why, examples = folder or settings.default_dir(), None, _READ[0].examples
     try:
-        got = parse_trees(settings.read_file(folder, settings.TREES_FILE))
+        doc, mine = settings.read_both(folder, settings.TREES_FILE)
+        got = parse_trees(doc)
+        examples = settings.is_layer(folder) and not mine.get("trees")
     except (OSError, ValueError) as e:
         if not isinstance(e, FileNotFoundError):
             why = "%s: %s (keeping the trees read before)" % (os.path.join(folder, settings.TREES_FILE), e)
@@ -227,6 +231,7 @@ def load_trees(folder=None):
     PROBLEM = why
     MAPS["dir"] = folder
     new = collections.OrderedDict((s.name, s) for s in got)
+    _READ[0] = Read(new, examples)
     if list(new.items()) == list(STRINGS.items()):
         return False
     STRINGS.update(new)                    # never empty on the way: other threads read it
@@ -235,6 +240,11 @@ def load_trees(folder=None):
     for n in new:
         STRINGS.move_to_end(n)
     return True
+
+
+def last_read():
+    """The trees as last read, and whether the user has none of their own (Read): the two always belong together."""
+    return _READ[0]
 
 
 def first_tree():
