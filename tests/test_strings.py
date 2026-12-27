@@ -48,7 +48,7 @@ class NothingLeaves(unittest.TestCase):
     """The guard of tests/__init__.py works, and no test before this one ran into it."""
 
     def test_another_address_is_refused(self):
-        self.assertEqual(tests.REFUSED, [])
+        self.assertEqual(tests.REFUSED, [], tests.who())
         with socket.socket(socket.AF_INET, socket.SOCK_DGRAM) as s:
             s.setsockopt(socket.SOL_SOCKET, socket.SO_BROADCAST, 1)
             for where in (("192.0.2.1", 5555), ("255.255.255.255", 5555)):
@@ -58,7 +58,7 @@ class NothingLeaves(unittest.TestCase):
             socket.create_connection(("192.0.2.1", 80), timeout=1)
         with self.assertRaises(PermissionError):
             socket.gethostbyname("example.com")
-        self.assertEqual(len(tests.REFUSED), 4)
+        self.assertEqual(len(tests.REFUSED), 4, tests.who())
         tests.REFUSED.clear()
 
     def test_a_program_that_may_search_is_not_started(self):
@@ -81,7 +81,7 @@ class NothingLeaves(unittest.TestCase):
                           lambda: os.posix_spawn("/nowhere", ["/nowhere"], {})):
                 with self.assertRaises(PermissionError):
                     start()
-        self.assertEqual(len(tests.REFUSED), len(careless) + 4)
+        self.assertEqual(len(tests.REFUSED), len(careless) + 4, tests.who())
         tests.REFUSED.clear()
 
     def test_one_that_is_told_not_to_is_started(self):
@@ -92,7 +92,21 @@ class NothingLeaves(unittest.TestCase):
         for words in (["network", "create", "lamplighter-try"], ["volume", "create", "lamplighter"], ["start", "lamplighter"]):
             self.assertFalse(tests._searches(["docker"] + words, None))                      # these start no new container
         self.assertTrue(tests._searches(["docker", "--context", "x", "container", "create", "example/lamplighter"], None))
-        self.assertEqual(tests.REFUSED, [])
+        self.assertEqual(tests.REFUSED, [], tests.who())
+
+    def test_a_refusal_names_the_test_and_the_caller(self):
+        """Also one that comes from a thread, where the error itself fails no test."""
+        def left_behind():
+            with contextlib.suppress(OSError):
+                Client("192.0.2.1", timeout=1).gestalt()
+        with mock.patch.object(tests, "REFUSED", []):
+            th = threading.Thread(target=left_behind, name="link-maple")
+            th.start()
+            th.join()
+            with self.assertRaises(AssertionError) as e:
+                self.assertEqual(tests.REFUSED, [], tests.who())
+        for words in ("192.0.2.1", self.id(), "test_strings.py:", "left_behind", "client.py:", "gestalt", "link-maple"):
+            self.assertIn(words, str(e.exception))
 
     def test_the_image_decides_and_not_the_containers_name(self):
         """Home Assistant's own image may be called anything. Lamplighter's has to be told, whatever it is called."""

@@ -4,11 +4,18 @@ computer's own (127.0.0.1); anything else is refused before a byte leaves, and f
 Nor does a program that a test starts look for strings on a network. It has to be told so, by LAMPLIGHTER_FIND in what it
 is given (`off`, or addresses of this computer): a program without it is not started at all. A container gets nothing from
 this process, so `docker run` and `docker create` need it among their own words, or no network at all (`--network none`).
-Only Home Assistant's official image needs neither. The image decides, never the container's name."""
-import ipaddress, os, re, sys
+Only Home Assistant's official image needs neither. The image decides, never the container's name.
+
+What is refused may come from a thread that an earlier test left behind, where the error fails nobody. So each refusal is
+kept with the test that ran just then and the calls that led to it (Refused), and test_strings.py asks for them."""
+import collections, ipaddress, os, re, sys, threading, traceback, unittest
 
 os.environ["LAMPLIGHTER_FIND"] = "off"
-REFUSED = []           # every address and program refused: test_strings.py looks here
+Refused = collections.namedtuple("Refused", "what test thread caller")
+REFUSED = []           # every address and program refused, a Refused each: test_strings.py looks here
+RUNNING = ["no test yet"]         # the test that runs; between two of them, the one that ran last
+CALLS = 12             # so many calls that led to a refusal are kept, the last ones
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 TOLD = []              # images made over to look for nobody, by name: a command that has to stay as it is written may use them
 STARTS = {"subprocess.Popen": (1, 3), "os.posix_spawn": (1, 2), "os.exec": (1, 2)}      # where its words and its environment are
 DOCKER = re.compile(r"\bdocker\s+(?:-\S+\s+(?:\S+\s+)?)*?(?:(?:container\s+)?(?:run|create)\b(.*)|"
@@ -16,6 +23,32 @@ DOCKER = re.compile(r"\bdocker\s+(?:-\S+\s+(?:\S+\s+)?)*?(?:(?:container\s+)?(?:
 ANOTHER = re.compile(r"(ghcr\.io/home-assistant|(docker\.io/)?homeassistant)/home-assistant([:@]\S+)?")   # Home Assistant's official image
 NAMING = ("--name", "--hostname", "-h", "--network", "--net", "--network-alias")       # what a container and its surroundings are called
 ALONE = ("-d", "--detach", "-i", "--interactive", "-t", "--tty", "-it", "--rm", "--init")      # these take no value
+
+
+def _noted(run):
+    """TestCase.run, with the test's name kept in RUNNING."""
+    def noted(self, result=None):
+        RUNNING[0] = self.id()
+        try:
+            return run(self, result)
+        finally:
+            RUNNING[0] = "after " + self.id()
+    return noted
+
+
+unittest.TestCase.run = _noted(unittest.TestCase.run)
+
+
+def _refuse(what):
+    calls = [f for f in traceback.extract_stack() if f.filename.startswith(HERE + os.sep) and f.filename != os.path.abspath(__file__)]
+    REFUSED.append(Refused(what, RUNNING[0], threading.current_thread().name, " < ".join(
+        "%s:%d %s" % (os.path.relpath(f.filename, HERE), f.lineno, f.name) for f in reversed(calls[-CALLS:]))))
+
+
+def who():
+    """What was refused so far, in words: the address or program, the test that ran, and where the call came from."""
+    return "\n".join(["%d refused:" % len(REFUSED)] + ["%s\n  while this ran: %s\n  called from: %s (thread %s)" % (
+        " ".join(map(str, r.what)), r.test, r.caller, r.thread) for r in REFUSED])
 
 
 def _own(host):
@@ -69,7 +102,7 @@ def _guard(event, args):
         words, env = (args[STARTS[event][0]], args[STARTS[event][1]]) if event in STARTS else (args[0], None)
         words = _words(words)
         if _searches(words, env):
-            REFUSED.append(tuple(words))
+            _refuse(tuple(words))
             raise PermissionError("a test tried to start a program that may look for strings on the network: %s. "
                                   "Give it LAMPLIGHTER_FIND=off" % " ".join(words)[:200])
         return
@@ -80,7 +113,7 @@ def _guard(event, args):
     else:
         return
     if isinstance(where, tuple) and not _own(where[0]):
-        REFUSED.append(where)
+        _refuse(where)
         raise PermissionError("a test tried to reach %s" % (where,))
 
 
