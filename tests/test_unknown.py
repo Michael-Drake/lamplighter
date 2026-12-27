@@ -1,7 +1,7 @@
 """Settings a newer version may have: each is named in plain words, costs nothing but itself, and stays in the user's file."""
 import datetime, json, os, shutil, tempfile, time, unittest
 
-from lamplighter.demo import PretendHome
+from lamplighter.demo import PretendHome, at_hour
 from lamplighter.engine import edits, library, settings, unknown
 from lamplighter.engine.programs import Programs
 
@@ -124,6 +124,7 @@ class Playing(unittest.TestCase):
             time.sleep(0.1)
 
     def test_the_tree_plays_on_and_the_page_says_it(self):
+        self.addCleanup(at_hour())           # at night the schedule has the tree off
         home = PretendHome([{"label": "Porch", "leds": 50}], wait=False)
         self.addCleanup(home.close)
         string = home.strings["porch"]

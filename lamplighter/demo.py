@@ -101,8 +101,9 @@ def stay_here():
 
 
 def at_hour(hour=HOUR):
-    """Make it that hour of the day for this process and those it starts, by the time zone, whatever time it is here.
-    Returns what puts the zone back."""
+    """Make it the start of that hour of the day for this process and those it starts, by the time zone, whatever time it is
+    here. The schedule may change a look at each quarter hour, so a pick made in the next minutes stays. Returns what puts
+    the zone back."""
     was = os.environ.get("TZ")
 
     def zone(name):
@@ -111,8 +112,9 @@ def at_hour(hour=HOUR):
         else:
             os.environ["TZ"] = name
         time.tzset()
-    ahead = (hour - datetime.datetime.now(datetime.timezone.utc).hour + 12) % 24 - 12
-    zone("TRY%+d" % -ahead)                 # this form counts the hours behind, not ahead
+    utc = datetime.datetime.now(datetime.timezone.utc)
+    behind = (utc.hour * 3600 + utc.minute * 60 + utc.second - hour * 3600 + 43200) % 86400 - 43200      # seconds: this form counts so
+    zone("TRY%s%d:%02d:%02d" % ("-" if behind < 0 else "+", abs(behind) // 3600, abs(behind) // 60 % 60, abs(behind) % 60))
     return lambda: zone(was)
 
 

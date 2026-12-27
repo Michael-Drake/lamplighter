@@ -1,5 +1,7 @@
 """The demo (lamplighter/demo.py), started as a person starts it: `python3 -m lamplighter demo`, in a process of its own."""
-import json, os, signal, socket, subprocess, sys, tempfile, time, unittest, urllib.error, urllib.request
+import datetime, json, os, signal, socket, subprocess, sys, tempfile, time, unittest, urllib.error, urllib.request
+
+from lamplighter import demo
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
@@ -136,6 +138,15 @@ class InAContainer(Demo):
     def test_2_it_stops_when_told_and_leaves_nothing(self):
         self.stop()
         self.assertEqual((self.demo.returncode, os.listdir(self.tmp.name), os.listdir(self.data.name)), (0, [], []))
+
+
+class TheEvening(unittest.TestCase):
+    def test_the_hour_has_just_begun_whatever_time_it_is_here(self):
+        """Else a schedule that goes on to its next look would end a pick that a test, or a visitor, has just made."""
+        for hour in (0, 3, 18, 23):
+            self.addCleanup(demo.at_hour(hour))
+            now = datetime.datetime.now()
+            self.assertEqual((now.hour, now.minute), (hour, 0))
 
 
 class StaysHere(unittest.TestCase):
