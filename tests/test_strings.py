@@ -16,6 +16,8 @@ from lamplighter.strings.pretend import PretendString
 from tests.steady import no_gap, steady
 
 PACKAGE = os.path.dirname(os.path.abspath(app.__file__))
+sys.path.insert(0, os.path.join(os.path.dirname(PACKAGE), "tools"))
+import images  # noqa: E402
 EVENING = datetime.datetime(2037, 12, 11, 18, 0)
 MINUTE = 20          # s: how long "a minute" is in GoneAndBack: enough for forty searches, one every half second
 
@@ -91,6 +93,31 @@ class NothingLeaves(unittest.TestCase):
             self.assertFalse(tests._searches(["docker"] + words, None))                      # these start no new container
         self.assertTrue(tests._searches(["docker", "--context", "x", "container", "create", "example/lamplighter"], None))
         self.assertEqual(tests.REFUSED, [])
+
+    def test_the_image_decides_and_not_the_containers_name(self):
+        """Home Assistant's own image may be called anything. Lamplighter's has to be told, whatever it is called."""
+        named = ([], ["--name", "lamplighter-try-home-assistant"], ["--name=lamplighter"], ["--name", "garden", "-h", "lamplighter"])
+        more = ["-p", "127.0.0.1:18123:8123", "--add-host", "host.docker.internal:host-gateway"]
+        for start in (["docker", "run", "-d", "--rm"], ["docker", "create"], ["docker", "container", "create"]):
+            for name in named:
+                for image in ("ghcr.io/home-assistant/home-assistant:stable", "homeassistant/home-assistant",
+                              "docker.io/homeassistant/home-assistant@sha256:" + "0" * 64):
+                    with self.subTest(start=start, name=name, image=image):
+                        self.assertFalse(tests._searches(start + name + more + [image], None))
+                        self.assertFalse(tests._searches(" ".join(start + name + more + [image]), None))
+                for image in ([images.tag(p, m) for p in images.PACKAGES for m in ("amd64", "arm64")]
+                              + [images.NAME, "lamplighter", "garden:1", "0123456789ab", "home-assistant/lamplighter",
+                                 "ghcr.io/example/home-assistant"]):
+                    with self.subTest(start=start, name=name, image=image):
+                        self.assertTrue(tests._searches(start + name + more + [image], None))
+                        self.assertTrue(tests._searches(start + name + [image, "demo"], None))
+                        self.assertFalse(tests._searches(start + name + ["-e", "LAMPLIGHTER_FIND=off", image], None))
+        official = "ghcr.io/home-assistant/home-assistant:stable"        # Lamplighter inside it, or after it
+        for words in (["-v", "/src/lamplighter:/src", official], [official, "python3", "-m", "lamplighter", "serve"],
+                      ["--entrypoint", "/src/start", official], [official, "&&", "docker", "run", "lamplighter"],
+                      ["-e", "NAME=" + official, "lamplighter"], ["--name", official, "lamplighter"]):
+            with self.subTest(words=words):
+                self.assertTrue(tests._searches(["docker", "run"] + words, None))
 
 
 class Finding(Case):

@@ -3,14 +3,19 @@ computer's own (127.0.0.1); anything else is refused before a byte leaves, and f
 
 Nor does a program that a test starts look for strings on a network. It has to be told so, by LAMPLIGHTER_FIND in what it
 is given (`off`, or addresses of this computer): a program without it is not started at all. A container gets nothing from
-this process, so `docker run` and `docker create` of Lamplighter need it among their own words, or no network at all
-(`--network none`)."""
+this process, so `docker run` and `docker create` need it among their own words, or no network at all (`--network none`).
+Only Home Assistant's official image needs neither. The image decides, never the container's name."""
 import ipaddress, os, re, sys
 
 os.environ["LAMPLIGHTER_FIND"] = "off"
 REFUSED = []           # every address and program refused: test_strings.py looks here
 TOLD = []              # images made over to look for nobody, by name: a command that has to stay as it is written may use them
 STARTS = {"subprocess.Popen": (1, 3), "os.posix_spawn": (1, 2), "os.exec": (1, 2)}      # where its words and its environment are
+DOCKER = re.compile(r"\bdocker\s+(?:-\S+\s+(?:\S+\s+)?)*?(?:(?:container\s+)?(?:run|create)\b(.*)|"
+                    r"compose\b.*\b(?:up|run|create|start)\b)", re.S)
+ANOTHER = re.compile(r"(ghcr\.io/home-assistant|(docker\.io/)?homeassistant)/home-assistant([:@]\S+)?")   # Home Assistant's official image
+NAMING = ("--name", "--hostname", "-h", "--network", "--net", "--network-alias")       # what a container and its surroundings are called
+ALONE = ("-d", "--detach", "-i", "--interactive", "-t", "--tty", "-it", "--rm", "--init")      # these take no value
 
 
 def _own(host):
@@ -32,14 +37,26 @@ def _words(args):
     return [os.fsdecode(a) for a in ([args] if isinstance(args, (str, bytes, os.PathLike)) else args or ())]
 
 
+def _is_another(words):
+    """Whether the words after `docker run` or `docker create` start Home Assistant's official image, as it is, whatever the
+    container is called. Every other image may be Lamplighter, by whatever name: it has to be told."""
+    words, said = words.split(), []
+    while words and words[0].startswith("-"):
+        option, _, value = words.pop(0).partition("=")
+        if not value and option not in ALONE and words:
+            value = words.pop(0)
+        said += [option] if option in NAMING else [option, value]
+    return len(words) == 1 and bool(ANOTHER.fullmatch(words[0])) and not re.search("lamplighter|--entrypoint", " ".join(said), re.I)
+
+
 def _searches(words, env):
     """Whether a program about to be started could look for strings on a network."""
     env = dict((os.fsdecode(k), os.fsdecode(v)) for k, v in (os.environ if env is None else env).items())
     if not finds_nobody(env.get("LAMPLIGHTER_FIND")):
         return True
     line = " ".join(words)
-    if not re.search(r"\bdocker\s+(-\S+\s+(\S+\s+)?)*?((container\s+)?(run|create)\b.*lamplighter|"
-                     r"compose\b.*\b(up|run|create|start)\b)", line, re.S):
+    start = DOCKER.search(line)
+    if not start or start.group(1) is not None and _is_another(start.group(1)):
         return False
     if any(name in line.split() or "compose" in line for name in TOLD):
         return False
